@@ -2,7 +2,7 @@
 
 SM75/Turing 专项研究：从上游源码与硬件机制出发，单卡同机对照、可复现微基准、原始证据及 Agent Skill。
 
-[研究路线图](ROADMAP.md) · [上游源码审计](research/upstreams.md) · [实验索引](runs/INDEX.md)
+[研究进度总览](reports/T4-RESEARCH-STATUS-2026-12-13.md) · [研究路线图](ROADMAP.md) · [上游源码审计](research/upstreams.md) · [实验索引](runs/INDEX.md)
 
 - t4lab.py: 后端无关的六路 GPU 微基准。
 - modal_lab.py: 一次性有界 Modal 实验，CPU 依赖预检通过才分配 GPU，无部署、无自动重试。
