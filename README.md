@@ -7,7 +7,8 @@ SM75/Turing 专项研究：从上游源码与硬件机制出发，单卡同机�
 - t4lab.py: 后端无关的六路 GPU 微基准。
 - modal_lab.py: 一次性有界 Modal 实验，CPU 依赖预检通过才分配 GPU，无部署、无自动重试。
 - native_lab.py / sm75_lab.py / memory_lab.py: 原生 CUDA Driver API、PTX、cuBLAS，机制实验不依赖 PyTorch。
-- native_modal.py: 共享 native suite 调度入口；M07 与 M08 复用。
+- attention_lab.py / kernels/attention.cu / kernels/attention_ref.cpp: 原生 SM75 Attention 与独立 CPU 双精度参考。
+- native_modal.py: 共享 native suite 调度入口；M07–M10 复用。
 - record_run.py: 结果与释放核验，自动生成 closeout.json。
 - run_modal.sh: 运行时限、App ID 捕获及独立停止核验。
 - skills/t4-optimization/: 已有 Skill 快照。
@@ -31,6 +32,9 @@ bash run_modal.sh M08-HOT-NEW 0.15 105 native_modal.py m08h
 bash run_modal.sh M09-NEW 0.15 120 native_modal.py m09
 # M09 完整计算链（CPU 端 ptxas/cuobjdump 门禁）：
 bash run_modal.sh M09-CHAIN-NEW 0.15 120 native_modal.py m09c
+# M10 Attention baseline / register MMA refinement:
+bash run_modal.sh M10-NEW 0.15 150 native_modal.py m10
+bash run_modal.sh M10-REFINE-NEW 0.14 150 native_modal.py m10r
 # Kaggle 单张 T4:
 python t4lab.py --track memory
 ```
@@ -48,3 +52,5 @@ python t4lab.py --track memory
 镜像导入超时不代表 T4 不支持某算法。M07 首轮发现历史 CUDA 镜像缺少 PyTorch，第二轮标准 PyTorch 镜像导入在 160 秒内未完成；需核销该 App 和镜像构建容器后再尝试原生路径。
 
 M08 的 ABBA 仅为同卡短时机制筛选；完整输出校验仅限构造输入。独立热态重复、实际 kernel trace、动态布局准备成本和模型质量是进一步资格门禁。每次结束后更新实验索引、SUMMARY 和 skill 决策，中文 Conventional Commits 提交推送。
+
+M10 uses small CPU reference executable + digest transfer, rather than large RPC reference arrays. CPU computes independent dense reference, GPU worker reconstructs and verifies hashes before timing. M10-01 dispatch stalled and was stopped; M10-02/03 completed 142 full-output checks. See run summaries for scoped decisions and rejected candidates.

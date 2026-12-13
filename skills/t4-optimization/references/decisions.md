@@ -38,3 +38,5 @@ M08-02 closed: 4 lanes, 30/30 full output checks, ~98/93/94% nominal register-MM
 M09-01 closed, 4 T4 lanes, 72 full-output rows; see [modal-m09](modal-m09.md). Native bank, transpose, LDSM mechanism results preserved; integrate real chains before claiming gains.
 
 M09-02 closed with 34 complete rows; M09 total 106/106, exact loaded LDSM/HMMA CUBIN and dynamic transpose chain validated. Next M10 naive vs tiled online softmax; retain bounded runner, no blind sweeps.
+
+M10-01/02/03 closed: 142 full-output rows across two successful four-T4 runs. Register MMA D64 2048 scoped win; D96/D128 slower than cuBLAS; 16K decode Split32 directionally replicated 2.43–2.62x. See [modal-m10](modal-m10.md). Next M11 low-bit GEMM, actual dispatch and chain costs.

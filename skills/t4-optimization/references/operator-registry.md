@@ -47,3 +47,8 @@ For a new candidate follow the narrowest applicable gates in SKILL.md. Use `scri
 
 - M09-TN-pad-chain: microbench-pass with full dynamic copy, 2048³ 2.32x NN / 1.32x previous copy chain, small M32 no adoption; actual cuBLAS dispatch untraced.
 - M09-LDSM-MMA: exact SM75 CUBIN hash and full fragment reference; conflict vs compact ~3x, good-layout ranking unqualified. No production attention/GEMM claim.
+
+### Modal M10 candidates
+- M10-online-WMMA: numeric-pass, all nine prefill shapes slower than cuBLAS.
+- M10-register-MMA: numeric-pass; D64 Q=K2048 1.32x materialized, D96/D128 not qualified; long repeat and actual dispatch open.
+- M10-Split32: 16K H8/G2 decode 2.43–2.62x same-card materialized, Split64 marginal; not production KV/engine-qualified. See [modal-m10](modal-m10.md).

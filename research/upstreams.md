@@ -47,3 +47,6 @@ M08 验证最小精确值三算子融合，M12 再用真实 RoPE 和 Attention �
 
 ## M09 机制复现
 在 [M09-01](../runs/M09-20261213-01/SUMMARY.md) 中以固定共享内存容量的依赖加载验证了 bank conflict；用实际字节转置验证 padding/XOR 的代价与适用范围；用 SM75 LDSM x1/x2/x4 与 trans fragment 校验隔离 layout。CPU ptxas/cuobjdump 确认离线 SASS 含 LDSM，尚不等同真实 JIT trace。NVIDIA [共享内存 Bank](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#shared-memory-and-memory-banks) 和 [PTX ldmatrix](https://docs.nvidia.com/cuda/archive/11.2.0/parallel-thread-execution/index.html) 是直接依据；ssiu D96 swizzle 属真实上游例子，但此处未运行该项目。
+
+## M10 机制复现
+[FlashAttention 原论文](https://proceedings.neurips.cc/paper/2022/hash/67d57c32e20fd0a7a302cb81d36e40d5-Abstract-Conference.html) 的在线归一化机制在本仓以独立 native CUDA reference 实现；非上游代码移植。M10-02/03 对照 cuBLAS、WMMA 和显式 SM75 m16n8k8、LDSM.trans 与寄存器累加，验证完整非均匀输入；D64 2048 单形状胜出、D96/D128 未胜。实际源码、数值和硬件限制见 runs/M10-20261213-03/SUMMARY.md。Decode 对照 Split-KV 8/16/32/64，保留 32 作为长上下文筛选候选，暂不替换生产 PagedAttention。

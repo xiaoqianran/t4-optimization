@@ -1,0 +1,29 @@
+{
+  "app_id": "ap-q6fc4CpdQxakLIxBJknT8g",
+  "tracks": [
+    "prefill_d64",
+    "prefill_d96",
+    "prefill_d128",
+    "decode_gqa"
+  ],
+  "budget_target": 0.14,
+  "estimated_resource_cost": 0.051489799999999995,
+  "base_image": "im-QufbPbkJiY57ZDfoZ6eG0O",
+  "suite": "m10r",
+  "started_unix": 1797167943.9475794,
+  "git_revision": "56fabc063f5921ecdd92f49af3405fe21ba8997c",
+  "source_sha256": {
+    "native_lab.py": "f4351294dd384067eb37ecc37a4d06a2be17e8016d0d9d02e610b940eea4d5ad",
+    "sm75_lab.py": "3781c3e1e246f6e30f4461433c25c6c221e8f6cea1e32d025dba5ffbea2dd43d",
+    "memory_lab.py": "7cd54d4b9403aaba462c25ca68767d99bb3006cbc6abe08a2e6a4603ce035736",
+    "attention_lab.py": "8ad3f1a38c2ff71bab2c8b73cf7dcdce1049fa241c7b82383ab2d7f4f0a1ef66",
+    "kernels/attention.cu": "d758c0572063d7dc53baa1c6f95ea7302952bc9fbb3d473e4d1ecaf58b632748",
+    "kernels/attention_ref.cpp": "f470cec447b38a3e13706781a9f982b20f7f61297594a1a0d548cd9a21566c04",
+    "native_modal.py": "0237da6f72d6c474bc7ef08838f94e0f00bb08c2ff26633dd31d752d8c5e130f",
+    "lab_config.py": "b76d019180890c5c21317fcddbd3af508f796d99f63d003dffa17ca74e03563d",
+    "run_modal.sh": "945b7dcf97d745196d236e18bd2f838490c7b5f158fabbadc6be2c325da31f67"
+  },
+  "gpu_timeout_s": 45,
+  "startup_timeout_s": 25,
+  "price_note": "estimated only, not hard cap"
+}

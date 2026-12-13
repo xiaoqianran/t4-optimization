@@ -1,0 +1,16 @@
+{
+  "python_import": true,
+  "ptx_sm75": true,
+  "mma_generation": true,
+  "attention_cuda": {
+    "reference_binary_sha256": "d31c577e86be93e4efabd5bbbdd51c11769098bf5e85b5be49c03d38d2d75164",
+    "cubin_sha256": "3bd42d9152604e2fe67c744d1bcfd648a3bd947da6ee55100512058be3b9f965",
+    "source_sha256": "d758c0572063d7dc53baa1c6f95ea7302952bc9fbb3d473e4d1ecaf58b632748",
+    "static_sass_counts": {
+      "HMMA": 288,
+      "LDSM": 42
+    },
+    "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Thu_Mar_28_02:18:24_PDT_2024\nCuda compilation tools, release 12.4, V12.4.131\nBuild cuda_12.4.r12.4/compiler.34097967_0",
+    "compile_log": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'online_mma_128' for 'sm_75'\nptxas info    : Function properties for online_mma_128\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 166 registers, 4096 bytes smem, 408 bytes cmem[0]\nptxas info    : Compiling entry function 'online_mma_96' for 'sm_75'\nptxas info    : Function properties for online_mma_96\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 134 registers, 3072 bytes smem, 408 bytes cmem[0]\nptxas info    : Compiling entry function 'online_mma_64' for 'sm_75'\nptxas info    : Function properties for online_mma_64\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 115 registers, 2048 bytes smem, 408 bytes cmem[0]\nptxas info    : Compiling entry function 'decode_merge' for 'sm_75'\nptxas info    : Function properties for decode_merge\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 58 registers, 260 bytes smem, 376 bytes cmem[0]\nptxas info    : Compiling entry function 'decode_tile' for 'sm_75'\nptxas info    : Function properties for decode_tile\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 50 registers, 268 bytes smem, 424 bytes cmem[0]\nptxas info    : Compiling entry function 'online_wmma_128' for 'sm_75'\nptxas info    : Function properties for online_wmma_128\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 72 registers, 9920 bytes smem, 408 bytes cmem[0]\nptxas info    : Compiling entry function 'online_wmma_96' for 'sm_75'\nptxas info    : Function properties for online_wmma_96\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 72 registers, 7872 bytes smem, 408 bytes cmem[0]\nptxas info    : Compiling entry function 'online_wmma_64' for 'sm_75'\nptxas info    : Function properties for online_wmma_64\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 65 registers, 5824 bytes smem, 408 bytes cmem[0]\nptxas info    : Compiling entry function 'material_softmax' for 'sm_75'\nptxas info    : Function properties for material_softmax\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 43 registers, 24 bytes smem, 384 bytes cmem[0]\n"
+  }
+}
