@@ -87,7 +87,7 @@ def main(run_id:str,budget:float=.25,suite:str="m07"):
             atomic(root/"references.json",records)
             print("CPU_REFERENCES_READY",sum(map(len,records.values())),"cubin_bytes",len(cubin),"reference_exe_bytes",len(reference_binary),flush=True)
         atomic(root/"preflight.json",info);print("CPU_PREFLIGHT_OK",info,flush=True)
-        for r in probe.map(tracks,[cubin if track=="ldmatrix_mma" or suite in ("m10","m10r","m11") else None for track in tracks],[records.get(track) for track in tracks],[reference_binary for _ in tracks],[suite=="m10r" for _ in tracks],order_outputs=False,return_exceptions=True):
+        for r in probe.map(tracks,[cubin if track=="ldmatrix_mma" or suite in ("m10","m10r","m11","m11d") else None for track in tracks],[records.get(track) for track in tracks],[reference_binary for _ in tracks],[suite=="m10r" for _ in tracks],order_outputs=False,return_exceptions=True):
             if isinstance(r,BaseException):r={"fatal":repr(r)}
             results.append(r);atomic(root/"partial.json",results)
             print("RESULT",r.get("track"),len(r.get("rows",[])),r.get("fatal",""),flush=True)
