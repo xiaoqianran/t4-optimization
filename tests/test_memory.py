@@ -36,3 +36,15 @@ class MemoryTest(unittest.TestCase):
                 for m in range(4):
                     a,b=(2*pair*8+row,(2*pair+1)*8+row) if trans else (row*8+2*pair,row*8+2*pair+1)
                     self.assertEqual(words[lane*4+m],(m*64+a)|((m*64+b)<<16))
+
+    def test_ldsm_mma_contract(self):
+        from memory_lab import mma_chain_inputs, lds_mma_ptx, CHAIN_CASES
+        p=lds_mma_ptx()
+        self.assertEqual(p.count("mma.sync.aligned.m16n8k8"),len(CHAIN_CASES))
+        inp,ref=mma_chain_inputs(75,128)
+        self.assertEqual(len(inp),512); self.assertEqual(len(ref),512)
+        v=struct.unpack("<256e",inp); c=struct.unpack("<128f",ref)
+        for lane in range(32):
+            r,j=divmod(lane,4)
+            for i,rr,cc in [(0,r,2*j),(1,r,2*j+1),(2,r+8,2*j),(3,r+8,2*j+1)]:
+                self.assertEqual(c[lane*4+i],sum(v[rr*8+k]*v[128+cc*8+k] for k in range(8))*128)

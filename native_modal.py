@@ -5,8 +5,8 @@ import modal
 from lab_config import RATE
 
 from sm75_lab import M08_TRACKS, HOT_TRACKS
-from memory_lab import TRACKS as M09_TRACKS
-SUITES={"m07":("memory","compute"),"m08":M08_TRACKS,"m08h":HOT_TRACKS,"m09":M09_TRACKS}
+from memory_lab import TRACKS as M09_TRACKS, CHAIN_TRACKS
+SUITES={"m07":("memory","compute"),"m08":M08_TRACKS,"m08h":HOT_TRACKS,"m09":M09_TRACKS,"m09c":CHAIN_TRACKS}
 TIMEOUT,STARTUP,TAIL=45,25,5
 app=modal.App("t4-optimization-native")
 image_id=os.getenv("T4_LAB_NATIVE_IMAGE_ID","im-QufbPbkJiY57ZDfoZ6eG0O")
@@ -17,16 +17,17 @@ def preflight(suite):
     import native_lab,sm75_lab,memory_lab
     result={"python_import":True,"ptx_sm75":".target sm_75" in native_lab.PTX,
             "mma_generation":all(sm75_lab.mma_ptx(k,c).count("mma.sync.aligned")==8 for k in sm75_lab.MMA for c in (1,4))}
-    if suite=="m09":result["memory_ptx"]=memory_lab.cpu_preflight()
+    if suite in ("m09","m09c"):result["memory_ptx"]=memory_lab.cpu_preflight(chain=suite=="m09c")
     return result
 
 @app.function(image=image,gpu="T4",cpu=1,memory=2048,max_containers=5,min_containers=0,buffer_containers=0,scaledown_window=TAIL,retries=0,timeout=TIMEOUT,startup_timeout=STARTUP,single_use_containers=True)
-def probe(track):
+def probe(track,cubin=None):
     from native_lab import run as legacy_run
     from sm75_lab import run as sm75_run
     from memory_lab import run as memory_run
-    runner=memory_run if track in M09_TRACKS else sm75_run if track in M08_TRACKS+HOT_TRACKS else legacy_run
-    try:return runner(track)
+    try:
+        if track in M09_TRACKS+CHAIN_TRACKS:return memory_run(track,cubin)
+        return (sm75_run if track in M08_TRACKS+HOT_TRACKS else legacy_run)(track)
     except Exception as e:return {"track":track,"fatal":f"{type(e).__name__}: {e}"}
 
 def atomic(path,data):
@@ -47,8 +48,11 @@ def main(run_id:str,budget:float=.25,suite:str="m07"):
     try:
         info=preflight.remote(suite)
         if not all(info.values()):raise RuntimeError("CPU preflight failed")
+        cubin=None
+        if suite=="m09c":
+            cubin=info["memory_ptx"]["modules"]["ldmatrix_mma"].pop("cubin")
         atomic(root/"preflight.json",info);print("CPU_PREFLIGHT_OK",info,flush=True)
-        for r in probe.map(tracks,order_outputs=False,return_exceptions=True):
+        for r in probe.map(tracks,[cubin if track=="ldmatrix_mma" else None for track in tracks],order_outputs=False,return_exceptions=True):
             if isinstance(r,BaseException):r={"fatal":repr(r)}
             results.append(r);atomic(root/"partial.json",results)
             print("RESULT",r.get("track"),len(r.get("rows",[])),r.get("fatal",""),flush=True)

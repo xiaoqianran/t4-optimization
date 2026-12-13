@@ -1,5 +1,6 @@
 """M09: bank conflicts, coalesced transpose and SM75 warp matrix loads."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -12,7 +13,7 @@ import time
 from pathlib import Path
 
 from native_lab import Driver, U32, U64
-from sm75_lab import HEADER, module, buffers, launch, read, upload, attribute, hot_measure, telemetry
+from sm75_lab import HEADER, module, buffers, launch, read, upload, attribute, hot_measure, telemetry, gemm_layout
 
 TRACKS = ("bank", "transpose_i8", "transpose_u32", "ldmatrix")
 BANK_PTX = HEADER + """
@@ -230,11 +231,93 @@ def ldmatrix(d):
                              full_correct=True,sampled_correct=True,checked_elements=blocks*threads*4,**r))
     return rows
 
-def cpu_preflight():
+# Two A fragments (16x8), one B fragment (8x8, physically B^T).
+CHAIN_CASES=(("scalar","compact"),("ldsm","compact"),("ldsm","conflict"),("ldsm","pad"),("ldsm","swizzle"))
+CHAIN_SHAPES={"chain_m32":(32,4096,4096),"chain_m256":(256,4096,4096),"chain_m2048":(2048,2048,2048)}
+CHAIN_TRACKS=tuple(CHAIN_SHAPES)+("ldmatrix_mma",)
+
+def lds_mma_ptx():
+    out=[HEADER]
+    for mode,layout in CHAIN_CASES:
+        name="mma_"+mode+"_"+layout
+        lines=[f".visible .entry {name}(.param .u64 out,.param .u64 inp,.param .u32 loops) {{",
+               ".shared .align 16 .b8 smem[5120];",
+               ".reg .pred %p; .reg .b32 %tidv,%lane,%mat,%row,%pair,%base,%sidx,%tmp,%addr,%state,%n,%value,%g,%v<3>;",
+               ".reg .f32 %c<4>; .reg .b64 %a,%b,%off;",
+               "mov.u32 %tidv,%tid.x; and.b32 %lane,%tidv,31; mov.u32 %base,smem;",
+               "shr.u32 %mat,%tidv,5; shr.u32 %row,%lane,2; and.b32 %pair,%lane,3;",
+               *lds_address(layout,"%mat","%row","%pair"),
+               "ld.param.u64 %a,[inp]; mul.wide.u32 %off,%tidv,4; add.u64 %a,%a,%off; ld.global.u32 %value,[%a];",
+               "st.shared.u32 [%addr],%value; st.shared.u32 [%addr+2560],%value; bar.sync 0;",
+               "mov.u32 %state,0; ld.param.u32 %n,[loops];"]
+        lines += [f"mov.f32 %c{i},0f00000000;" for i in range(4)]+["LOOP:"]
+        if mode=="scalar":
+            lines += ["shr.u32 %row,%lane,2; and.b32 %pair,%lane,3;"]
+            for i in range(3):
+                lines += [*lds_address(layout,str(i),"%row","%pair",True),f"ld.volatile.shared.u32 %v{i},[%addr];"]
+        else:
+            lines += ["and.b32 %row,%lane,7; shr.u32 %mat,%lane,3; and.b32 %mat,%mat,1;",
+                      *lds_address(layout,"%mat","%row",copy=True),
+                      "ldmatrix.sync.aligned.m8n8.x2.shared.b16 {%v0,%v1},[%addr];",
+                      *lds_address(layout,"2","%row",copy=True),
+                      "ldmatrix.sync.aligned.m8n8.x1.shared.b16 {%v2},[%addr];"]
+        lines += ["mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32 {%c0,%c1,%c2,%c3},{%v0,%v1},{%v2},{%c0,%c1,%c2,%c3};",
+                  "mov.b32 %tmp,%c0; shr.u32 %tmp,%tmp,23; and.b32 %tmp,%tmp,1; xor.b32 %state,%state,%tmp;",
+                  "sub.u32 %n,%n,1; setp.ne.u32 %p,%n,0; @%p bra LOOP;",
+                  "mov.u32 %g,%ctaid.x; mad.lo.u32 %g,%g,128,%tidv;",
+                  "mul.wide.u32 %off,%g,16; ld.param.u64 %b,[out]; add.u64 %b,%b,%off;"]
+        lines += [f"st.global.f32 [%b+{i*4}],%c{i};" for i in range(4)]
+        out.append("\n".join(lines+["ret; }"]))
+    return "\n".join(out)
+
+def mma_chain_inputs(seed,loops):
+    rng=random.Random(seed)
+    a=[[rng.randint(-3,3) for _ in range(8)] for _ in range(16)]
+    bt=[[rng.randint(-3,3) for _ in range(8)] for _ in range(8)]
+    inp=struct.pack("<256e",*sum(a+bt,[]),*([0]*64))
+    c=[[sum(x*y for x,y in zip(ar,br))*loops for br in bt] for ar in a]
+    ref=[]
+    for lane in range(32):
+        row,col=divmod(lane,4)
+        ref.extend([c[row][2*col],c[row][2*col+1],c[row+8][2*col],c[row+8][2*col+1]])
+    return inp,struct.pack("<128f",*ref)
+
+def ldmatrix_mma(d,cubin):
+    if not cubin:raise RuntimeError("missing CPU-compiled and disassembled cubin")
+    blocks,threads,loops=320,128,128
+    names=["mma_"+mode+"_"+layout for mode,layout in CHAIN_CASES]
+    rows=[]
+    with module(d,cubin,names) as fs,buffers(d,512,blocks*threads*16) as (src,out):
+        for phase,(mode,layout) in enumerate(CHAIN_CASES+CHAIN_CASES[::-1]):
+            f=fs["mma_"+mode+"_"+layout]
+            fn=lambda:launch(d,f,blocks,threads,[U64(out),U64(src),U32(loops)])
+            for seed in (75,96):
+                inp,ref=mma_chain_inputs(seed,loops)
+                upload(d,src,inp);fn();d.sync()
+                # Exact integer-valued float outputs; normalize signed zero via float comparison.
+                got=read(d,out,blocks*threads*16)
+                expected=ref*(blocks*threads//32)
+                if got!=expected:
+                    import array
+                    x=array.array("f");y=array.array("f");x.frombytes(got);y.frombytes(expected)
+                    if x!=y:raise RuntimeError(f"ldsm MMA {mode}/{layout} full fragment mismatch")
+            r=hot_measure(d,fn,warm_s=.35,inner=8)
+            ops=blocks*(threads//32)*loops*2*16*8*8
+            rows.append(dict(name="ldsm_mma",phase=phase,mode=mode,layout=layout,
+                             logical_ops=ops,tera_ops=ops/(r["ms"]*1e9),loaded_cubin_sha256=hashlib.sha256(cubin).hexdigest(),
+                             blocks=blocks,threads=threads,loops=loops,shared_bytes=attribute(f,1),
+                             registers_per_thread=attribute(f,4),full_correct=True,sampled_correct=True,
+                             checked_elements=blocks*threads*4*2,**r))
+    return rows
+
+def cpu_preflight(chain=False):
     """Compile generated PTX offline when the pinned image has the toolchain; no installs."""
     tool=shutil.which("ptxas")
-    if not tool:return {"status":"ptxas_unavailable_gpu_jit_only"}
+    if not tool:
+        if chain:raise RuntimeError("M09 chain requires ptxas")
+        return {"status":"ptxas_unavailable_gpu_jit_only"}
     sources={"bank":BANK_PTX,"transpose_i8":transpose_ptx(1),"transpose_u32":transpose_ptx(4),"ldmatrix":lds_ptx()}
+    if chain:sources={"ldmatrix_mma":lds_mma_ptx(),"transpose_i8":transpose_ptx(1)}
     results={}
     with tempfile.TemporaryDirectory() as tmp:
         for name,code in sources.items():
@@ -247,14 +330,25 @@ def cpu_preflight():
                 if q.returncode==0:
                     results[name]["offline_sass_ldsm_count"]=q.stdout.count("LDSM")
                     results[name]["offline_sass_lds_count"]=q.stdout.count("LDS.")
-    return {"status":"compiled_offline_not_gpu_jit_trace","modules":results}
+                    results[name]["offline_sass_hmma_count"]=q.stdout.count("HMMA")
+            if chain and name=="ldmatrix_mma":
+                if not results[name].get("offline_sass_ldsm_count") or not results[name].get("offline_sass_hmma_count"):
+                    raise RuntimeError("missing LDSM/HMMA disassembly")
+                results[name]["cubin"]=b.read_bytes()
+                results[name]["cubin_sha256"]=hashlib.sha256(results[name]["cubin"]).hexdigest()
+    return {"status":"compiled_exact_cubin_for_mma_chain" if chain else "compiled_offline_not_gpu_jit_trace","modules":results}
 
-def run(track):
-    if track not in TRACKS:raise ValueError(track)
+def run(track,cubin=None):
+    if track not in TRACKS+CHAIN_TRACKS:raise ValueError(track)
     start=time.time();d=Driver();before=telemetry()
     measured_start=time.time()
     try:
-        rows=transpose(d,1 if track=="transpose_i8" else 4) if track.startswith("transpose_") else globals()[track](d)
+        if track in CHAIN_SHAPES:
+            rows=gemm_layout(d,dynamic=True,shapes=(CHAIN_SHAPES[track],),tiled_ptx=transpose_ptx(1))
+        elif track=="ldmatrix_mma":
+            rows=ldmatrix_mma(d,cubin)
+        else:
+            rows=transpose(d,1 if track=="transpose_i8" else 4) if track.startswith("transpose_") else globals()[track](d)
         return dict(track=track,started_unix=start,measured_start_unix=measured_start,
                     measured_end_unix=time.time(),task_id=os.getenv("MODAL_TASK_ID"),
                     telemetry_before=before,telemetry_after=telemetry(),**d.props,rows=rows)

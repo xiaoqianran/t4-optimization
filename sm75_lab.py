@@ -62,7 +62,7 @@ def mma_ptx(dtype, chains):
 @contextmanager
 def module(d, code, names):
     m=P()
-    d.moduleload(C.byref(m), C.create_string_buffer(code.encode()))
+    d.moduleload(C.byref(m), C.create_string_buffer(code.encode() if isinstance(code,str) else code))
     try:
         fs={}
         for name in names:
@@ -195,7 +195,7 @@ ld.global.u8 %r11,[%a]; st.global.u8 [%b],%r11;
 DONE: ret; }
 """
 
-def gemm_layout(d,dynamic=False):
+def gemm_layout(d,dynamic=False,shapes=None,tiled_ptx=None):
     lib=C.CDLL("libcublas.so.12")
     create=bind(lib,"cublasCreate_v2",[C.POINTER(P)])
     destroy=bind(lib,"cublasDestroy_v2",[P])
@@ -203,45 +203,56 @@ def gemm_layout(d,dynamic=False):
     h=P();create(C.byref(h))
     rows=[]
     try:
-        with (module(d,transpose_ptx(),["transpose_i8"]) if dynamic else nullcontext({})) as fs:
-            for m,n,k in ((32,4096,4096),(256,4096,4096),(2048,2048,2048)):
+        code=transpose_ptx()
+        names=["transpose_i8"]
+        if tiled_ptx:
+            code+=tiled_ptx.removeprefix(HEADER)
+            names.append("transpose_pad")
+        with (module(d,code,names) if dynamic else nullcontext({})) as fs:
+            for m,n,k in shapes or ((32,4096,4096),(256,4096,4096),(2048,2048,2048)):
                 for dtype,bits,ctype,typ,comp,outtyp in (("fp16",16,C.c_float,2,68,0),("int8",8,I,3,72,10)):
                     if dynamic and dtype!="int8":continue
                     sizes=[m*k*bits//8,k*n*bits//8,m*n*4]+([m*k] if dynamic else [])
                     with buffers(d,*sizes) as ptrs:
                         a,b,c=ptrs[:3]
                         alpha,beta=ctype(1),ctype(0)
-                        variants=("NN","TN","TN+copy","TN+copy","TN","NN") if dynamic else ("NN","TN","TN","NN")
+                        variants=("NN","TN","TN+copy","TN+pad","TN+pad","TN+copy","TN","NN") if tiled_ptx else (
+                            ("NN","TN","TN+copy","TN+copy","TN","NN") if dynamic else ("NN","TN","TN","NN"))
                         for phase,variant in enumerate(variants):
                             transa=int(variant!="NN")
                             a0,b0,expected=gemm_inputs(m,n,k,dtype,transa)
                             upload(d,a,a0);upload(d,b,b0)
                             lda=k if transa else m
-                            if variant=="TN+copy":
+                            copy_included=variant in ("TN+copy","TN+pad")
+                            if copy_included:
                                 assert k&(k-1)==0
                                 raw_nn,_,_=gemm_inputs(m,n,k,dtype,0)
                                 upload(d,ptrs[3],raw_nn)
                                 def convert():
-                                    d.kernel(fs["transpose_i8"],m*k,[U64(a),U64(ptrs[3]),U32(m*k),
-                                             U32(m),U32(k.bit_length()-1),U32(k-1)])
+                                    if variant=="TN+pad":
+                                        launch(d,fs["transpose_pad"],m*k//1024,256,[U64(a),U64(ptrs[3]),U32(m),
+                                               U32(k),U32(k.bit_length()-1),U32(k-1)])
+                                    else:
+                                        d.kernel(fs["transpose_i8"],m*k,[U64(a),U64(ptrs[3]),U32(m*k),
+                                                 U32(m),U32(k.bit_length()-1),U32(k-1)])
                             def multiply():
                                 gemm(h,transa,0,m,n,k,C.byref(alpha),P(a),typ,lda,P(b),typ,k,C.byref(beta),P(c),outtyp,m,comp,99)
                             def fn():
-                                if variant=="TN+copy":convert()
+                                if copy_included:convert()
                                 multiply()
                             try:
                                 fn();d.sync()
-                                if variant=="TN+copy" and read(d,a,m*k)!=a0:
+                                if copy_included and read(d,a,m*k)!=a0:
                                     raise RuntimeError("transpose full output mismatch")
                                 ac,ref=array.array("f" if dtype=="fp16" else "i"),array.array("f" if dtype=="fp16" else "i")
                                 ac.frombytes(read(d,c,m*n*4));ref.frombytes(expected)
                                 if ac!=ref:raise RuntimeError("nonuniform full GEMM output mismatch")
-                                r=d.measure(fn,inner=4)
+                                r=hot_measure(d,fn,warm_s=.35,inner=8) if tiled_ptx else d.measure(fn,inner=4)
                                 rows.append(dict(name="cublas_gemmex_layout",dtype=dtype,shape=[m,n,k],
                                                  phase=phase,layout=variant,algorithm=99,
                                                  lda=lda,ldb=k,ldc=m,full_correct=True,sampled_correct=True,
-                                                 checked_elements=m*n+(m*k if variant=="TN+copy" else 0),
-                                                 includes_dynamic_transpose=variant=="TN+copy",
+                                                 checked_elements=m*n+(m*k if copy_included else 0),
+                                                 includes_dynamic_transpose=copy_included,
                                                  tera_ops=2*m*n*k/(r["ms"]*1e9),**r))
                             except Exception as exc:
                                 rows.append(dict(name="cublas_gemmex_layout",dtype=dtype,shape=[m,n,k],
