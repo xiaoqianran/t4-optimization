@@ -4,8 +4,8 @@ from pathlib import Path
 import modal
 from lab_config import RATE
 
-from sm75_lab import TRACKS as M08_TRACKS
-SUITES={"m07":("memory","compute"),"m08":M08_TRACKS}
+from sm75_lab import M08_TRACKS, HOT_TRACKS
+SUITES={"m07":("memory","compute"),"m08":M08_TRACKS,"m08h":HOT_TRACKS}
 TIMEOUT,STARTUP,TAIL=45,25,5
 app=modal.App("t4-optimization-native")
 image_id=os.getenv("T4_LAB_NATIVE_IMAGE_ID","im-QufbPbkJiY57ZDfoZ6eG0O")
@@ -21,7 +21,7 @@ def preflight():
 def probe(track):
     from native_lab import run as legacy_run
     from sm75_lab import run as sm75_run
-    try:return (sm75_run if track in M08_TRACKS else legacy_run)(track)
+    try:return (sm75_run if track in M08_TRACKS+HOT_TRACKS else legacy_run)(track)
     except Exception as e:return {"track":track,"fatal":f"{type(e).__name__}: {e}"}
 
 def atomic(path,data):

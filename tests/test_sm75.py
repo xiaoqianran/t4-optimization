@@ -1,7 +1,7 @@
 import array
 import struct
 import unittest
-from sm75_lab import MMA, mma_ptx, patterns, packed, gemm_inputs, fusion_ptx
+from sm75_lab import MMA, mma_ptx, patterns, packed, gemm_inputs, fusion_ptx, transpose_ptx
 
 class Sm75Test(unittest.TestCase):
     def test_mma_counts_and_types(self):
@@ -32,3 +32,11 @@ class Sm75Test(unittest.TestCase):
         p=fusion_ptx()
         self.assertEqual(p.count(".visible .entry"),4)
         self.assertEqual(p.count("st.global.f32"),4)
+
+    def test_transpose_index(self):
+        self.assertIn("ld.global.u8",transpose_ptx())
+        for m,k in [(3,8),(7,16)]:
+            a,_,_=gemm_inputs(m,1,k,"int8",0)
+            b,_,_=gemm_inputs(m,1,k,"int8",1)
+            out=bytes(a[(i&(k-1))*m+(i>>(k.bit_length()-1))] for i in range(m*k))
+            self.assertEqual(out,b)

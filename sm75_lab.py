@@ -5,8 +5,9 @@ import json
 import os
 import struct
 import subprocess
+import tempfile
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 
 from native_lab import Driver, bind, P, I, U32, U64, SZ
 
@@ -15,7 +16,9 @@ MMA = {
     "int8": ((8, 8, 16), 2, "satfinite.s32.s8.s8.s32", 8),
     "int4": ((8, 8, 32), 2, "satfinite.s32.s4.s4.s32", 4),
 }
-TRACKS = ("mma_fp16", "mma_int8", "mma_int4", "gemm_layout", "fusion")
+M08_TRACKS = ("mma_fp16", "mma_int8", "mma_int4", "gemm_layout", "fusion")
+HOT_TRACKS = ("hot_mma_fp16", "hot_mma_int8", "hot_mma_int4", "transpose_cost")
+TRACKS = M08_TRACKS + HOT_TRACKS
 HEADER = ".version 7.0\n.target sm_75\n.address_size 64\n"
 
 def packed(values, bits):
@@ -97,7 +100,42 @@ def attribute(f, attr):
     bind(C.CDLL("libcuda.so.1"),"cuFuncGetAttribute",[C.POINTER(I),I,P])(C.byref(value),attr,f)
     return value.value
 
-def mma(d,dtype):
+def hot_measure(d,fn,warm_s=2.0):
+    """Sustained, same-card warm-up without clock or power forcing."""
+    proc=None
+    fields="timestamp,clocks.sm,clocks.mem,power.draw,temperature.gpu,utilization.gpu,pstate"
+    with tempfile.TemporaryFile() as log:
+        try:
+            proc=subprocess.Popen(["nvidia-smi","--query-gpu="+fields,
+                                   "--format=csv,noheader,nounits","--loop-ms=100"],
+                                   stdout=log,stderr=subprocess.DEVNULL)
+        except OSError:
+            pass
+        start=time.monotonic()
+        started_unix=time.time()
+        launches=0
+        try:
+            while time.monotonic()-start < warm_s:
+                for _ in range(32): fn()
+                d.sync();launches+=32
+            warm_elapsed=time.monotonic()-start
+            measurement_start=time.time()
+            r=d.measure(fn,inner=128)
+            measurement_end=time.time()
+        finally:
+            if proc is not None:
+                if proc.poll() is None: proc.terminate()
+                try:proc.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    proc.kill();proc.wait()
+        log.seek(0)
+        samples=log.read().decode(errors="replace").splitlines()
+    return dict(**r,warmup_s=warm_elapsed,warmup_launches=launches,
+                warm_started_unix=started_unix,measurement_start_unix=measurement_start,
+                measurement_end_unix=measurement_end,telemetry_fields=fields.split(","),
+                in_window_telemetry=samples)
+
+def mma(d,dtype,hot=False):
     shape,nr,_,bits=MMA[dtype]
     blocks,threads,loops=320,128,512
     rows=[]
@@ -118,14 +156,17 @@ def mma(d,dtype):
                 if read(d,out,total*4)!=pattern*total:
                     raise RuntimeError(f"{dtype} chain={chains} full fragment check failed, expected {expected}")
                 expected_list.append(expected)
-            r=d.measure(fn,inner=4)
+            short=d.measure(fn,inner=4)
+            r=hot_measure(d,fn) if hot else short
             ops=blocks*(threads//32)*loops*8*2*shape[0]*shape[1]*shape[2]
             rows.append(dict(name="register_mma",dtype=dtype,phase=phase,chains=chains,
                              tile=shape,blocks=blocks,threads=threads,loops=loops,
                              logical_ops=ops,tera_ops=ops/(r["ms"]*1e9),
                              full_correct=True,sampled_correct=True,checked_elements=total*2,
                              expected=expected_list,registers_per_thread=attribute(f,4),
-                             local_bytes_per_thread=attribute(f,3),**r))
+                             local_bytes_per_thread=attribute(f,3),
+                             short_probe_ms=short["ms"],short_probe_tera_ops=ops/(short["ms"]*1e9),
+                             hot=hot,**r))
     return rows
 
 def gemm_inputs(m,n,k,dtype,transa):
@@ -138,7 +179,23 @@ def gemm_inputs(m,n,k,dtype,transa):
     cols={v:array.array(t,[k*x*v for x in av]).tobytes() for v in set(bv)}
     return a,b,b"".join(cols[v] for v in bv)
 
-def gemm_layout(d):
+def transpose_ptx():
+    # src col-major MxK; dst row-major MxK (TN's transposed physical A).
+    return HEADER + """
+.visible .entry transpose_i8(.param .u64 dst,.param .u64 src,.param .u32 n,
+.param .u32 m,.param .u32 logk,.param .u32 kmask) {
+.reg .pred %p; .reg .b32 %r<13>; .reg .b64 %a,%b,%d;
+ld.param.u32 %r0,[n]; mov.u32 %r1,%ctaid.x; mov.u32 %r2,%ntid.x; mov.u32 %r3,%tid.x;
+mad.lo.u32 %r4,%r1,%r2,%r3; setp.ge.u32 %p,%r4,%r0; @%p bra DONE;
+ld.param.u32 %r5,[m]; ld.param.u32 %r6,[logk]; ld.param.u32 %r7,[kmask];
+shr.u32 %r8,%r4,%r6; and.b32 %r9,%r4,%r7; mad.lo.u32 %r10,%r9,%r5,%r8;
+ld.param.u64 %a,[src]; ld.param.u64 %b,[dst];
+cvt.u64.u32 %d,%r10; add.u64 %a,%a,%d; cvt.u64.u32 %d,%r4; add.u64 %b,%b,%d;
+ld.global.u8 %r11,[%a]; st.global.u8 [%b],%r11;
+DONE: ret; }
+"""
+
+def gemm_layout(d,dynamic=False):
     lib=C.CDLL("libcublas.so.12")
     create=bind(lib,"cublasCreate_v2",[C.POINTER(P)])
     destroy=bind(lib,"cublasDestroy_v2",[P])
@@ -146,32 +203,54 @@ def gemm_layout(d):
     h=P();create(C.byref(h))
     rows=[]
     try:
-        for m,n,k in ((32,4096,4096),(256,4096,4096),(2048,2048,2048)):
-            for dtype,bits,ctype,typ,comp,outtyp in (("fp16",16,C.c_float,2,68,0),("int8",8,I,3,72,10)):
-                with buffers(d,m*k*bits//8,k*n*bits//8,m*n*4) as (a,b,c):
-                    alpha,beta=ctype(1),ctype(0)
-                    # NN vs physically pretransposed A in TN; packing is excluded from timing.
-                    for phase,transa in enumerate((0,1,1,0)):
-                        a0,b0,expected=gemm_inputs(m,n,k,dtype,transa)
-                        upload(d,a,a0);upload(d,b,b0)
-                        lda=k if transa else m
-                        fn=lambda:gemm(h,transa,0,m,n,k,C.byref(alpha),P(a),typ,lda,P(b),typ,k,C.byref(beta),P(c),outtyp,m,comp,99)
-                        try:
-                            fn();d.sync()
-                            # FP32 signed zero can differ; compare values instead of bit patterns.
-                            ac,ref=array.array("f" if dtype=="fp16" else "i"),array.array("f" if dtype=="fp16" else "i")
-                            ac.frombytes(read(d,c,m*n*4));ref.frombytes(expected)
-                            if ac!=ref:raise RuntimeError("nonuniform full GEMM output mismatch")
-                            r=d.measure(fn,inner=4)
-                            rows.append(dict(name="cublas_gemmex_layout",dtype=dtype,shape=[m,n,k],
-                                             phase=phase,layout="TN" if transa else "NN",algorithm=99,
-                                             lda=lda,ldb=k,ldc=m,full_correct=True,sampled_correct=True,
-                                             checked_elements=m*n,tera_ops=2*m*n*k/(r["ms"]*1e9),**r))
-                        except Exception as exc:
-                            rows.append(dict(name="cublas_gemmex_layout",dtype=dtype,shape=[m,n,k],
-                                             phase=phase,layout="TN" if transa else "NN",error=str(exc)))
+        with (module(d,transpose_ptx(),["transpose_i8"]) if dynamic else nullcontext({})) as fs:
+            for m,n,k in ((32,4096,4096),(256,4096,4096),(2048,2048,2048)):
+                for dtype,bits,ctype,typ,comp,outtyp in (("fp16",16,C.c_float,2,68,0),("int8",8,I,3,72,10)):
+                    if dynamic and dtype!="int8":continue
+                    sizes=[m*k*bits//8,k*n*bits//8,m*n*4]+([m*k] if dynamic else [])
+                    with buffers(d,*sizes) as ptrs:
+                        a,b,c=ptrs[:3]
+                        alpha,beta=ctype(1),ctype(0)
+                        variants=("NN","TN","TN+copy","TN+copy","TN","NN") if dynamic else ("NN","TN","TN","NN")
+                        for phase,variant in enumerate(variants):
+                            transa=int(variant!="NN")
+                            a0,b0,expected=gemm_inputs(m,n,k,dtype,transa)
+                            upload(d,a,a0);upload(d,b,b0)
+                            lda=k if transa else m
+                            if variant=="TN+copy":
+                                assert k&(k-1)==0
+                                raw_nn,_,_=gemm_inputs(m,n,k,dtype,0)
+                                upload(d,ptrs[3],raw_nn)
+                                def convert():
+                                    d.kernel(fs["transpose_i8"],m*k,[U64(a),U64(ptrs[3]),U32(m*k),
+                                             U32(m),U32(k.bit_length()-1),U32(k-1)])
+                            def multiply():
+                                gemm(h,transa,0,m,n,k,C.byref(alpha),P(a),typ,lda,P(b),typ,k,C.byref(beta),P(c),outtyp,m,comp,99)
+                            def fn():
+                                if variant=="TN+copy":convert()
+                                multiply()
+                            try:
+                                fn();d.sync()
+                                if variant=="TN+copy" and read(d,a,m*k)!=a0:
+                                    raise RuntimeError("transpose full output mismatch")
+                                ac,ref=array.array("f" if dtype=="fp16" else "i"),array.array("f" if dtype=="fp16" else "i")
+                                ac.frombytes(read(d,c,m*n*4));ref.frombytes(expected)
+                                if ac!=ref:raise RuntimeError("nonuniform full GEMM output mismatch")
+                                r=d.measure(fn,inner=4)
+                                rows.append(dict(name="cublas_gemmex_layout",dtype=dtype,shape=[m,n,k],
+                                                 phase=phase,layout=variant,algorithm=99,
+                                                 lda=lda,ldb=k,ldc=m,full_correct=True,sampled_correct=True,
+                                                 checked_elements=m*n+(m*k if variant=="TN+copy" else 0),
+                                                 includes_dynamic_transpose=variant=="TN+copy",
+                                                 tera_ops=2*m*n*k/(r["ms"]*1e9),**r))
+                            except Exception as exc:
+                                rows.append(dict(name="cublas_gemmex_layout",dtype=dtype,shape=[m,n,k],
+                                                 phase=phase,layout=variant,error=str(exc)))
     finally:destroy(h)
     return rows
+
+def transpose_cost(d):
+    return gemm_layout(d,dynamic=True)
 
 # A minimal exact-valued FP32 chain: bias -> ReLU -> scale.
 FUSION_OPS = {
@@ -228,7 +307,12 @@ def run(track):
     before=telemetry()
     measured_start=time.time()
     try:
-        rows=mma(d,track.split("_",1)[1]) if track.startswith("mma_") else globals()[track](d)
+        if track.startswith("hot_mma_"):
+            rows=mma(d,track.rsplit("_",1)[1],hot=True)
+        elif track.startswith("mma_"):
+            rows=mma(d,track.split("_",1)[1])
+        else:
+            rows=globals()[track](d)
         measured_end=time.time()
         return dict(track=track,started_unix=started,measured_start_unix=measured_start,
                     measured_end_unix=measured_end,ended_unix=time.time(),task_id=os.getenv("MODAL_TASK_ID"),

@@ -12,6 +12,7 @@ def load(path):
         return None
 
 def valid_row(row):
+    if row.get("error") or row.get("full_correct") is False or row.get("sampled_correct") is False:return False
     return row.get("full_correct") is True or row.get("sampled_correct") is True or row.get("status")=="pass"
 
 def record(root, exit_code):
