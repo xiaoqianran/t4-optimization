@@ -25,6 +25,12 @@ ATOL16,RTOL16=.002,.01
 ATOL4,RTOL4=.001,.01
 SHA=lambda b:hashlib.sha256(b).hexdigest()
 
+def as_bytes(value):
+    if isinstance(value,bytes):return value
+    if isinstance(value,(bytearray,memoryview)):return bytes(value)
+    if isinstance(value,list):return bytes(value)
+    raise TypeError(f"expected binary artifact, got {type(value).__name__}")
+
 def cpu_preflight(source,ref_source):
     nvcc=shutil.which("nvcc")
     if not nvcc or not shutil.which("cuobjdump") or not shutil.which("g++"):
@@ -237,6 +243,8 @@ def run_track(d,fs,track,record,fixture,cubin_sha):
     return rows
 
 def run(track,cubin,reference_binary,records):
+    cubin=as_bytes(cubin)
+    reference_binary=as_bytes(reference_binary)
     if track not in TRACKS or not cubin or not reference_binary or not records:raise ValueError("missing M11 CPU artifacts")
     start=time.time();d=Driver();before=telemetry();measured_start=time.time();rows=[]
     try:

@@ -1,6 +1,6 @@
 import struct
 import unittest
-from int4_lab import parse_fixture,dequant_reference,compare,CASES,TRACKS
+from int4_lab import parse_fixture,dequant_reference,compare,CASES,TRACKS,as_bytes
 
 class Int4Test(unittest.TestCase):
     def test_case_contract(self):
@@ -27,6 +27,11 @@ class Int4Test(unittest.TestCase):
         values=struct.unpack("<64e",got)
         qs=[-7,7,0,-1,7,-8,1,1]*8
         self.assertEqual(list(values),[q*.5 for q in qs])
+    def test_binary_artifact_normalization(self):
+        self.assertEqual(as_bytes([0,1,255]),bytes([0,1,255]))
+        self.assertEqual(as_bytes(bytearray([1,2])),bytes([1,2]))
+        with self.assertRaises(TypeError):as_bytes({"not":"binary"})
+
     def test_full_compare_gate(self):
         ref=struct.pack("<4f",1.0,-2.0,0.0,4.0)
         self.assertTrue(compare(ref,ref)["full_correct"])

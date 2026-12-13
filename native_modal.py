@@ -81,6 +81,8 @@ def main(run_id:str,budget:float=.25,suite:str="m07"):
         if suite=="m11":
             cubin=info["int4_cuda"].pop("cubin")
             reference_binary=info["int4_cuda"].pop("reference_binary")
+            cubin=bytes(cubin) if isinstance(cubin,list) else cubin
+            reference_binary=bytes(reference_binary) if isinstance(reference_binary,list) else reference_binary
             records=info["int4_cuda"].pop("records")
             atomic(root/"references.json",records)
             print("CPU_REFERENCES_READY",sum(map(len,records.values())),"cubin_bytes",len(cubin),"reference_exe_bytes",len(reference_binary),flush=True)
