@@ -1,6 +1,6 @@
 # SM75 operator and optimization registry
 
-Single shared decision ledger across backends. This is a catalog of evidence and recoverable source pointers, not a packaged CUDA binary library. All measurements below are historical Kaggle experiments; no independent Modal or Colab qualification yet. Exact implementations and pinned versions are in evidence.md, compiler.md, profile-guided.md, hot-baseline.md and the recorded phase source archives. Preserve those hashes; do not reimplement a historical candidate under its old ID.
+Single shared decision ledger across backends. This is a catalog of evidence and recoverable source pointers, not a packaged CUDA binary library. The initial candidate families below refer to historical Kaggle experiments; independent Modal screening is indexed separately. No verified Colab qualification. Exact implementations and pinned versions are in evidence.md, compiler.md, profile-guided.md, hot-baseline.md and the recorded phase source archives. Preserve those hashes; do not reimplement a historical candidate under its old ID.
 
 | Candidate family | Current status on historical workload | Source/evidence |
 |---|---|---|
@@ -16,11 +16,19 @@ Single shared decision ledger across backends. This is a catalog of evidence and
 | INT4/W4A16, AWQ/GPTQ/Marlin | Unqualified for current model; verify actual SM75 kernels and quality | research-roadmap.md |
 | KernelBench / KernelAgent / Helion | Research tooling, not installed or qualified by this record | research-roadmap.md |
 
+## New Modal screening candidates (not engine-qualified)
+
+| Candidate | Status and decision | Evidence |
+|---|---|---|
+| M08-register-MMA | microbench-pass; native FP16/INT8/INT4 fragments fully checked, 4-chain benefit not qualified | modal-m08.md |
+| M08-GemmEx-TN | microbench-pass; 1.75–3.40x INT8 compared with NN for tested shapes; layout preparation and actual dispatch unknown | modal-m08.md |
+| M08-bias-relu-scale | microbench-pass; 64 MiB ~2.99x, 1 MiB unstable; no model claim | modal-m08.md |
+
 ## Platform qualification index
 | Backend | Current evidence | Next gate |
 |---|---|---|
 | Kaggle | Phase 1–20 historical measurements; dual T4 hot-state baseline and recovery metadata retained | Reconcile live archive/release; use matched baseline for any new run |
-| Modal | T4 migration procedure only; no verified performance in this Skill | Authorized actual T4, ABI/dispatch/numerical gate, local A/A and A/B |
+| Modal | M07 native memory/GEMM, M08 48/48 full constructed-output screening (see modal-m07.md, modal-m08.md) | Sustained thermal/clock repeat, actual dispatch and dynamic layout costs; real chains and models still unqualified |
 | Colab | Provisional platform procedure only; no verified connector or performance | Authorized actual T4 assignment, durable output and termination path, local correctness and timing |
 
 ## Register an implementation/result

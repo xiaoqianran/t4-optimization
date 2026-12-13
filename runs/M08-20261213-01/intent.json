@@ -1,0 +1,26 @@
+{
+  "app_id": "ap-r01t7rq2joX62P6zH2rRAy",
+  "tracks": [
+    "mma_fp16",
+    "mma_int8",
+    "mma_int4",
+    "gemm_layout",
+    "fusion"
+  ],
+  "budget_target": 0.25,
+  "estimated_resource_cost": 0.06339589999999999,
+  "base_image": "im-QufbPbkJiY57ZDfoZ6eG0O",
+  "suite": "m08",
+  "started_unix": 1797166176.9401078,
+  "git_revision": "506df2f86be48e1b2804f42d6d8d234549a7a0f7",
+  "source_sha256": {
+    "native_lab.py": "f4351294dd384067eb37ecc37a4d06a2be17e8016d0d9d02e610b940eea4d5ad",
+    "sm75_lab.py": "a6b499bdf2047836a2663b079ebac3900de2198c681a5a16baaf91d10cc6ae5a",
+    "native_modal.py": "f729dedceb6e8525d5dae5c5bb986e185e4f6556c595d647e43194cb31aaa7f1",
+    "lab_config.py": "b76d019180890c5c21317fcddbd3af508f796d99f63d003dffa17ca74e03563d",
+    "run_modal.sh": "3226e52f85e224a013410a869477de7de081538ea6039a7799c21f14e268d106"
+  },
+  "gpu_timeout_s": 45,
+  "startup_timeout_s": 25,
+  "price_note": "estimated only, not hard cap"
+}

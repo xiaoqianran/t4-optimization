@@ -15,3 +15,6 @@
 
 ## Decision gate
 Verify tool versions and source first. Test standalone vs actual original operator with identical shape/strides/data type/reference and CUDA Graph regime. Require numerical validation (incl zeros/rounding), measured speed, reproducible result on the target card; require both cards for a dual-card claim, full graph/dispatch correctness, and actual model >=2% throughput gain with quality and energy/latency constraints. Negative results are useful research outcomes. A 300s independent replay holdout is a stability test, not distinct corpus production throughput; record unique IDs separately. No new GPU session for status requests or skill updates.
+
+## Canonical repository roadmap
+From M08 onward use https://github.com/xiaoqianran/t4-optimization/blob/main/ROADMAP.md and pinned source analysis at research/upstreams.md. The preceding directions are historical context. See [M08](modal-m08.md) for latest Modal evidence.

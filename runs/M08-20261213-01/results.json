@@ -1,0 +1,1410 @@
+[
+  {
+    "track": "mma_fp16",
+    "started_unix": 1797166199.311351,
+    "measured_start_unix": 1797166199.5891004,
+    "measured_end_unix": 1797166199.8411872,
+    "ended_unix": 1797166199.841188,
+    "task_id": "ta-01M9QQ7STEQWZKAYG0B1J08A1R",
+    "telemetry_before": "GPU-73b52dd9-0572-aa1a-e5d6-c2bd2d8dc8d7, Tesla T4, 620.70.10, 720, 5000, 27.59, 25.51, 70.00",
+    "telemetry_after": "GPU-73b52dd9-0572-aa1a-e5d6-c2bd2d8dc8d7, Tesla T4, 620.70.10, 690, 5000, 27.78, 27.14, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "register_mma",
+        "dtype": "fp16",
+        "phase": 0,
+        "chains": 1,
+        "tile": [
+          16,
+          8,
+          8
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 10737418240,
+        "tera_ops": 27.342267881942398,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "expected": [
+          131072,
+          -131072
+        ],
+        "registers_per_thread": 16,
+        "local_bytes_per_thread": 0,
+        "ms": 0.3927040100097656,
+        "samples_ms": [
+          0.39346399903297424,
+          0.39315199851989746,
+          0.39269599318504333,
+          0.3927040100097656,
+          0.39243200421333313
+        ],
+        "spread_pct": 0.2627920248676478
+      },
+      {
+        "name": "register_mma",
+        "dtype": "fp16",
+        "phase": 1,
+        "chains": 4,
+        "tile": [
+          16,
+          8,
+          8
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 10737418240,
+        "tera_ops": 26.609383816703282,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1310720,
+        "expected": [
+          32768,
+          -32768
+        ],
+        "registers_per_thread": 26,
+        "local_bytes_per_thread": 0,
+        "ms": 0.40351998805999756,
+        "samples_ms": [
+          0.4039680063724518,
+          0.4039680063724518,
+          0.40351998805999756,
+          0.40349599719047546,
+          0.4034639894962311
+        ],
+        "spread_pct": 0.12490505827080942
+      },
+      {
+        "name": "register_mma",
+        "dtype": "fp16",
+        "phase": 2,
+        "chains": 4,
+        "tile": [
+          16,
+          8,
+          8
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 10737418240,
+        "tera_ops": 26.613603897729707,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1310720,
+        "expected": [
+          32768,
+          -32768
+        ],
+        "registers_per_thread": 26,
+        "local_bytes_per_thread": 0,
+        "ms": 0.4034560024738312,
+        "samples_ms": [
+          0.40353599190711975,
+          0.40380001068115234,
+          0.4034560024738312,
+          0.4034560024738312,
+          0.4031279981136322
+        ],
+        "spread_pct": 0.16656402765100253
+      },
+      {
+        "name": "register_mma",
+        "dtype": "fp16",
+        "phase": 3,
+        "chains": 1,
+        "tile": [
+          16,
+          8,
+          8
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 10737418240,
+        "tera_ops": 27.342267881942398,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "expected": [
+          131072,
+          -131072
+        ],
+        "registers_per_thread": 16,
+        "local_bytes_per_thread": 0,
+        "ms": 0.3927040100097656,
+        "samples_ms": [
+          0.3927119970321655,
+          0.39313599467277527,
+          0.3927040100097656,
+          0.39242398738861084,
+          0.39269599318504333
+        ],
+        "spread_pct": 0.18130889066977512
+      }
+    ]
+  },
+  {
+    "track": "mma_int4",
+    "started_unix": 1797166199.710156,
+    "measured_start_unix": 1797166200.0363097,
+    "measured_end_unix": 1797166200.149214,
+    "ended_unix": 1797166200.149215,
+    "task_id": "ta-01M9QQ7SSJJZPZ09E0FCT35SSR",
+    "telemetry_before": "GPU-f4891115-8cda-d634-a9cf-5e0ea844964d, Tesla T4, 620.70.10, 585, 5000, 40.06, 26.63, 70.00",
+    "telemetry_after": "GPU-f4891115-8cda-d634-a9cf-5e0ea844964d, Tesla T4, 620.70.10, 675, 5000, 40.28, 27.72, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "register_mma",
+        "dtype": "int4",
+        "phase": 0,
+        "chains": 1,
+        "tile": [
+          8,
+          8,
+          32
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 21474836480,
+        "tera_ops": 101.36142538380764,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 163840,
+        "expected": [
+          -458752,
+          -376832
+        ],
+        "registers_per_thread": 11,
+        "local_bytes_per_thread": 0,
+        "ms": 0.21186399459838867,
+        "samples_ms": [
+          0.21196000277996063,
+          0.21186399459838867,
+          0.21094399690628052,
+          0.21211199462413788,
+          0.21110400557518005
+        ],
+        "spread_pct": 0.5512959953726106
+      },
+      {
+        "name": "register_mma",
+        "dtype": "int4",
+        "phase": 1,
+        "chains": 4,
+        "tile": [
+          8,
+          8,
+          32
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 21474836480,
+        "tera_ops": 103.67505380380868,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 655360,
+        "expected": [
+          -114688,
+          -94208
+        ],
+        "registers_per_thread": 17,
+        "local_bytes_per_thread": 0,
+        "ms": 0.20713600516319275,
+        "samples_ms": [
+          0.20788000524044037,
+          0.20693600177764893,
+          0.20713600516319275,
+          0.20691199600696564,
+          0.20722399652004242
+        ],
+        "spread_pct": 0.4673302609616722
+      },
+      {
+        "name": "register_mma",
+        "dtype": "int4",
+        "phase": 2,
+        "chains": 4,
+        "tile": [
+          8,
+          8,
+          32
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 21474836480,
+        "tera_ops": 103.78729553832662,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 655360,
+        "expected": [
+          -114688,
+          -94208
+        ],
+        "registers_per_thread": 17,
+        "local_bytes_per_thread": 0,
+        "ms": 0.20691199600696564,
+        "samples_ms": [
+          0.20761600136756897,
+          0.20691199600696564,
+          0.2070160061120987,
+          0.20683999359607697,
+          0.20685599744319916
+        ],
+        "spread_pct": 0.3750424269581162
+      },
+      {
+        "name": "register_mma",
+        "dtype": "int4",
+        "phase": 3,
+        "chains": 1,
+        "tile": [
+          8,
+          8,
+          32
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 21474836480,
+        "tera_ops": 101.80349663868829,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 163840,
+        "expected": [
+          -458752,
+          -376832
+        ],
+        "registers_per_thread": 11,
+        "local_bytes_per_thread": 0,
+        "ms": 0.21094399690628052,
+        "samples_ms": [
+          0.2115360051393509,
+          0.21135999262332916,
+          0.21094399690628052,
+          0.21094399690628052,
+          0.21035200357437134
+        ],
+        "spread_pct": 0.5612871578922384
+      }
+    ]
+  },
+  {
+    "track": "mma_int8",
+    "started_unix": 1797166199.6951632,
+    "measured_start_unix": 1797166200.2910078,
+    "measured_end_unix": 1797166200.488871,
+    "ended_unix": 1797166200.4888723,
+    "task_id": "ta-01M9QQ7SSJP56CHQ566ANQ0TQR",
+    "telemetry_before": "GPU-8cc307cd-03da-fc0a-dd3d-ffbc5891ed21, Tesla T4, 620.70.10, 630, 5000, 35.91, 26.43, 70.00",
+    "telemetry_after": "GPU-8cc307cd-03da-fc0a-dd3d-ffbc5891ed21, Tesla T4, 620.70.10, 585, 5000, 36.03, 27.24, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "register_mma",
+        "dtype": "int8",
+        "phase": 0,
+        "chains": 1,
+        "tile": [
+          8,
+          8,
+          16
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 10737418240,
+        "tera_ops": 47.44855669059034,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 163840,
+        "expected": [
+          -49152,
+          -147456
+        ],
+        "registers_per_thread": 11,
+        "local_bytes_per_thread": 0,
+        "ms": 0.22629599273204803,
+        "samples_ms": [
+          0.2269279956817627,
+          0.22672800719738007,
+          0.2258799970149994,
+          0.22629599273204803,
+          0.22624799609184265
+        ],
+        "spread_pct": 0.4631096883824263
+      },
+      {
+        "name": "register_mma",
+        "dtype": "int8",
+        "phase": 1,
+        "chains": 4,
+        "tile": [
+          8,
+          8,
+          16
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 10737418240,
+        "tera_ops": 48.401634155746116,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 655360,
+        "expected": [
+          -12288,
+          -36864
+        ],
+        "registers_per_thread": 17,
+        "local_bytes_per_thread": 0,
+        "ms": 0.2218399941921234,
+        "samples_ms": [
+          0.22180800139904022,
+          0.2218399941921234,
+          0.22195200622081757,
+          0.22191999852657318,
+          0.22169600427150726
+        ],
+        "spread_pct": 0.1153993671170914
+      },
+      {
+        "name": "register_mma",
+        "dtype": "int8",
+        "phase": 2,
+        "chains": 4,
+        "tile": [
+          8,
+          8,
+          16
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 10737418240,
+        "tera_ops": 48.4278300347709,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 655360,
+        "expected": [
+          -12288,
+          -36864
+        ],
+        "registers_per_thread": 17,
+        "local_bytes_per_thread": 0,
+        "ms": 0.22171999514102936,
+        "samples_ms": [
+          0.22220799326896667,
+          0.22179999947547913,
+          0.22171999514102936,
+          0.22169600427150726,
+          0.22168800234794617
+        ],
+        "spread_pct": 0.23452594823022496
+      },
+      {
+        "name": "register_mma",
+        "dtype": "int8",
+        "phase": 3,
+        "chains": 1,
+        "tile": [
+          8,
+          8,
+          16
+        ],
+        "blocks": 320,
+        "threads": 128,
+        "loops": 512,
+        "logical_ops": 10737418240,
+        "tera_ops": 47.43681498743201,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 163840,
+        "expected": [
+          -49152,
+          -147456
+        ],
+        "registers_per_thread": 11,
+        "local_bytes_per_thread": 0,
+        "ms": 0.2263520061969757,
+        "samples_ms": [
+          0.22578400373458862,
+          0.22648000717163086,
+          0.2261199951171875,
+          0.2263520061969757,
+          0.22668799757957458
+        ],
+        "spread_pct": 0.3993752298352901
+      }
+    ]
+  },
+  {
+    "track": "gemm_layout",
+    "started_unix": 1797166199.7828493,
+    "measured_start_unix": 1797166200.288318,
+    "measured_end_unix": 1797166202.3777285,
+    "ended_unix": 1797166202.3777514,
+    "task_id": "ta-01M9QQ7T5JVNYB2T2940K6JG4R",
+    "telemetry_before": "GPU-4b7d3f87-2656-9c3b-a50b-824bcfc85b04, Tesla T4, 620.70.10, 585, 5000, 37.69, 26.76, 70.00",
+    "telemetry_after": "GPU-4b7d3f87-2656-9c3b-a50b-824bcfc85b04, Tesla T4, 620.70.10, 585, 5000, 38.25, 31.87, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 0,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 32,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "tera_ops": 5.700234997220029,
+        "ms": 0.18836799263954163,
+        "samples_ms": [
+          0.18836799263954163,
+          0.1897200047969818,
+          0.1881520003080368,
+          0.1878959983587265,
+          0.1884240061044693
+        ],
+        "spread_pct": 0.9683207920284543
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 1,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "tera_ops": 5.74537614038704,
+        "ms": 0.18688799440860748,
+        "samples_ms": [
+          0.18688000738620758,
+          0.18688799440860748,
+          0.1865919977426529,
+          0.18688799440860748,
+          0.18724000453948975
+        ],
+        "spread_pct": 0.34673537959857725
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 2,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "tera_ops": 5.7441464139759395,
+        "ms": 0.18692800402641296,
+        "samples_ms": [
+          0.18692800402641296,
+          0.1873680055141449,
+          0.187391996383667,
+          0.18688000738620758,
+          0.18688000738620758
+        ],
+        "spread_pct": 0.2738963592566192
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 3,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 32,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "tera_ops": 5.696122360360932,
+        "ms": 0.18850399553775787,
+        "samples_ms": [
+          0.18935200572013855,
+          0.18850399553775787,
+          0.18808799982070923,
+          0.18884000182151794,
+          0.18849599361419678
+        ],
+        "spread_pct": 0.6705459456301749
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 0,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 32,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "tera_ops": 2.141316704656385,
+        "ms": 0.5014399886131287,
+        "samples_ms": [
+          0.5022479891777039,
+          0.5015040040016174,
+          0.5009199976921082,
+          0.5014399886131287,
+          0.501416027545929
+        ],
+        "spread_pct": 0.2648355766895719
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 1,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "tera_ops": 7.281777520215079,
+        "ms": 0.14745600521564484,
+        "samples_ms": [
+          0.14746400713920593,
+          0.1475359946489334,
+          0.14745600521564484,
+          0.14710399508476257,
+          0.14680799841880798
+        ],
+        "spread_pct": 0.493704023149671
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 2,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "tera_ops": 7.286917446857165,
+        "ms": 0.14735199511051178,
+        "samples_ms": [
+          0.14791999757289886,
+          0.1470559984445572,
+          0.14745600521564484,
+          0.14735199511051178,
+          0.14708000421524048
+        ],
+        "spread_pct": 0.586350478453779
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 3,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 32,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "tera_ops": 2.1421368655908397,
+        "ms": 0.5012480020523071,
+        "samples_ms": [
+          0.5017920136451721,
+          0.501255989074707,
+          0.5009279847145081,
+          0.5012480020523071,
+          0.5004400014877319
+        ],
+        "spread_pct": 0.26972918633181864
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 0,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 256,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "tera_ops": 16.447998083953774,
+        "ms": 0.5222480297088623,
+        "samples_ms": [
+          0.5225600004196167,
+          0.5223919749259949,
+          0.5222480297088623,
+          0.5222399830818176,
+          0.5222480297088623
+        ],
+        "spread_pct": 0.06127688753128899
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 1,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "tera_ops": 17.47598207013216,
+        "ms": 0.4915280044078827,
+        "samples_ms": [
+          0.49190399050712585,
+          0.4915280044078827,
+          0.4915280044078827,
+          0.490231990814209,
+          0.4909200072288513
+        ],
+        "spread_pct": 0.34016366878852367
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 2,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "tera_ops": 17.494775255387193,
+        "ms": 0.4909999966621399,
+        "samples_ms": [
+          0.4914720058441162,
+          0.4922800064086914,
+          0.49085599184036255,
+          0.4909999966621399,
+          0.49088001251220703
+        ],
+        "spread_pct": 0.29002333564346855
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 3,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 256,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "tera_ops": 16.447243474106124,
+        "ms": 0.522271990776062,
+        "samples_ms": [
+          0.5227680206298828,
+          0.5227599740028381,
+          0.5220959782600403,
+          0.5217360258102417,
+          0.522271990776062
+        ],
+        "spread_pct": 0.19759719798636655
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 0,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 256,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "tera_ops": 9.000199911772105,
+        "ms": 0.9544159770011902,
+        "samples_ms": [
+          0.9538639783859253,
+          0.9522240161895752,
+          0.9579280018806458,
+          0.9580879807472229,
+          0.9544159770011902
+        ],
+        "spread_pct": 0.6144034361277664
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 1,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "tera_ops": 15.665229017148615,
+        "ms": 0.5483440160751343,
+        "samples_ms": [
+          0.5519840121269226,
+          0.5472400188446045,
+          0.5483440160751343,
+          0.5482879877090454,
+          0.5484399795532227
+        ],
+        "spread_pct": 0.8651490931320917
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 2,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "tera_ops": 15.782661170789698,
+        "ms": 0.544264018535614,
+        "samples_ms": [
+          0.5484640002250671,
+          0.5469920039176941,
+          0.5432400107383728,
+          0.5433840155601501,
+          0.544264018535614
+        ],
+        "spread_pct": 0.9598263542664273
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 3,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 256,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "tera_ops": 8.99680625661343,
+        "ms": 0.9547759890556335,
+        "samples_ms": [
+          0.9554240107536316,
+          0.9579600095748901,
+          0.9547759890556335,
+          0.9518319964408875,
+          0.9538559913635254
+        ],
+        "spread_pct": 0.6418273191038127
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 0,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "tera_ops": 17.857600960349693,
+        "ms": 0.9620479941368103,
+        "samples_ms": [
+          0.963703989982605,
+          0.9620479941368103,
+          0.964024007320404,
+          0.9616079926490784,
+          0.9615280032157898
+        ],
+        "spread_pct": 0.25944694233823307
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 1,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "tera_ops": 18.020640408803583,
+        "ms": 0.9533439874649048,
+        "samples_ms": [
+          0.9544159770011902,
+          0.9524080157279968,
+          0.9533439874649048,
+          0.9533519744873047,
+          0.9531919956207275
+        ],
+        "spread_pct": 0.2106229545258739
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 2,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "tera_ops": 18.030323792972126,
+        "ms": 0.9528319835662842,
+        "samples_ms": [
+          0.9528319835662842,
+          0.9526079893112183,
+          0.9536960124969482,
+          0.9524319767951965,
+          0.9533839821815491
+        ],
+        "spread_pct": 0.1326609227600278
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "fp16",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 3,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "tera_ops": 17.840392243732737,
+        "ms": 0.9629759788513184,
+        "samples_ms": [
+          0.9635440111160278,
+          0.9609599709510803,
+          0.9610239863395691,
+          0.9636480212211609,
+          0.9629759788513184
+        ],
+        "spread_pct": 0.27913990889855794
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 0,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "tera_ops": 10.388369314380476,
+        "ms": 1.6537599563598633,
+        "samples_ms": [
+          1.6543840169906616,
+          1.654047966003418,
+          1.6537599563598633,
+          1.6536959409713745,
+          1.6533039808273315
+        ],
+        "spread_pct": 0.065307916011425
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 1,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "tera_ops": 29.962658336190685,
+        "ms": 0.5733759999275208,
+        "samples_ms": [
+          0.5739840269088745,
+          0.5732799768447876,
+          0.5733759999275208,
+          0.574455976486206,
+          0.569096028804779
+        ],
+        "spread_pct": 0.934805028830042
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 2,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "tera_ops": 29.917994322170568,
+        "ms": 0.5742319822311401,
+        "samples_ms": [
+          0.57396000623703,
+          0.5747759938240051,
+          0.5742319822311401,
+          0.5734959840774536,
+          0.5745919942855835
+        ],
+        "spread_pct": 0.22290812531515938
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 3,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "tera_ops": 10.38485248764548,
+        "ms": 1.6543200016021729,
+        "samples_ms": [
+          1.6547199487686157,
+          1.6543200016021729,
+          1.653704047203064,
+          1.6544320583343506,
+          1.6537599563598633
+        ],
+        "spread_pct": 0.06140901183373708
+      }
+    ]
+  },
+  {
+    "track": "fusion",
+    "started_unix": 1797166201.6280391,
+    "measured_start_unix": 1797166202.1458688,
+    "measured_end_unix": 1797166202.8643985,
+    "ended_unix": 1797166202.8643997,
+    "task_id": "ta-01M9QQ7STETXC1GG8QFDCHK7FR",
+    "telemetry_before": "GPU-2ed9e6ca-9014-7121-8ccf-c3ec511f7e44, Tesla T4, 620.70.06, 585, 5000, 67.06, 28.36, 70.00",
+    "telemetry_after": "GPU-2ed9e6ca-9014-7121-8ccf-c3ec511f7e44, Tesla T4, 620.70.06, 585, 5000, 67.28, 39.65, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "bias_relu_scale",
+        "mib": 1,
+        "phase": 0,
+        "variant": "separate",
+        "logical_bytes": 6291456,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 262144,
+        "ms": 0.03216800093650818,
+        "samples_ms": [
+          0.033271998167037964,
+          0.03216800093650818,
+          0.03143199905753136,
+          0.031231999397277832,
+          0.036743998527526855
+        ],
+        "spread_pct": 17.13503783193855
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 1,
+        "phase": 1,
+        "variant": "fused",
+        "logical_bytes": 2097152,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 262144,
+        "ms": 0.012439999729394913,
+        "samples_ms": [
+          0.013000000268220901,
+          0.012663999572396278,
+          0.012280000373721123,
+          0.012280000373721123,
+          0.012439999729394913
+        ],
+        "spread_pct": 5.78778062831035
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 1,
+        "phase": 2,
+        "variant": "fused",
+        "logical_bytes": 2097152,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 262144,
+        "ms": 0.012295999564230442,
+        "samples_ms": [
+          0.012760000303387642,
+          0.012280000373721123,
+          0.0122079998254776,
+          0.012295999564230442,
+          0.012695999816060066
+        ],
+        "spread_pct": 4.489268847372388
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 1,
+        "phase": 3,
+        "variant": "separate",
+        "logical_bytes": 6291456,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 262144,
+        "ms": 0.03622400015592575,
+        "samples_ms": [
+          0.03622400015592575,
+          0.031231999397277832,
+          0.03787999972701073,
+          0.03152000159025192,
+          0.038311999291181564
+        ],
+        "spread_pct": 19.545052626512707
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 16,
+        "phase": 0,
+        "variant": "separate",
+        "logical_bytes": 100663296,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "ms": 0.43639999628067017,
+        "samples_ms": [
+          0.437063992023468,
+          0.43639999628067017,
+          0.43617600202560425,
+          0.4362480044364929,
+          0.43674400448799133
+        ],
+        "spread_pct": 0.20348075284873737
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 16,
+        "phase": 1,
+        "variant": "fused",
+        "logical_bytes": 33554432,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "ms": 0.1486160010099411,
+        "samples_ms": [
+          0.1491439938545227,
+          0.1481200009584427,
+          0.1486160010099411,
+          0.14815999567508698,
+          0.1496960073709488
+        ],
+        "spread_pct": 1.0604554030495563
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 16,
+        "phase": 2,
+        "variant": "fused",
+        "logical_bytes": 33554432,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "ms": 0.14847199618816376,
+        "samples_ms": [
+          0.14847199618816376,
+          0.15160000324249268,
+          0.14847999811172485,
+          0.14796000719070435,
+          0.1483200043439865
+        ],
+        "spread_pct": 2.4516381171135033
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 16,
+        "phase": 3,
+        "variant": "separate",
+        "logical_bytes": 100663296,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "ms": 0.43691200017929077,
+        "samples_ms": [
+          0.43691200017929077,
+          0.4362640082836151,
+          0.4370479881763458,
+          0.43672001361846924,
+          0.43724000453948975
+        ],
+        "spread_pct": 0.2233850879522936
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 64,
+        "phase": 0,
+        "variant": "separate",
+        "logical_bytes": 402653184,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 16777216,
+        "ms": 1.7110960483551025,
+        "samples_ms": [
+          1.711359977722168,
+          1.7126400470733643,
+          1.71071195602417,
+          1.7110960483551025,
+          1.7110960483551025
+        ],
+        "spread_pct": 0.11268163765837887
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 64,
+        "phase": 1,
+        "variant": "fused",
+        "logical_bytes": 134217728,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 16777216,
+        "ms": 0.5716639757156372,
+        "samples_ms": [
+          0.5724319815635681,
+          0.571399986743927,
+          0.5716639757156372,
+          0.5721679925918579,
+          0.5716239809989929
+        ],
+        "spread_pct": 0.18052472492240065
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 64,
+        "phase": 2,
+        "variant": "fused",
+        "logical_bytes": 134217728,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 16777216,
+        "ms": 0.5720239877700806,
+        "samples_ms": [
+          0.5724560022354126,
+          0.5720239877700806,
+          0.5719919800758362,
+          0.5719839930534363,
+          0.5723199844360352
+        ],
+        "spread_pct": 0.0825156273282088
+      },
+      {
+        "name": "bias_relu_scale",
+        "mib": 64,
+        "phase": 3,
+        "variant": "separate",
+        "logical_bytes": 402653184,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 16777216,
+        "ms": 1.7111040353775024,
+        "samples_ms": [
+          1.7111040353775024,
+          1.7111040353775024,
+          1.710960030555725,
+          1.7117279767990112,
+          1.7105439901351929
+        ],
+        "spread_pct": 0.06919431193773962
+      }
+    ]
+  }
+]

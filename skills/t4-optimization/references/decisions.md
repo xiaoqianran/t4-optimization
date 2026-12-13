@@ -29,3 +29,6 @@ Record phase / source and config hashes / model and data revisions / baseline an
 
 ## Cross-platform policy
 Kaggle evidence is preserved unchanged; Modal and Colab T4 have not yet been independently qualified. Keep T4-specific platform help alongside shared operator evidence; runtime Skills handle generic lifecycle. Use [platform-portability.md](platform-portability.md) and [operator-registry.md](operator-registry.md) to choose the smallest experiment. Preserve a separate baseline for each hardware/software fingerprint and workload; do not pool or extrapolate single- and dual-card rates.
+
+## Modal continuation (2026-12-13)
+M07 and M08 native screening are closed with release evidence in the private t4-optimization repository. See [M08](modal-m08.md) and [M07](modal-m07.md); use canonical repository ROADMAP and upstream analysis. M08 TN layout and fusion gains are scoped to constructed inputs; no Kaggle engine default changes.
