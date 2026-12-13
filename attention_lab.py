@@ -42,20 +42,21 @@ def inputs(case):
         return b"".join(parts)
     return mat(q,h),mat(k,g),mat(k,g)
 
-def compile_reference(exe):
-    subprocess.run(["g++","-O3","-std=c++17","-fopenmp-simd","kernels/attention_ref.cpp","-o",str(exe)],check=True,timeout=20)
-def prepare(track,exe):
+def compile_reference(exe,source=Path("kernels/attention_ref.cpp")):
+    subprocess.run(["g++","-O3","-std=c++17","-fopenmp-simd",str(source),"-o",str(exe)],check=True,timeout=20)
+def prepare(track,exe,keep_ref=True):
     data=[]
     for case in CASES[track]:
         raw=b"".join(inputs(case))
         start=time.monotonic()
         r=subprocess.run([str(exe),*map(str,case[:6])],input=raw,capture_output=True,check=True,timeout=25)
         assert len(r.stdout)==case[0]*case[2]*case[3]*4
-        data.append(dict(case=case,input_sha256=SHA(raw),reference_sha256=SHA(r.stdout),ref=r.stdout,
+        data.append(dict(case=case,input_sha256=SHA(raw),reference_sha256=SHA(r.stdout),
                          cpu_reference_s=time.monotonic()-start))
+        if keep_ref:data[-1]["ref"]=r.stdout
     return data
 
-def cpu_preflight(source):
+def cpu_preflight(source,ref_source):
     nvcc=shutil.which("nvcc")
     if not nvcc or not shutil.which("cuobjdump"):raise RuntimeError("pinned image lacks nvcc/cuobjdump; no GPU allocation")
     with tempfile.TemporaryDirectory() as tmp:
@@ -67,7 +68,11 @@ def cpu_preflight(source):
         counts={k:q.stdout.count(k) for k in ("HMMA","LDSM")}
         if not counts["HMMA"]:raise RuntimeError("missing Tensor Core SASS in compiled cubin")
         binary=b.read_bytes()
-        return dict(cubin=binary,cubin_sha256=SHA(binary),source_sha256=SHA(source.encode()),static_sass_counts=counts,
+        rp=Path(tmp)/"ref.cpp";rp.write_text(ref_source)
+        exe=Path(tmp)/"reference";compile_reference(exe,rp)
+        reference_binary=exe.read_bytes()
+        references={t:prepare(t,exe,keep_ref=False) for t in TRACKS}
+        return dict(reference_binary=reference_binary,reference_binary_sha256=SHA(reference_binary),references=references,cubin=binary,cubin_sha256=SHA(binary),source_sha256=SHA(source.encode()),static_sass_counts=counts,
                     nvcc_version=subprocess.check_output([nvcc,"--version"],text=True).strip(),
                     compile_log=r.stderr[-8000:])
 
@@ -159,17 +164,21 @@ def experiment(d,fs,case_record,cubin_sha,decode):
     finally:destroy(handle)
     return rows
 
-def run(track,cubin,records):
-    if track not in TRACKS or not cubin or not records:raise ValueError("missing prepared M10 input")
+def run(track,cubin,records,reference_binary):
+    if track not in TRACKS or not cubin or not records or not reference_binary:raise ValueError("missing prepared M10 input")
     if [tuple(x["case"]) for x in records]!=list(CASES[track]):raise ValueError("case order")
     start=time.time();d=Driver();before=telemetry();measured_start=time.time();rows=[]
     try:
         names=["material_softmax","online_wmma_64","online_wmma_96","online_wmma_128","decode_tile","decode_merge"]
         digest=SHA(cubin)
-        with module(d,cubin,names) as fs:
-            for record in records:
-                rows.extend(experiment(d,fs,record,digest,track=="decode_gqa"))
+        with tempfile.TemporaryDirectory() as tmp,module(d,cubin,names) as fs:
+            exe=Path(tmp)/"reference";exe.write_bytes(reference_binary);exe.chmod(0o700)
+            regenerated=prepare(track,exe)
+            for record,actual in zip(records,regenerated):
+                if record["input_sha256"]!=actual["input_sha256"] or record["reference_sha256"]!=actual["reference_sha256"]:
+                    raise RuntimeError("CPU reference reconstruction digest mismatch")
+                rows.extend(experiment(d,fs,actual,digest,track=="decode_gqa"))
         return dict(track=track,started_unix=start,measured_start_unix=measured_start,measured_end_unix=time.time(),
-                    task_id=os.getenv("MODAL_TASK_ID"),telemetry_before=before,telemetry_after=telemetry(),**d.props,rows=rows)
+                    reference_binary_sha256=SHA(reference_binary),task_id=os.getenv("MODAL_TASK_ID"),telemetry_before=before,telemetry_after=telemetry(),**d.props,rows=rows)
     finally:d.close()
 
