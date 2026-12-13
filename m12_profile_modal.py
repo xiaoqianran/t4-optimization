@@ -95,6 +95,8 @@ def preflight_and_prepare(run_id: str):
     try:
         from m12_profile.runner import prepare_assets, file_manifest, atomic_json as write_json, compile_sm75_canary
         import inspect
+        import importlib.util
+        import shutil
         import torch
         import triton
         import vllm
@@ -107,6 +109,15 @@ def preflight_and_prepare(run_id: str):
         from sm75_phase14_diag import register
         register()
 
+        vllm_c_spec = None
+        vllm_c_spec_error = None
+        try:
+            spec = importlib.util.find_spec("vllm._C")
+            vllm_c_spec = spec.origin if spec else None
+        except Exception as e:
+            vllm_c_spec_error = f"{type(e).__name__}: {str(e)[:300]}"
+        ncu_path = shutil.which("ncu")
+        nsys_path = shutil.which("nsys")
         info.update({
             "python": __import__("sys").version.split()[0],
             "torch": torch.__version__, "torch_cuda": torch.version.cuda,
@@ -117,6 +128,11 @@ def preflight_and_prepare(run_id: str):
             "async_llm_start_profile": hasattr(AsyncLLM, "start_profile"),
             "async_llm_stop_profile": hasattr(AsyncLLM, "stop_profile"),
             "phase14_plugin_registration": "pass",
+            "vllm_C_spec": vllm_c_spec,
+            "vllm_C_spec_error": vllm_c_spec_error,
+            "vllm_extension_files": [x.name for x in Path(vllm.__file__).parent.rglob("*.so") if "_C" in x.name or "ops" in x.name][:40],
+            "ncu_path": ncu_path,
+            "nsys_path": nsys_path,
         })
         if vllm.__version__ != "0.34.0" or torch.version.cuda != "13.0":
             raise RuntimeError(f"pinned Modal engine ABI mismatch: {info}")
@@ -133,7 +149,7 @@ def preflight_and_prepare(run_id: str):
         write_json(result_dir / "preflight.json", info)
         write_json(result_dir / "manifest.json", file_manifest(result_dir))
         volume.commit()
-        return info
+        return json.dumps(info, ensure_ascii=False)
     except Exception as e:
         info["status"] = "cpu_preflight_failed"
         info["error"] = f"{type(e).__name__}: {str(e)[:1500]}"
@@ -166,7 +182,7 @@ def profile_t4(run_id: str):
         manifest.update({"run_id": run_id, "backend": "Modal"})
         atomic_json(out / "manifest.json", manifest)
         volume.commit()
-        return result
+        return json.dumps(result, ensure_ascii=False)
     except Exception as e:
         atomic_json(out / "gpu-error.json", {"run_id": run_id,
                     "error": f"{type(e).__name__}: {str(e)[:1500]}"})
@@ -203,10 +219,10 @@ def main(run_id: str):
     }
     atomic_json(root / "intent.json", intent)
     try:
-        preflight = preflight_and_prepare.remote(run_id)
+        preflight = json.loads(preflight_and_prepare.remote(run_id))
         atomic_json(root / "preflight.json", preflight)
         print("MODAL_CPU_PREFLIGHT_OK", json.dumps(preflight), flush=True)
-        result = profile_t4.remote(run_id)
+        result = json.loads(profile_t4.remote(run_id))
         atomic_json(root / "summary.json", result)
         rows = [{"status": "pass", "profile_complete": bool(result.get("trace_files") and result.get("diag_files")),
                  "baseline_qualified": result.get("baseline_qualified"),

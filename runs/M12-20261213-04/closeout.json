@@ -1,0 +1,24 @@
+{
+  "run_id": "M12-20261213-04",
+  "exit_code": 1,
+  "status": "incomplete",
+  "app_id": "ap-AEbQBPkcZOPAaSVsypSyqI",
+  "release_verified": true,
+  "account_empty": true,
+  "volume_name": "t4-m12-run",
+  "volume_deleted": true,
+  "expected_tracks": [
+    "m12_profile"
+  ],
+  "returned_tracks": [
+    "m12_profile"
+  ],
+  "rows": 0,
+  "correct_rows": 0,
+  "full_correct_rows": 0,
+  "results_file": "partial.json",
+  "results_sha256": "31e6ca8bb71cb26ad15de9a2cde1a1e724850eed558e77fcfd7a1b29b1a6768d",
+  "git_revision": "09c3fe5070b736f770b7f9c3f9a9387bb8cf8b43",
+  "estimated_resource_cost": 0.4946833333333333,
+  "actual_billed_cost": null
+}

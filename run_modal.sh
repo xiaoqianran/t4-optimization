@@ -76,7 +76,7 @@ PYVERIFY
       if modal volume get --force "$vol" "results/$RUN" "runs/$RUN/modal-artifacts" >"runs/$RUN/volume-get.txt" 2>&1; then
         if python - "$RUN" <<'PYMANIFEST'
 import hashlib,json,pathlib,sys
-root=pathlib.Path("runs")/sys.argv[1]/"modal-artifacts"
+root=pathlib.Path("runs")/sys.argv[1]/"modal-artifacts"/sys.argv[1]
 m=json.loads((root/"manifest.json").read_text())
 listed={item["path"] for item in m.get("files",[])}
 for item in m.get("files",[]):
