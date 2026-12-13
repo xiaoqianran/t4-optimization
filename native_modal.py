@@ -1,5 +1,5 @@
 """Bounded native fallback; no PyTorch image build or model download."""
-import hashlib,json,os,re,subprocess,tempfile,time
+import hashlib,json,os,re,subprocess,tempfile,time,traceback
 from pathlib import Path
 import modal
 from lab_config import RATE
@@ -8,7 +8,7 @@ from sm75_lab import M08_TRACKS, HOT_TRACKS
 from memory_lab import TRACKS as M09_TRACKS, CHAIN_TRACKS
 from attention_lab import TRACKS as M10_TRACKS
 from int4_lab import TRACKS as M11_TRACKS
-SUITES={"m07":("memory","compute"),"m08":M08_TRACKS,"m08h":HOT_TRACKS,"m09":M09_TRACKS,"m09c":CHAIN_TRACKS,"m10":M10_TRACKS,"m10r":M10_TRACKS,"m11":M11_TRACKS}
+SUITES={"m07":("memory","compute"),"m08":M08_TRACKS,"m08h":HOT_TRACKS,"m09":M09_TRACKS,"m09c":CHAIN_TRACKS,"m10":M10_TRACKS,"m10r":M10_TRACKS,"m11":M11_TRACKS,"m11d":("w4a16",)}
 TIMEOUT,STARTUP,TAIL=75,25,5
 app=modal.App("t4-optimization-native")
 image_id=os.getenv("T4_LAB_NATIVE_IMAGE_ID","im-QufbPbkJiY57ZDfoZ6eG0O")
@@ -42,7 +42,7 @@ def probe(track,cubin=None,records=None,reference_binary=None,refine=False):
             from int4_lab import run as int4_run
             return int4_run(track,cubin,records,reference_binary)
         return (sm75_run if track in M08_TRACKS+HOT_TRACKS else legacy_run)(track)
-    except Exception as e:return {"track":track,"fatal":f"{type(e).__name__}: {e}"}
+    except Exception as e:return {"track":track,"fatal":f"{type(e).__name__}: {e}","traceback":traceback.format_exc()[-5000:]}
 
 def atomic(path,data):
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(data,indent=2)+"\n");tmp.replace(path)
