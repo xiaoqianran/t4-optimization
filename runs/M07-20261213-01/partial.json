@@ -1,0 +1,26 @@
+[
+  {
+    "track": "compute",
+    "fatal": "ModuleNotFoundError: No module named 'torch'"
+  },
+  {
+    "track": "memory",
+    "fatal": "ModuleNotFoundError: No module named 'torch'"
+  },
+  {
+    "track": "quant",
+    "fatal": "ModuleNotFoundError: No module named 'torch'"
+  },
+  {
+    "track": "attention",
+    "fatal": "ModuleNotFoundError: No module named 'torch'"
+  },
+  {
+    "track": "compiler",
+    "fatal": "ModuleNotFoundError: No module named 'torch'"
+  },
+  {
+    "track": "execution",
+    "fatal": "ModuleNotFoundError: No module named 'torch'"
+  }
+]

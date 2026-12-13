@@ -1,0 +1,16 @@
+{
+  "app_id": "ap-YoWGjYbGOf1ymOCSqmmEp3",
+  "tracks": [
+    "compute",
+    "memory",
+    "quant",
+    "attention",
+    "compiler",
+    "execution"
+  ],
+  "estimated_resource_cost": 0.1457598,
+  "budget_target": 0.25,
+  "base_image": "im-QufbPbkJiY57ZDfoZ6eG0O",
+  "started_unix": 1797165266.739406,
+  "note": "estimate, not hard spending cap"
+}
