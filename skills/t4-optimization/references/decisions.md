@@ -1,0 +1,31 @@
+# Continuation checkpoint and decision ledger
+
+## Historical Kaggle checkpoint (2026-12-12 UTC)
+- Read [hot-baseline.md](hot-baseline.md) for exact Phase18–20 evidence, source hashes, protocol, and unresolved archive/release. Phase20 Notebook v27 saved with outputs; three continuous periods independently audited (128307 valid executions); remote archives created, CNB raw transfer and release not yet confirmed. Session381870151 still connected at last check, model workers exited, 0 MiB both cards. Before ANY new allocation reconcile the existing owned session and complete archive/release using runtime Skill; check live state, never treat this checkpoint as release proof.
+- **Stable baseline:** A 5292.10 output t/s in 120s, A/A spread 0.56%. Independent 300s held-out A 5297.6767 t/s, 1589303 tokens, 42029 completions, all 24288 unique devtest IDs, five 60s blocks spread 1.44%, target6000=false. Completion-credit with replay, not unique production throughput.
+- **Historical peak:** Phase19 A0 6439.85, A1 6078.03, same multilingual source recipe, 60s each; repeatability failed (5.78%). Do not compare these peak results with Phase20 as strict A/B. Phase8 5800.07 historical 60s retained, original raw summary missing. Phase18 5622.88 on repeated en/zh not matched; clock gate failed. Phase20 resolves stability, not throughput target.
+- **Prefill cadence2:** B 5286.35 t/s, -0.11% aggregate vs A; paired +0.658%/-0.871%; no adoption. 1408 matched quality IDs exact token agreement 98.9347%. Keep cadence1. Do not rerun without new measured mechanism.
+
+## Default versus experimental paths
+| Area | Decision | Evidence / revisit condition |
+|---|---|---|
+| Compiler | Pinned audited Triton-Turing, isolated cache | Phase 5 restored actual SM75 MMA; revalidate after dependency or model change. |
+| Engine | Standard W8A8 model replica/card, original TRITON_ATTN, 256 active sequences, token budget 8192, memory .60, prefix off | Phase20 qualified A: preserve actual Phase8 defaults, resolved async=true, cadence1, scheduled/active limits None, max seqs256, budget8192; keep default graph behavior (historical 512/256). Use no experimental QKV/SwiGLU plugin by default. Original Attention here means standard launch path on the pinned fork, not the official compiler. |
+| Finite workload | Equal one-shot for similar cards | Weighted +0.95% did not pass; coarse dynamic -25.02%. Revisit only for sustained imbalance or new workload. |
+| Continuous arrivals | AsyncLLM; 384 in-flight/card starting window; shared admission qualified for continuous multilingual saturation | Phase 7 shared max tail -88.78%, throughput +0.059%; Phase 8 hot 384 vs 192 +4.89%. |
+| Custom GEMM | CUTLASS baseline | Phase 11 real M8192 gate/up CUTLASS beat tested cuBLAS and Triton; old M256 QKV coverage not observed in four diagnostic windows. Phase 13 paired GEMM failed. No more sweeps without new evidence. |
+| Fusion | Research only; default off | Phase 10 combined candidate 0.997x; Phase 12 24/24 standalone and 0/24 complete-chain qualified. Phase 13 no new candidate beat Phase 12 gates. Retain as research only. |
+| Mixed Graph | Keep prefill cap 512, decode 256 | G actual coverage improved by ~75 points but failed per-card throughput/energy/variation gates. Not causal proof of slower graphs; re-open only with new evidence. |
+| Terminal overlap | Keep async=true | Phase 14 extra scheduled decode rows 997/card equal task counts in aggregate, ~1.51% of all rows. Not per-request proof or GPU time fraction. S sync ablation only; no EOS prediction. |
+| Power / measurement | Optimize tokens/J at unchanged provider cap; qualify hot-state repeatability | Phase 8 sampled SW Power Cap. Phase 16 temperatures/clocks diverged and within-config spread 8.58/10.01%. Phase 17 independent warmup gates did not prevent end-state drift. Phase20 qualified contiguous windows and 300s holdout at ~5298 t/s; clock variation is a covariate, not standalone gate. |
+
+| Prefill cadence2 | Tested; do not adopt | Phase20 A 5292.10 vs B 5286.35 t/s, both paired gains <2%; retain cadence1. No reason to repeat without fresh evidence. |
+
+## Next research: targeted Turing Kernel Lab (not yet executed)
+Read [research-roadmap.md](research-roadmap.md). Prioritize current archive/release, then a representative hot-state trace/Roofline and power-cap investigation, one evidence-led candidate. INT4/W4A16 and SM75-compatible attention backends are separate research axes; do not sweep or assume speedups. KernelBench/KernelAgent are a proposed reusable research system, not installed or qualified. Use pinned source review, CPU compile gates, small real shape microbench, full-model same-session qualification, and only then 300s held-out. Never launch GPU solely to update Skill or to prove a repeated negative result. Preserve successful and unsuccessful candidates in registry. No project-wide global optimum claim.
+
+## Decision report for every subsequent experiment
+Record phase / source and config hashes / model and data revisions / baseline and changed variable / workload and unique ID policy / observed results and variability / quality and failures / estimated or measured energy / actual dispatch and telemetry / decision (adopt, reject, inconclusive, blocked) / next smallest justified experiment / backend, notebook version or Modal run IDs, and verified release evidence. Keep proposed experiments and measured outcomes separate. Update evidence and this ledger only with verified findings; preserve previous results as history rather than silently replacing them.
+
+## Cross-platform policy
+Kaggle evidence is preserved unchanged; Modal and Colab T4 have not yet been independently qualified. Keep T4-specific platform help alongside shared operator evidence; runtime Skills handle generic lifecycle. Use [platform-portability.md](platform-portability.md) and [operator-registry.md](operator-registry.md) to choose the smallest experiment. Preserve a separate baseline for each hardware/software fingerprint and workload; do not pool or extrapolate single- and dual-card rates.

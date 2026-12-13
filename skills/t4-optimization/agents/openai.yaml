@@ -1,0 +1,14 @@
+interface:
+  display_name: T4 Optimization
+  short_description: SM75 kernels and inference on Kaggle, Modal, or Colab
+  default_prompt: Optimize T4 kernels and inference with reproducible single- or multi-GPU
+    experiments on Kaggle, Modal, or Colab.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

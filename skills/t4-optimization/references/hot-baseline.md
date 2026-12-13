@@ -1,0 +1,50 @@
+# Phase 18–20: audited hot-state baseline and continuation
+
+## Evidence hierarchy
+- Historical Phase 8: 5800.0667 output tokens/s, 348004 tokens, 9387 unique completions/60s, 156.45 requests/s, ~37.07 output tokens/request, estimated 42.76 tokens/J. The original source recipe was recovered from v25 cell 62, but the original raw summary is missing from the current CNB archive.
+- Phase 18 (v25): repeated en↔zh shards, 120s, 5622.875 tokens/s, 674745 tokens, 26315 valid completions, 219.2917 req/s, 25.64 tokens/request, 57416 audited continuous admissions/finals. Different language mix, independent per-card queues, inactive diagnostic wrapper and per-request JSONL writes distinguish it from Phase 8. No matched regression inference. Strict clock gate failed, C not run. Evidence ZIP 14308825 bytes SHA256 `7690328188798ca876d6b937f1432aea372b28b0b4937e2c6c845d8d1db0e490`; archived release independently confirmed, session 381824873.
+- Phase 19 (v26): restore original multilingual source and global work-conserving queue, remove diagnostic plugin and per-request disk writes. A0/A1 60s: 6439.85/6078.0333 output t/s, 10423/9839 valid completions, 386391/364682 tokens, 173.7167/163.9833 req/s, ~37.07 tokens/request, estimated 47.2176/44.7654 tokens/J. Both above historic record but 5.78% A/A spread; NOT qualified stable records. 21798 valid executed requests including 1536 late completions; 1408 paired quality IDs, 99.4318% exact token agreement; chrF++ repeatability gate passed. A0/A1 sampled GPU0 SM clocks 911.06/860.97 MHz and GPU1 930/834.28 MHz; temperatures 68.55/77.67 and 60.39/70.69 C. Association, not proven thermal throttling. SW Power Cap sampled, no sampled thermal slowdown flags. B and 300s not run in Phase19. Retain historical result and exact original configuration. Archive `/workspace/kaggle-integration/experiment-002/phase19-final/` SHA256SUMS-results reverified; session 381860843 released independently at 2026-12-12T17:06:18.668Z. Source ZIP SHA256 `67dcdffa5809dc21e9ecd6a972a9ced2e637c3dab8f16b50ee05a56c6bdb85b1`.
+
+## Phase20: actual results (Notebook v27, 2026-12-12 UTC)
+- Same fixed Hy-MT3 W8A8 stack, original Phase8 EngineArgs defaults, 2 x T4 15360 MiB 70 W, Python3.12.3, Torch2.14.0+cu130, vLLM0.34.0, Transformers5.22.2 and pinned Triton-Turing. Global queue 384 outstanding/card, 256 sequences, 8192 budget, prefix off, FINAL_ONLY, resolved async=true, A cadence1 / B cadence2, scheduled and active limits None. No diagnostic plugin/per-request disk writes. Actual source and 20/20 tests verified on CNB and Kaggle; five exact Phase19 corpus hashes matched.
+- Setup 170.1s, benchmark cell `8cc74ae5`, 1336.9s including startup, warmup, measurement, quality and cleanup; audit cell `66f6afc0` 22.7s. Independent audit confirmed full execution/admission ID matching, token IDs, stop reasons, carry boundaries and recalculated window metrics. 35057 A + 34147 B + 59103 holdout = 128307 verified executed requests in continuous periods, including 768 late per period. Separate paired fixed-ID quality comparison 1408 IDs: 98.934659% exact token agreement; not lossless.
+
+| Measure | A: cadence1 | B: cadence2 | A held-out |
+|---|---:|---:|---:|
+| Measured seconds | 120 | 120 | 300 |
+| Output tokens/s | 5292.10 | 5286.35 | 5297.6767 |
+| Requests/s | 141.3833 | 141.25 | 140.0967 |
+| Completion tokens | 635052 | 634362 | 1589303 |
+| Valid completions | 16966 | 16950 | 42029 |
+| Unique corpus IDs | 16966 | 16950 | 24288 |
+| GPU0/GPU1 t/s | 2566.575/2725.525 | 2575.1833/2711.1667 | 2588.42/2709.2567 |
+| GPU0/GPU1 mean SM MHz | 628.856/672.076 | 627.975/661.456 | 628.581/665.600 |
+| GPU0/GPU1 mean temp C | 76.275/76.898 | 76.274/77.017 | 76.106/76.993 |
+| GPU0/GPU1 mean W | 65.809/66.600 | 65.729/66.385 | 65.831/66.367 |
+| Estimated energy efficiency | 39.97 | 40.01 | 40.0737 tokens/J |
+
+- A windows 5277.3833, 5306.8167 t/s: spread/mean 0.5562%, both qualified. B 5312.1167, 5260.5833: both qualified. Paired B gains +0.6582% and -0.8712%; aggregate -0.10865%. Reject B for adoption: both paired throughput gains below 2%; quality, energy and latency screens do not establish an advantage. No independent A reversal screen because preliminary B failed; A reloaded for holdout. Two pairs are engineering screening, not a 95% CI or proof that B is universally worse.
+- 300s held-out five consecutive 60s blocks 5284.1167, 5261.6167, 5316.5667, 5337.8167, 5288.2667; spread/mean 1.4383%, all blocks passed. All 24288 FLORES devtest IDs (1012 x 24 directions) covered; replayed corpus with unique execution IDs, prefix caching off. 42029 completions are NOT 42029 distinct inputs. 768 carry-in/out each block, full completion-credit accounting and <=2% token imbalance. Sampled 592 active samples/card, SW Power Cap on every sample, no sampled thermal slowdown or hardware brake flags. Estimated energy 19749.228/19910.25 J, not directly integrated energy. No native preemption counts or TTFT/TPOT in this runner. No evidence of target 6000 sustained; gap ~13.26% improvement needed from current hot baseline. Keep A as qualified stability baseline, not global optimum or fastest possible hardware.
+- Phase19 peaks and Phase20 hot results differ in measurement and physical GPU sessions. Mean clocks much lower in Phase20 despite power cap, so investigate efficiency/clock and hardware conditions without forcing clocks, changing provider cap, or attributing cause to temperature alone. Do not normalize throughput by frequency alone or discard slower valid runs.
+
+## Current reproducibility and closure status
+- Source in CNB `/workspace/kaggle-integration/experiment-002/phase20-hot/phase20-suite.zip`, 28081 bytes, 15 manifest-listed files, SHA256 `b8f75ad6701690484b179a4e091348c9dec3be0197d082485a8a40305a23f322`; `source/audit20.py` SHA256 `0b7ca1419380f82281e3f97112e6c407b5f434796bd39ed6b350ef6a580db388`. `PROTOCOL.md` is pre-registered, no post-result gate changes. Source ZIP embedded in v27 via literal `bundle=base64.b64decode(...)`; use `scripts/recover_bundle.py notebook.ipynb phase20-suite.zip --sha256 b8f75ad6701690484b179a4e091348c9dec3be0197d082485a8a40305a23f322`. Verify actual source hash and every manifest member; do not execute notebook for recovery. Inputs regenerated by pinned recipe, verified against v26 archives, not included twice.
+- 5 input hashes (canonical compact UTF-8 JSON): dev 21934 `cdf94ec90af620ec46cbd3d74b5a327baf28be42436c0443e1d20181ffb6d435`; devtest 24288 `a330dbdeedd9d592d1db02c2a74a6dad5f52726502b43834c331cab22d0c34dd`; quality 1408 `dc7c868fa70ad344a9f302bdaedb1b8f9d676571906a5ce185039ccecc7648f3`; warm0 `0691fdc516748af1014abc8570e4c9986eedf60f22face0555e32e316ebe4098`; warm1 `6fe84a356ed38418c03a3147fb527a1830c4df1c206452c63942e283cbaa2b15`.
+- Latest checkpoint at skill packaging: v27 Quick Save with outputs succeeded; raw remote ZIPs created and hashed, independent audit passed; GPU model workers exited and 0 MiB on both cards, BUT session381870151 remains connected, Kernel alive, no independently verified release. Do not allocate another session. Complete current owned archive transfer and CRC/hash check, audit again on CNB against v26 inputs, preserve notebook, then disconnect/stop and independently verify 0 Active Events. Do not infer release from memory=0. Remote files under `/tmp/agentdock-phase20/`:
+
+| ZIP | Bytes | SHA256 | Members |
+|---|---:|---|---:|
+| evidence20-00.zip | 2892587 | 5a96c0b497a38d510f608e76686207427a9fd2dc78b3729f359bd89fc7414c69 | 41 |
+| evidence20-01.zip | 6355105 | d134fdcc4bce2f55c650fa77f1ae465881039116ef86d6e6eb206671807a5d20 | 8 |
+| evidence20-02.zip | 6547294 | 44296e9897bd7bf0ce445a892922a9f29a0c5d7a262ddcae61982221c09f512f | 6 |
+| evidence20-03.zip | 6676361 | 1080a5a2b17a3859041c47345ac050197cb3f8e6b3895af396bd67a5343161b3 | 7 |
+| evidence20-04.zip | 6679291 | f9462219e35e50a50a0e9ceca01740da508a7ffee759052e7cf371a10caa87c4 | 6 |
+| evidence20-05.zip | 2023721 | 5403aae4398118f09277ff0e423e0f0d90463b1bfe84e27e82073a36bf2f4388 | 2 |
+
+Use updated Runtime direct HTTP Range >=4MiB, no manual chunk loop. State must be checked live, not inferred from this checkpoint. Do not claim CNB raw archive verified until all files transferred and checked. v26 input ZIP is already on CNB.
+
+## Reuse the successful measurement protocol
+1. CPU first, same pinned assets/inputs and engine resolved config, no timed instrumentation. Use a shared bounded queue for the existing workload. Predeclare a bounded session and explicit stop rules. Use one 120s uninterrupted multilingual saturation warmup, then two contiguous 60s windows without drain, reset or per-request disk I/O. Time from common monotonic clock; exact admission and final ledgers; one unique execution ID per request; repeat corpus only for saturation, not distinct production throughput.
+2. Measure 20s subblocks, valid telemetry, >=80% active, sample coverage >=0.5/s, max gap <=2s; no sampled thermal/power brake flags. Require <=5% block TPS spread, <=2% boundary token imbalance, A/A TPS and SPS spread <=2%. Clock/temperature are covariates; no arbitrary upper historical speed veto. Do not impose an unvalidated hard clock median drift cutoff. Adjacent windows are not independent hardware replicates.
+3. Compare candidates only on matched workload/config with counterbalanced periods and same thermal protocol, fixed-ID paired quality/latency, >=2% reproducible gain in tokens/s AND requests/s, energy regression <=2%, latency regression <=5%, per-direction chrF++ >=-0.3 and exact token review. If no gain, retain A. Do not rerun cadence2 unless new evidence warrants. Use full crossover/reversal for promising candidates; don't fabricate confidence intervals from two periods.
+4. Independent 300s holdout: 120s uninterrupted warmup then five 60s windows, <=5% TPS/SPS spread, all 24288 unique corpus IDs covered, full replay/execution count and ledger. Report target attainment separately from stability. Long run is expensive; repeat only for genuinely qualified new candidate or changed environment requiring validation.
