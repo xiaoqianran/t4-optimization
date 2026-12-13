@@ -44,7 +44,7 @@ image = (
         "python -c \"import zipfile; zipfile.ZipFile('/tmp/triton-turing.whl').extractall('/opt/t4-fork')\"; "
         "python -c \"from pathlib import Path; [p.chmod(p.stat().st_mode | 0o111) for p in Path('/opt/t4-fork').rglob('*') if p.is_file() and p.name in ('ptxas','ptxas-blackwell')]\""
     )
-    .add_local_python_source("sm75_lab", "native_lab")
+    .add_local_python_source("sm75_lab", "native_lab", copy=True)
     .add_local_dir("m12_profile", "/opt/m12_profile", copy=True)
     .run_commands("python -m pip install --no-deps -e /opt/m12_profile/plugin")
     .env({"PYTHONPATH": "/opt/t4-fork:/opt:/opt/m12_profile:/opt/m12_profile/phase20"})
