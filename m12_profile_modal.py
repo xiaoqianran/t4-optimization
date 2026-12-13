@@ -10,11 +10,9 @@ from pathlib import Path
 import modal
 
 RUN_ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
-VOLUME_NAME = os.environ.get("T4_M12_VOLUME_NAME", "")
-if not VOLUME_NAME:
-    raise RuntimeError("Use run_modal.sh to assign a unique temporary M12 Volume name")
-if not re.fullmatch(r"[a-z0-9-]+", VOLUME_NAME):
-    raise ValueError("invalid T4_M12_VOLUME_NAME")
+# Reused only sequentially: run_modal.sh takes a global lock, verifies this
+# name is absent before launch, and deletes the Volume after SHA-checked readback.
+VOLUME_NAME = "t4-m12-run"
 
 app = modal.App("t4-optimization-m12-profile")
 volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
@@ -47,8 +45,7 @@ image = (
     .add_local_python_source("sm75_lab", "native_lab", copy=True)
     .add_local_dir("m12_profile", "/opt/m12_profile", copy=True)
     .run_commands("python -m pip install --no-deps -e /opt/m12_profile/plugin")
-    .env({"T4_M12_VOLUME_NAME": VOLUME_NAME,
-          "PYTHONPATH": "/opt/t4-fork:/opt:/opt/m12_profile:/opt/m12_profile/phase20:/root"})
+    .env({"PYTHONPATH": "/opt/t4-fork:/opt:/opt/m12_profile:/opt/m12_profile/phase20:/root"})
 )
 
 CPU_RATE = 0.0473 / 3600

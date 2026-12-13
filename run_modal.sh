@@ -10,7 +10,7 @@ IS_M12=0
 if [[ "$ENTRY" == "native_modal.py" ]]; then ARGS=(--suite "$SUITE"); fi
 if [[ "$ENTRY" == "m12_profile_modal.py" ]]; then
   IS_M12=1
-  export T4_M12_VOLUME_NAME="t4-m12-$(printf '%s' "$RUN" | tr '[:upper:]_' '[:lower:]-')"
+  export T4_M12_VOLUME_NAME="t4-m12-run"
 fi
 [[ "$ENTRY" == "modal_lab.py" || "$ENTRY" == "native_modal.py" || "$ENTRY" == "m12_profile_modal.py" ]] || exit 2
 [[ "$WALL" =~ ^[0-9]+$ ]] || exit 2

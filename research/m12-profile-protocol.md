@@ -88,7 +88,7 @@ A qualified Modal candidate may then be ported to Kaggle as a separate environme
 
 - No fixed dollar budget ceiling. Optimize research throughput and wall-clock time, not minimum GPU spend.
 - Still use bounded timeouts, one T4 for M12-00, zero automatic retries, and explicit stop conditions. Increase parallelism only for independent frozen candidate lanes.
-- Use one unique named Modal Volume per run for large model/cache and raw trace handoff. Commit checkpoints; after App stop, independently verify the App is stopped, its container list is empty and the account-wide container list is empty. Download the Volume to CNB, verify every manifest SHA-256 and byte count, then delete the temporary Volume and verify it is absent. If archive verification fails, preserve the Volume and block another GPU allocation.
+- Use one temporary named Modal Volume for large model/cache and raw trace handoff. Runs are serialized by a repository lock; the fixed Volume name is allowed only when absent at preflight, and is deleted before the next run. Commit checkpoints; after App stop, independently verify the App is stopped, its container list is empty and the account-wide container list is empty. Download the Volume to CNB, verify every manifest SHA-256 and byte count, then delete the temporary Volume and verify it is absent. If archive verification fails, preserve the Volume and block another GPU allocation.
 - Distinguish estimated cost from Modal's actual billing report. Never claim an estimate is an actual charge.
 - No persistent Modal deployment, endpoint, autoscaler, keepalive, unbounded loop or unattended GPU retry.
 
