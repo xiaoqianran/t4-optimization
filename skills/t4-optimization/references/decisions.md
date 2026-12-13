@@ -32,3 +32,5 @@ Kaggle evidence is preserved unchanged; Modal and Colab T4 have not yet been ind
 
 ## Modal continuation (2026-12-13)
 M07 and M08 native screening are closed with release evidence in the private t4-optimization repository. See [M08](modal-m08.md) and [M07](modal-m07.md); use canonical repository ROADMAP and upstream analysis. M08 TN layout and fusion gains are scoped to constructed inputs; no Kaggle engine default changes.
+
+M08-02 closed: 4 lanes, 30/30 full output checks, ~98/93/94% nominal register-MMA peaks after 2s warmup, dynamic TN copy cost included. All containers released; next focus M09 memory mechanisms and actual kernel dispatch, not further blind MMA sweeps.

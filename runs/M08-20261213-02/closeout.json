@@ -1,0 +1,28 @@
+{
+  "run_id": "M08-20261213-02",
+  "exit_code": 0,
+  "status": "microbench_complete",
+  "app_id": "ap-cyt1CeKa7o9JI1JspIOedT",
+  "release_verified": true,
+  "account_empty": true,
+  "expected_tracks": [
+    "hot_mma_fp16",
+    "hot_mma_int8",
+    "hot_mma_int4",
+    "transpose_cost"
+  ],
+  "returned_tracks": [
+    "hot_mma_fp16",
+    "hot_mma_int8",
+    "hot_mma_int4",
+    "transpose_cost"
+  ],
+  "rows": 30,
+  "correct_rows": 30,
+  "full_correct_rows": 30,
+  "results_file": "results.json",
+  "results_sha256": "d3de6ae130b2155a009c9d45c489ab6f01169465a68a36cc8e15502c3e43a297",
+  "git_revision": "b869b2e3a745bfedf7fd89493bed6fa7e6ba6c2b",
+  "estimated_resource_cost": 0.05083039999999999,
+  "actual_billed_cost": null
+}

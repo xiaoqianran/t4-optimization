@@ -20,15 +20,15 @@ Single shared decision ledger across backends. This is a catalog of evidence and
 
 | Candidate | Status and decision | Evidence |
 |---|---|---|
-| M08-register-MMA | microbench-pass; native FP16/INT8/INT4 fragments fully checked, 4-chain benefit not qualified | modal-m08.md |
-| M08-GemmEx-TN | microbench-pass; 1.75–3.40x INT8 compared with NN for tested shapes; layout preparation and actual dispatch unknown | modal-m08.md |
+| M08-register-MMA | microbench-pass; native FP16/INT8/INT4 fragments fully checked, 2s hot best 63.702/121.491/244.294; chain gains clock-confounded | modal-m08.md |
+| M08-GemmEx-TN | microbench-pass; 1.75–3.40x INT8 compared with NN for tested shapes; M08-02 including naive dynamic copy 1.44–3.13x; actual dispatch still unknown | modal-m08.md |
 | M08-bias-relu-scale | microbench-pass; 64 MiB ~2.99x, 1 MiB unstable; no model claim | modal-m08.md |
 
 ## Platform qualification index
 | Backend | Current evidence | Next gate |
 |---|---|---|
 | Kaggle | Phase 1–20 historical measurements; dual T4 hot-state baseline and recovery metadata retained | Reconcile live archive/release; use matched baseline for any new run |
-| Modal | M07 native memory/GEMM, M08 48/48 full constructed-output screening (see modal-m07.md, modal-m08.md) | Sustained thermal/clock repeat, actual dispatch and dynamic layout costs; real chains and models still unqualified |
+| Modal | M07 native memory/GEMM, M08-01/02 78/78 full constructed-output screening (see modal-m07.md, modal-m08.md) | 2s hot MMA and dynamic preparation measured; longer thermal/clock windows and actual library dispatch, real chains/models still unqualified |
 | Colab | Provisional platform procedure only; no verified connector or performance | Authorized actual T4 assignment, durable output and termination path, local correctness and timing |
 
 ## Register an implementation/result

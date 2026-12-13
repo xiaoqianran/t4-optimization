@@ -21,7 +21,7 @@
 |---|---|---|---|
 | P0 / M07 | 硬件画像 | GDDR6 有效访存、stride、cuBLAS 基线；记录频率、温度、算法 | Modal 已验证 native 18 条，历史 PyTorch 镜像失败保留 |
 | P0 / M08 | Tensor Core 与布局 | SM75 FP16 m16n8k8、INT8 m8n8k16、INT4 m8n8k32；依赖链/独立累加；NN/TN 与融合 | Modal 48/48 完整输出校验，见 M08-01 |
-| P0 / M08-H | 真正计算上限与适用边界 | 同卡热态、频率/功耗采样、原生 MMA vs CUTLASS；实际 SASS；TN 布局准备成本（动态 A 与静态权重区分） | 未资格验收；不将 M08 短时速率当上限 |
+| P0 / M08-H | 真正计算上限与适用边界 | 同卡热态、频率/功耗采样、原生 MMA vs CUTLASS；实际 SASS；TN 布局准备成本（动态 A 与静态权重区分） | M08-02 30/30，热态 63.70/121.49/244.29，含动态准备 1.44–3.13×；实际 kernel/SASS 与长时模型仍未资格验收 |
 | P0 / M09 | 内存系统 | coalescing、缓存容量、shared memory bank conflict、swizzle、LDSM、vector load；仅有证据时比较布局 | M07 stride 已验证；余项待测 |
 | P0 / M10 | Attention 算法 | 朴素 QK/softmax/PV vs tiled online softmax；标记 causal、mask、GQA、D=64/96/128、prefill 与 decode；区分输入输出精度 | 历史 M05/M06 为待恢复证据；FlashAttention-Turing 尚未本仓验收 |
 | P0 / M11 | 量化与 Linear | INT8/INT4 真实 GEMM/GEMV，CUTLASS/cuBLAS/Marlin；W4A16 vs W4A4，scale、packing、低秩和误差；逐段、整链、模型质量 | M08 已验证原生指令；SVDQuant 尚未验收 |
@@ -31,7 +31,7 @@
 | P1 / M15 | 模型链与调度 | vLLM/SGLang/llama.cpp；实际 kernel dispatch；固定模型/数据/精度；TTFT、TPOT、tokens/s、p95、质量；Kaggle 双卡迁移 | 未验收新候选；已有 Phase20 作为历史基线 |
 | P2 / M16 | 视觉和医学模型迁移 | MiniMax H3/扩散 DiT 或实际医学 AI 模型；先 profile，辨别 attention/MLP/VAE，针对瓶颈复用已资格算子 | 不把 LLM 成果直接套用；需模型授权、真实输入和质量门禁 |
 
-历史 Modal M01–M06 原始档案未恢复；不要用相同 ID 重造历史数据。M08-H 是 M08 的新候选，不覆盖 M08-01。其他命名后续按机制而非仓库数量推进。
+历史 Modal M01–M06 原始档案未恢复；不要用相同 ID 重造历史数据。M08-H 即 M08-02，已进行同卡热态和动态准备筛选，不覆盖 M08-01。其他命名后续按机制而非仓库数量推进。
 
 ## 架构与门禁
 

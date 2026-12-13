@@ -24,7 +24,9 @@ bash run_modal.sh M07-001 0.25 160
 # 已验证原生 CUDA 镜像的两路轻量实验：
 bash run_modal.sh M07-native 0.04 65 native_modal.py m07
 # M08 五路原生实验：
-bash run_modal.sh M08-002 0.25 105 native_modal.py m08
+bash run_modal.sh M08-NEW 0.25 105 native_modal.py m08
+# 热态 MMA 与动态转置：
+bash run_modal.sh M08-HOT-NEW 0.15 105 native_modal.py m08h
 # Kaggle 单张 T4:
 python t4lab.py --track memory
 ```
