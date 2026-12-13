@@ -202,14 +202,14 @@ def run_track(d,fs,track,record,fixture,cubin_sha):
                     if not metrics["full_correct"]:raise RuntimeError(f"{variant} numeric mismatch: {metrics}")
                     t=hot_measure(d,fn,warm_s=.20,inner=8,batch=4)
                     rows.append(dict(name=variant,phase=phase,shape=[m,n,k],dequantized_weight_bytes=n*k*2,
-                                     full_correct=True,**metrics,**t))
+                                     **metrics,**t))
                 for phase,variant in enumerate(("dequant_plus_gemm","fused_w4a16","fused_w4a16","dequant_plus_gemm")):
                     fn=(lambda:(dequant_weight(),baseline16())) if variant=="dequant_plus_gemm" else fused16
                     fn();d.sync();metrics=compare(read(d,O,out_bytes),fixture["ref16"])
                     if not metrics["full_correct"]:raise RuntimeError(f"{variant} chain mismatch: {metrics}")
                     t=hot_measure(d,fn,warm_s=.20,inner=8,batch=4)
                     rows.append(dict(name=variant+"_full_chain",phase=phase,shape=[m,n,k],
-                                     full_correct=True,**metrics,**t))
+                                     **metrics,**t))
             elif track=="w4a4":
                 qactivation();d.sync()
                 if read(d,QA,qa_bytes)!=fixture["qa"] or read(d,SA,m*groups*4)!=fixture["sa"]:
@@ -222,7 +222,7 @@ def run_track(d,fs,track,record,fixture,cubin_sha):
                     if variant=="quant_a_plus_gemm" and (read(d,QA,qa_bytes)!=fixture["qa"] or read(d,SA,m*groups*4)!=fixture["sa"]):
                         raise RuntimeError("full activation quantization mismatch")
                     t=hot_measure(d,fn,warm_s=.20,inner=8,batch=4)
-                    rows.append(dict(name=variant,phase=phase,shape=[m,n,k],full_correct=True,**metrics,**t))
+                    rows.append(dict(name=variant,phase=phase,shape=[m,n,k],**metrics,**t))
             elif track=="svd_lora":
                 for phase,variant in enumerate(("separate_quant_down","fused_quant_down","fused_quant_down","separate_quant_down")):
                     fn=separate_down if variant=="separate_quant_down" else fused_down
@@ -231,13 +231,13 @@ def run_track(d,fs,track,record,fixture,cubin_sha):
                     if read(d,QA,qa_bytes)!=fixture["qa"] or read(d,SA,m*groups*4)!=fixture["sa"]:
                         raise RuntimeError("fused SVD activation quantization mismatch")
                     t=hot_measure(d,fn,warm_s=.20,inner=4,batch=4)
-                    rows.append(dict(name=variant,phase=phase,shape=[m,n,k],rank=r,full_correct=True,**metrics,**t))
+                    rows.append(dict(name=variant,phase=phase,shape=[m,n,k],rank=r,**metrics,**t))
                 for phase,variant in enumerate(("svd_separate","svd_fused","svd_fused","svd_separate")):
                     fn=full_svd_separate if variant=="svd_separate" else full_svd_fused
                     fn();d.sync();metrics=compare(read(d,O,out_bytes),fixture["refsvd"],.003,.015)
                     if not metrics["full_correct"]:raise RuntimeError(f"{variant} full chain mismatch: {metrics}")
                     t=hot_measure(d,fn,warm_s=.20,inner=4,batch=4)
-                    rows.append(dict(name=variant,phase=phase,shape=[m,n,k],rank=r,full_correct=True,**metrics,**t))
+                    rows.append(dict(name=variant,phase=phase,shape=[m,n,k],rank=r,**metrics,**t))
             else:raise ValueError(track)
             for row in rows:
                 if row.get("shape")==[m,n,k]:
