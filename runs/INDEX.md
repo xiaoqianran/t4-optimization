@@ -53,3 +53,4 @@ See the immutable source hashes, SASS evidence, timing tables, conclusions and l
 | Run ID | Experiment | Result | Resource |
 |---|---|---|---|
 | [M12-20261213-01](M12-20261213-01/SUMMARY.md) | CUDA 13.0.1 + Nsight image build | Failed before CPU preflight: duplicate NVIDIA apt source `Signed-By` conflict; no GPU allocated | App stopped; account containers 0; temporary Volume deleted |
+| [M12-20261213-02](M12-20261213-02/SUMMARY.md) | CUDA/Nsight/vLLM image build | CUDA 13.0.1, Nsight Compute/Systems, vLLM 0.34.0 + Torch cu130 and Triton wheel passed; Modal local-source build-step ordering failed before CPU preflight | App stopped; account containers 0; temporary Volume deleted |

@@ -1,0 +1,25 @@
+{
+  "run_id": "M12-20261213-02",
+  "suite": "m12-profile",
+  "tracks": [
+    "m12_profile"
+  ],
+  "backend": "Modal",
+  "app_id": "ap-DW7qSq4AJYSxDIrPFmqX7x",
+  "volume_name": "t4-m12-m12-20261213-02",
+  "profile": "weizhiqianran",
+  "gpu": "T4",
+  "gpu_count": 1,
+  "gpu_allocated": false,
+  "phase": "image_build",
+  "status": "blocked_before_gpu",
+  "source_revision": "5c47ba4",
+  "failure": "Nsight Compute/Systems packages installed successfully, vLLM 0.34.0 + Torch 2.14.0+cu130 installed, Triton-Turing wheel SHA verified; Modal then rejected a RUN build step after add_local_python_source(copy=False).",
+  "resource_closeout": {
+    "app_stopped": true,
+    "owned_containers_empty": true,
+    "account_containers_empty": true,
+    "temporary_volume_deleted": true
+  },
+  "note": "No CPU preflight function or T4 GPU function was dispatched. This run only qualified base CUDA/Nsight/Python dependency image layers; it is not a T4 result."
+}
