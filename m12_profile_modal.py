@@ -1,0 +1,224 @@
+"""One bounded Modal T4 run: Phase20 hot A/A plus separate Phase14 Torch Profiler trace."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import time
+from pathlib import Path
+
+import modal
+
+RUN_ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+VOLUME_NAME = os.environ.get("T4_M12_VOLUME_NAME", "")
+if not VOLUME_NAME:
+    raise RuntimeError("Use run_modal.sh to assign a unique temporary M12 Volume name")
+if not re.fullmatch(r"[a-z0-9-]+", VOLUME_NAME):
+    raise ValueError("invalid T4_M12_VOLUME_NAME")
+
+app = modal.App("t4-optimization-m12-profile")
+volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
+
+image = (
+    modal.Image.from_registry(
+        "nvidia/cuda:13.0.1-cudnn-devel-ubuntu24.04", add_python="3.12"
+    )
+    .apt_install("curl", "ca-certificates", "gnupg")
+    .run_commands(
+        "set -eu; curl -fsSLO https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb; "
+        "dpkg -i cuda-keyring_1.1-1_all.deb; apt-get update; "
+        "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cuda-nsight-compute-13-0 cuda-nsight-systems-13-0; "
+        "rm -rf /var/lib/apt/lists/*"
+    )
+    .uv_pip_install(
+        "setuptools", "vllm==0.34.0", "transformers==5.22.2",
+        "pandas==2.3.3", "pyarrow==23.0.1", "sacrebleu==2.6.0",
+        extra_options="--torch-backend=cu130",
+    )
+    .run_commands(
+        "set -eu; mkdir -p /opt/t4-fork; "
+        "curl -fL --retry 1 --max-time 180 -sS "
+        "https://github.com/nlzy/triton-turing/releases/download/turing-v3.8.0/"
+        "triton-3.8.0-cp312-cp312-manylinux_2_34_x86_64.whl "
+        "-o /tmp/triton-turing.whl; "
+        "echo '7a5e742bf61e4093eb9da8fecc95cf2e7e7691e97fccab3407baeddcf3da6978  /tmp/triton-turing.whl' | sha256sum -c -; "
+        "python -c \"import zipfile; zipfile.ZipFile('/tmp/triton-turing.whl').extractall('/opt/t4-fork')\"; "
+        "python -c \"from pathlib import Path; [p.chmod(p.stat().st_mode | 0o111) for p in Path('/opt/t4-fork').rglob('*') if p.is_file() and p.name in ('ptxas','ptxas-blackwell')]\""
+    )
+    .add_local_python_source("sm75_lab", "native_lab")
+    .add_local_dir("m12_profile", "/opt/m12_profile", copy=True)
+    .run_commands("python -m pip install --no-deps -e /opt/m12_profile/plugin")
+    .env({"PYTHONPATH": "/opt/t4-fork:/opt:/opt/m12_profile:/opt/m12_profile/phase20"})
+)
+
+CPU_RATE = 0.0473 / 3600
+MEM_RATE = 0.008 / 3600
+T4_RATE = 0.54 / 3600
+CPU_PREP_SECONDS = 2100
+GPU_MAX_SECONDS = 1500  # bounded 1200s function timeout + 300s startup allowance
+ESTIMATED_COST = (
+    CPU_PREP_SECONDS * (2 * CPU_RATE + 8 * MEM_RATE)
+    + GPU_MAX_SECONDS * (T4_RATE + 4 * CPU_RATE + 16 * MEM_RATE)
+    + 0.045  # image-build, temporary-volume and artifact-transfer reserve
+)
+
+
+def atomic_json(path, obj):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def source_hashes():
+    paths = [
+        "m12_profile_modal.py", "run_modal.sh", "record_run.py", "analyze_m12.py",
+        "sm75_lab.py", "native_lab.py",
+        "m12_profile/runner.py", "m12_profile/metrics.py",
+        "m12_profile/phase20/prepare19.py", "m12_profile/phase20/hot20.py",
+        "m12_profile/phase20/queue19.py", "m12_profile/phase20/metrics19.py",
+        "m12_profile/phase20/phase8/telemetry.py",
+        "m12_profile/plugin/pyproject.toml",
+        "m12_profile/plugin/sm75_phase14_diag/__init__.py",
+        "m12_profile/plugin/sm75_phase14_diag/phase_observer.py",
+    ]
+    return {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in paths}
+
+
+@app.function(
+    image=image, cpu=2, memory=8192, min_containers=0, max_containers=1,
+    retries=0, single_use_containers=True, scaledown_window=5,
+    timeout=1800, startup_timeout=300, volumes={"/data": volume},
+)
+def preflight_and_prepare(run_id: str):
+    result_dir = Path("/data/results") / run_id
+    result_dir.mkdir(parents=True, exist_ok=True)
+    info = {"run_id": run_id, "gpu_allocated": False}
+    try:
+        from m12_profile.runner import prepare_assets, file_manifest, atomic_json as write_json, compile_sm75_canary
+        import inspect
+        import torch
+        import triton
+        import vllm
+        from vllm.engine.arg_utils import AsyncEngineArgs
+        from vllm.v1.engine.async_llm import AsyncLLM
+
+        os.environ["PHASE14_DIAG_DIR"] = "/tmp/m12-cpu-preflight"
+        Path(os.environ["PHASE14_DIAG_DIR"]).mkdir(parents=True, exist_ok=True)
+        os.environ["VLLM_PLUGINS"] = ""
+        from sm75_phase14_diag import register
+        register()
+
+        info.update({
+            "python": __import__("sys").version.split()[0],
+            "torch": torch.__version__, "torch_cuda": torch.version.cuda,
+            "vllm": vllm.__version__, "triton": triton.__version__,
+            "triton_path": str(Path(triton.__file__).resolve()),
+            "torch_arch_flags": torch._C._cuda_getArchFlags(),
+            "async_engine_args_profiler_config": "profiler_config" in inspect.signature(AsyncEngineArgs).parameters,
+            "async_llm_start_profile": hasattr(AsyncLLM, "start_profile"),
+            "async_llm_stop_profile": hasattr(AsyncLLM, "stop_profile"),
+            "phase14_plugin_registration": "pass",
+        })
+        if vllm.__version__ != "0.34.0" or torch.version.cuda != "13.0":
+            raise RuntimeError(f"pinned Modal engine ABI mismatch: {info}")
+        if "sm_75" not in (info["torch_arch_flags"] or "").split():
+            raise RuntimeError(f"PyTorch wheel lacks SM75: {info}")
+        if "/opt/t4-fork/" not in info["triton_path"]:
+            raise RuntimeError(f"Triton-Turing fork not imported: {info}")
+        if not all(info[k] for k in ("async_engine_args_profiler_config", "async_llm_start_profile", "async_llm_stop_profile")):
+            raise RuntimeError(f"vLLM profiler API mismatch: {info}")
+
+        info["sm75_compile"] = compile_sm75_canary()
+        info["assets"] = prepare_assets(run_id)
+        info["status"] = "cpu_preflight_pass"
+        write_json(result_dir / "preflight.json", info)
+        write_json(result_dir / "manifest.json", file_manifest(result_dir))
+        volume.commit()
+        return info
+    except Exception as e:
+        info["status"] = "cpu_preflight_failed"
+        info["error"] = f"{type(e).__name__}: {str(e)[:1500]}"
+        write_json(result_dir / "preflight-error.json", info)
+        write_json(result_dir / "manifest.json", file_manifest(result_dir))
+        volume.commit()
+        raise
+
+
+@app.function(
+    image=image, gpu="T4", cpu=4, memory=16384, min_containers=0,
+    max_containers=1, buffer_containers=0, retries=0,
+    single_use_containers=True, scaledown_window=5,
+    timeout=1200, startup_timeout=300, volumes={"/data": volume},
+)
+def profile_t4(run_id: str):
+    volume.reload()
+    os.environ["VLLM_PLUGINS"] = "sm75_phase14_diag"
+    os.environ["PHASE14_DIAG_DIR"] = f"/data/results/{run_id}/diag"
+    os.environ["HF_HOME"] = "/data/hf-cache"
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    from m12_profile.runner import run_profile, atomic_json, file_manifest
+
+    out = Path("/data/results") / run_id
+    out.mkdir(parents=True, exist_ok=True)
+    try:
+        result = run_profile(run_id, commit=volume.commit)
+        atomic_json(out / "summary.json", result)
+        manifest = file_manifest(out)
+        manifest.update({"run_id": run_id, "backend": "Modal"})
+        atomic_json(out / "manifest.json", manifest)
+        volume.commit()
+        return result
+    except Exception as e:
+        atomic_json(out / "gpu-error.json", {"run_id": run_id,
+                    "error": f"{type(e).__name__}: {str(e)[:1500]}"})
+        manifest = file_manifest(out)
+        manifest.update({"run_id": run_id, "backend": "Modal", "partial": True})
+        atomic_json(out / "manifest.json", manifest)
+        volume.commit()
+        raise
+
+
+@app.local_entrypoint()
+def main(run_id: str):
+    if not RUN_ID_RE.fullmatch(run_id):
+        raise ValueError("invalid run ID")
+    root = Path("runs") / run_id
+    root.mkdir(parents=True, exist_ok=False)
+    intent = {
+        "run_id": run_id, "suite": "m12-profile", "tracks": ["m12_profile"], "backend": "Modal",
+        "app_id": app.app_id, "volume_name": VOLUME_NAME,
+        "profile": "weizhiqianran", "gpu": "T4", "gpu_count": 1,
+        "gpu_timeout_s": 1200, "gpu_startup_timeout_s": 300,
+        "cpu_asset_timeout_s": 1800, "cpu_startup_timeout_s": 300,
+        "retries": 0, "single_use_containers": True,
+        "budget_target": None, "budget_limit_enforced": False,
+        "spending_policy": "no fixed budget cap; bounded one-run resource lifetime",
+        "estimated_resource_cost": ESTIMATED_COST,
+        "price_basis": {"T4_per_hour": 0.54, "CPU_core_hour": 0.0473, "GiB_hour": 0.008},
+        "git_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "source_sha256": source_hashes(),
+        "model": {"repo": "the-dev-kumar/Hy-MT3-1.8B-INT8", "revision": "3d089364038b5a2e44a053af0666fce15fffa059"},
+        "tokenizer": {"repo": "tencent/Hy-MT3-1.8B", "revision": "3e6f986e50bc409f31168973183bf653b236174d"},
+        "dataset": {"repo": "yash9439/flores200", "revision": "3c6628a4571f383d029d6e897a89ac953ae756d3", "split": "dev"},
+        "note": "One ephemeral Modal T4. Kaggle is historical evidence only; no Kaggle runtime dependency.",
+    }
+    atomic_json(root / "intent.json", intent)
+    try:
+        preflight = preflight_and_prepare.remote(run_id)
+        atomic_json(root / "preflight.json", preflight)
+        print("MODAL_CPU_PREFLIGHT_OK", json.dumps(preflight), flush=True)
+        result = profile_t4.remote(run_id)
+        atomic_json(root / "summary.json", result)
+        rows = [{"status": "pass", "profile_complete": bool(result.get("trace_files") and result.get("diag_files")),
+                 "baseline_qualified": result.get("baseline_qualified"),
+                 "trace_files": len(result.get("trace_files", [])),
+                 "diag_files": len(result.get("diag_files", []))}]
+        atomic_json(root / "results.json", [{"track": "m12_profile", "rows": rows}])
+        print("MODAL_T4_PROFILE_COMPLETE", json.dumps(result), flush=True)
+        if not rows[0]["profile_complete"]:
+            raise RuntimeError("profile trace/diagnostic evidence missing")
+    except Exception as e:
+        atomic_json(root / "partial.json", [{"track": "m12_profile", "fatal": f"{type(e).__name__}: {str(e)[:1500]}", "rows": []}])
+        raise

@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sm75-phase14-diag"
+version = "0.1.0"
+
+[project.entry-points."vllm.general_plugins"]
+sm75_phase14_diag = "sm75_phase14_diag:register"

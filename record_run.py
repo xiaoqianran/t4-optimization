@@ -22,7 +22,13 @@ def record(root, exit_code):
     owned=load(root/"containers.json")
     all_containers=load(root/"all-containers-after.json")
     app_id=info.get("app_id")
+    account_empty = all_containers == []
+    volume_name = intent.get("volume_name")
+    volume_rows = load(root/"volume-list-after.json")
+    volume_deleted = (not volume_name) or (isinstance(volume_rows, list)
+        and all(v.get("name") != volume_name for v in volume_rows))
     released=bool(app_id and info.get("lifecycle",{}).get("state")=="stopped" and owned==[]
+                  and account_empty and volume_deleted
                   and (not intent.get("app_id") or intent["app_id"]==app_id))
     result_path=root/"results.json"
     rs=load(result_path)
@@ -42,7 +48,8 @@ def record(root, exit_code):
     else: status="release_unverified"
     result={
         "run_id":root.name,"exit_code":exit_code,"status":status,
-        "app_id":app_id,"release_verified":released,"account_empty":all_containers==[],
+        "app_id":app_id,"release_verified":released,"account_empty":account_empty,
+        "volume_name":volume_name,"volume_deleted":volume_deleted,
         "expected_tracks":expected,"returned_tracks":tracks,
         "rows":len(rows),"correct_rows":sum(valid_row(r) for r in rows),
         "full_correct_rows":sum(r.get("full_correct") is True for r in rows),
