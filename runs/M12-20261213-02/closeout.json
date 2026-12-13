@@ -16,7 +16,7 @@
   "full_correct_rows": 0,
   "results_file": null,
   "results_sha256": null,
-  "git_revision": null,
-  "estimated_resource_cost": null,
+  "git_revision": "5c47ba4",
+  "estimated_resource_cost": 0.4947,
   "actual_billed_cost": null
 }

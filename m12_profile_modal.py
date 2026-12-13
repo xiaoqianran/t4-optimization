@@ -47,7 +47,7 @@ image = (
     .add_local_python_source("sm75_lab", "native_lab", copy=True)
     .add_local_dir("m12_profile", "/opt/m12_profile", copy=True)
     .run_commands("python -m pip install --no-deps -e /opt/m12_profile/plugin")
-    .env({"PYTHONPATH": "/opt/t4-fork:/opt:/opt/m12_profile:/opt/m12_profile/phase20"})
+    .env({"PYTHONPATH": "/opt/t4-fork:/opt:/opt/m12_profile:/opt/m12_profile/phase20:/root"})
 )
 
 CPU_RATE = 0.0473 / 3600

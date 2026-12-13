@@ -21,5 +21,9 @@
     "account_containers_empty": true,
     "temporary_volume_deleted": true
   },
-  "note": "No CPU preflight function or T4 GPU function was dispatched. This run only qualified base CUDA/Nsight/Python dependency image layers; it is not a T4 result."
+  "note": "No CPU preflight function or T4 GPU function was dispatched. This run only qualified base CUDA/Nsight/Python dependency image layers; it is not a T4 result.",
+  "git_revision": "5c47ba4",
+  "estimated_resource_cost": 0.4947,
+  "budget_target": null,
+  "budget_limit_enforced": false
 }
