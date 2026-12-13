@@ -1,0 +1,53 @@
+{
+  "status": "blocked_before_gpu",
+  "phase20_source_recovery": "pass",
+  "phase20_source_manifest": "pass",
+  "phase20_source_sha256": "b8f75ad6701690484b179a4e091348c9dec3be0197d082485a8a40305a23f322",
+  "phase20_notebook_sha256": "e9ddfb67792e41ac6a8e621a1678f05674ac70eeeab6f00ef1a26cb1d6c66000",
+  "phase14_profiler_reuse": {
+    "status": "source_and_cpu_tests_pass",
+    "notebook_cells": [
+      99,
+      103
+    ],
+    "vllm_version": "0.34.0",
+    "mechanism": "AsyncEngineArgs profiler_config={profiler:\"torch\", torch_profiler_record_shapes:true, torch_profiler_use_gzip:true, ignore_frontend:true}; AsyncLLM.start_profile/stop_profile; bounded scheduler/runner/CUDAGraph annotations; Chrome trace correlation analysis",
+    "important_limit": "This validates the reusable code path and parser only; no current T4 trace was captured."
+  },
+  "phase14_cpu_tests": {
+    "passed": 23,
+    "failed": 0
+  },
+  "phase20_cpu_tests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "phase20_telemetry_selftest": "pass",
+  "t4_repository_tests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "t4_skill_script_tests": {
+    "passed": 32,
+    "failed": 0
+  },
+  "python_compile": "pass",
+  "cpu_checks_total": 87,
+  "gpu_abi_preflight": "not_run_no_gpu_allocation",
+  "nsys_ncu_runtime_availability": "not_checked_no_active_kaggle_runtime",
+  "blocking_gates": [
+    "Six Phase20 raw evidence ZIPs are absent from the CNB workspace; notebook source shows they were written to ephemeral /tmp/agentdock-phase20 and not copied to /kaggle/working.",
+    "Kaggle Active Events=0 is not independently visible from current connectors. COMPLETE status and zero accelerator quota reservation are useful but not sufficient release proof.",
+    "Kaggle session read/output MCP calls are denied; PC1 browser CDP discovery is ambiguous (2 endpoints), and PC2 AgentDock node is offline."
+  ],
+  "decision": "Do not allocate a new T4 until Phase20 resource release is independently verified. Continue from the Phase14 profiler implementation after browser/session access is restored.",
+  "phase14_profiler_sources": {
+    "phase_observer.py": "3f3ff945a3bdeab3f5adffd3cd0bacfa923a49e9a1c7342d4ef03094db646082",
+    "plugin/sm75_phase14_diag/__init__.py": "b5126d36ffa27e47f9ccdf3dc6416ffc9a2bfa8ebc134f179e1a8ab9117b0ff1",
+    "worker.py": "d33583016954fb8df7c29e72597cf7ad113f00a849711b1deb6df73d50b42129",
+    "driver.py": "8a9c7f82ffdefb1fe1ae03497a08d1d358e962d97caabbc0fb93276df6e3d701",
+    "analyze_phase14.py": "30c20c8bae6c10503a2c9f91eb4700eff234389347694616bfa2527e9cecffc2",
+    "test_phase_observer.py": "a9f4b5e574a6162dd8bacc460b08be7394ceca664cdd5e87d56a3e88266675cd",
+    "test_analyze_phase14.py": "64c297e899435ab8b470016b866fa06d892a432d7b345066c59125ec9b2b6518"
+  }
+}

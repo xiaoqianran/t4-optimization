@@ -25,7 +25,7 @@
 | P0 / M09 | 内存系统 | coalescing、缓存容量、shared memory bank conflict、swizzle、LDSM、vector load；仅有证据时比较布局 | M09-01/02 106/106，bank / padding / swizzle / LDSM；INT8 2048³ pad 链 2.32× NN，精确 CUBIN LDSM→MMA 通过；缓存/vector load 仍待验证 |
 | P0 / M10 | Attention 算法 | 朴素 QK/softmax/PV vs tiled online softmax；标记 causal、mask、GQA、D=64/96/128、prefill 与 decode；区分输入输出精度 | M10-02/03 142/142；D64 2048 register MMA 1.32× cuBLAS，D96/D128 未胜；16K Decode Split32 2.43–2.62×；成熟上游与模型未资格验收 |
 | P0 / M11 | 量化与 Linear | INT8/INT4 真实 GEMM/GEMV，CUTLASS/cuBLAS/Marlin；W4A16 vs W4A4，scale、packing、低秩和误差；逐段、整链、模型质量 | Modal T4 M11：84/84 完整输出检查；W4A16/W4A4/Pack/低秩机制微基准完成；未完成模型质量/端到端资格验收，见 skills/t4-optimization/references/modal-m11.md |
-| P1 / M12 | Kernel Fusion | RoPE+Attention、RMSNorm+Quant、Bias+Activation、反量化+GEMM；记录中间读写与额外重算；原实现 vs 单项融合 | M08 三算子示范；模型融合仍未验收，保留 Kaggle 历史失败 |
+| P1 / M12 | Kernel Fusion（先经 M12-00 热态 Trace / Roofline / Power Attribution） | RoPE+Attention、RMSNorm+Quant、Bias+Activation、反量化+GEMM；按真实热点选择单项融合，记录中间读写与额外重算 | M12-00：87 项 CPU 检查通过，复用 Phase14 vLLM Torch Profiler 路径；Phase20 源码包恢复，6 个原始 Evidence ZIP 未回收，Kaggle Active Events 尚未独立核验；未分配 GPU、未启动融合候选 |
 | P1 / M13 | KV Cache / Paged / Split-KV | 不缓存 vs KV 复用；页表、不同页大小、cache traffic、长短序列；防止因隐藏 reformat 或重复 QKV 而虚高 | M06 历史待恢复；M13 需生产路径验证 |
 | P1 / M14 | 编译器/执行 | Triton 官方与审计 fork，实际 PTX/SASS、寄存器、local memory、CUDA Graph、launch 与 stream | 历史 Kaggle 证据见 skill；当前 Modal 待独立验证 |
 | P1 / M15 | 模型链与调度 | vLLM/SGLang/llama.cpp；实际 kernel dispatch；固定模型/数据/精度；TTFT、TPOT、tokens/s、p95、质量；Kaggle 双卡迁移 | 未验收新候选；已有 Phase20 作为历史基线 |

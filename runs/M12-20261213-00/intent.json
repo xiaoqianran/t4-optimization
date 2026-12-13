@@ -1,0 +1,61 @@
+{
+  "run_id": "M12-20261213-00",
+  "suite": "m12-profile-preflight",
+  "status": "blocked_before_gpu",
+  "purpose": "Preflight the hot-state model trace, Roofline and power-attribution gate before selecting any M12 kernel-fusion candidate.",
+  "backend": "Kaggle AgentDock ML Lab",
+  "notebook": "seachenyolov/agentdock-ml-lab",
+  "notebook_cells": 129,
+  "notebook_sha256": "e9ddfb67792e41ac6a8e621a1678f05674ac70eeeab6f00ef1a26cb1d6c66000",
+  "kernel_metadata_sha256": "2f6a30ae6feac73c5ab587507089b99d1e67ee628e4e5eb07b618fe38587ecae",
+  "kernel_metadata": {
+    "enable_gpu": false,
+    "enable_internet": false,
+    "machine_shape": null
+  },
+  "phase20_source_bundle": {
+    "path": "runs/M12-20261213-00/phase20-suite.zip",
+    "bytes": 28081,
+    "sha256": "b8f75ad6701690484b179a4e091348c9dec3be0197d082485a8a40305a23f322",
+    "manifest_members": 15,
+    "recovered_from_notebook_cell": 124,
+    "recovery_method": "AST literal extraction only; notebook code was not executed",
+    "archived_in_repository": true
+  },
+  "phase20_raw_evidence": {
+    "expected_archives": [
+      "evidence20-00.zip",
+      "evidence20-01.zip",
+      "evidence20-02.zip",
+      "evidence20-03.zip",
+      "evidence20-04.zip",
+      "evidence20-05.zip"
+    ],
+    "found_on_cnb": false,
+    "kaggle_output_download": [
+      "agentdock-ml-lab.log"
+    ],
+    "generation_directory_in_notebook": "/tmp/agentdock-phase20",
+    "copied_to_kaggle_working": false,
+    "finding": "The Phase20 audit cell writes evidence ZIPs under /tmp/agentdock-phase20 and does not copy them to /kaggle/working; the current Kaggle output download therefore contains only the notebook log."
+  },
+  "historical_phase20_session_id": 381870151,
+  "live_kaggle_checks": {
+    "kernel_status": "COMPLETE",
+    "accelerator_quota_time_used_seconds": 0,
+    "accelerator_quota_time_reserved_seconds": 0,
+    "active_events_zero": "not_independently_verified",
+    "mcp_read_status": "kernels.get and kernelSessions.get permission denied"
+  },
+  "browser_access": {
+    "pc1": "CDP_AMBIGUOUS: 2 existing endpoints discovered; explicit CDP URL required",
+    "pc2_node": "offline"
+  },
+  "modal": {
+    "account_wide_containers": 0,
+    "m11_app": "ap-VZljNrViZgCDBYfhcqA5vK",
+    "m11_release": "historically verified stopped and account-wide empty"
+  },
+  "gpu_allocated": false,
+  "repository_revision": "78e7e6eb31499a95a6e58801f20143d7a29ab2de"
+}

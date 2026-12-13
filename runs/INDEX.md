@@ -39,3 +39,10 @@
 | [M11-20261213-09](M11-20261213-09/) | Four-lane parallel low-bit batch | 84/84 full-output checks; result-complete, entrypoint gate error preserved in closeout | App stopped; owned and account-wide containers empty |
 
 See the immutable source hashes, SASS evidence, timing tables, conclusions and lessons in [Modal M11 Skill reference](../skills/t4-optimization/references/modal-m11.md).
+
+
+## M12-00 — Hot-state trace / Roofline / power attribution preflight
+
+| Run ID | Experiment | Result | Resource |
+|---|---|---|---|
+| [M12-20261213-00](M12-20261213-00/SUMMARY.md) | Phase20 archive reconciliation + Phase14 vLLM Torch Profiler CPU preflight | 87 CPU checks passed; Phase20 source ZIP recovered with exact SHA-256; six raw Evidence ZIPs absent; Active Events not independently verified; blocked before GPU | No GPU allocated; Modal account-wide containers 0 |
