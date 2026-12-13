@@ -1,0 +1,43 @@
+# T4 Optimization 研究路线图
+
+目标：理解 SM75 的真实边界，并将可复用的计算、访存、算法优化迁移到 Kaggle。不是收集速度截图，不是照搬第三方仓库，也不重复已失败的模型级扫参。
+
+## 研究流程（唯一入口）
+
+真实模型 / 官方机制 → 固定上游 commit 与实际调用路径 → 解释瓶颈 → 写最小对照 → CPU 门禁 → 单卡同机 ABBA → 保存原始数据及失败 → 通过后做链路和模型验收 → Kaggle 迁移。
+
+每个课题必须回答：
+1. 原始实现是什么，实际瓶颈或不兼容证据在哪里？
+2. 修改的是计算、数据布局、访存、调度还是算法？源码文件、commit/diff 是什么？
+3. 为什么预期更快；是否引入复制、重排、量化、同步或质量代价？
+4. 同卡同精度/逻辑输入 A/B，数值/质量、时延、分布和实际 kernel 证据怎样？
+5. 适用形状、失败条件和回退是什么？有无完整模型收益？
+
+上游源码证据统一见 [research/upstreams.md](research/upstreams.md)。每轮原始数据统一见 [runs/INDEX.md](runs/INDEX.md)。不新增每轮独立运行框架。
+
+## 研究矩阵
+
+| 优先级 / ID | 机制与目标 | 具体实验和验收 | 现状 |
+|---|---|---|---|
+| P0 / M07 | 硬件画像 | GDDR6 有效访存、stride、cuBLAS 基线；记录频率、温度、算法 | Modal 已验证 native 18 条，历史 PyTorch 镜像失败保留 |
+| P0 / M08 | Tensor Core 与布局 | SM75 FP16 m16n8k8、INT8 m8n8k16、INT4 m8n8k32；依赖链/独立累加；NN/TN 与融合 | Modal 48/48 完整输出校验，见 M08-01 |
+| P0 / M08-H | 真正计算上限与适用边界 | 同卡热态、频率/功耗采样、原生 MMA vs CUTLASS；实际 SASS；TN 布局准备成本（动态 A 与静态权重区分） | 未资格验收；不将 M08 短时速率当上限 |
+| P0 / M09 | 内存系统 | coalescing、缓存容量、shared memory bank conflict、swizzle、LDSM、vector load；仅有证据时比较布局 | M07 stride 已验证；余项待测 |
+| P0 / M10 | Attention 算法 | 朴素 QK/softmax/PV vs tiled online softmax；标记 causal、mask、GQA、D=64/96/128、prefill 与 decode；区分输入输出精度 | 历史 M05/M06 为待恢复证据；FlashAttention-Turing 尚未本仓验收 |
+| P0 / M11 | 量化与 Linear | INT8/INT4 真实 GEMM/GEMV，CUTLASS/cuBLAS/Marlin；W4A16 vs W4A4，scale、packing、低秩和误差；逐段、整链、模型质量 | M08 已验证原生指令；SVDQuant 尚未验收 |
+| P1 / M12 | Kernel Fusion | RoPE+Attention、RMSNorm+Quant、Bias+Activation、反量化+GEMM；记录中间读写与额外重算；原实现 vs 单项融合 | M08 三算子示范；模型融合仍未验收，保留 Kaggle 历史失败 |
+| P1 / M13 | KV Cache / Paged / Split-KV | 不缓存 vs KV 复用；页表、不同页大小、cache traffic、长短序列；防止因隐藏 reformat 或重复 QKV 而虚高 | M06 历史待恢复；M13 需生产路径验证 |
+| P1 / M14 | 编译器/执行 | Triton 官方与审计 fork，实际 PTX/SASS、寄存器、local memory、CUDA Graph、launch 与 stream | 历史 Kaggle 证据见 skill；当前 Modal 待独立验证 |
+| P1 / M15 | 模型链与调度 | vLLM/SGLang/llama.cpp；实际 kernel dispatch；固定模型/数据/精度；TTFT、TPOT、tokens/s、p95、质量；Kaggle 双卡迁移 | 未验收新候选；已有 Phase20 作为历史基线 |
+| P2 / M16 | 视觉和医学模型迁移 | MiniMax H3/扩散 DiT 或实际医学 AI 模型；先 profile，辨别 attention/MLP/VAE，针对瓶颈复用已资格算子 | 不把 LLM 成果直接套用；需模型授权、真实输入和质量门禁 |
+
+历史 Modal M01–M06 原始档案未恢复；不要用相同 ID 重造历史数据。M08-H 是 M08 的新候选，不覆盖 M08-01。其他命名后续按机制而非仓库数量推进。
+
+## 架构与门禁
+
+- `native_lab.py`：共享 Driver API / M07 参考；`sm75_lab.py`：M08 机制验证，后续按算子族增加少量模块而非每轮复制框架；`t4lab.py`：PyTorch 对照（真实兼容预检后运行）。
+- `native_modal.py` / `modal_lab.py`：平台 adapter；`run_modal.sh`：唯一受限 Modal 入口，预检、一次性 App、有限并发、退出和独立释放；新实验扩展 suite，不复制调度器。Kaggle 直接运行后端无关代码，先建立同机新基线。
+- `runs/<run-id>/`：intent（代码 SHA、镜像、资源、输入/候选）、preflight、原始 results、closeout、SUMMARY。原始数据不覆盖；中间 partial 只用于断点，最终等同结果时不重复提交。所有错误留档。实际账单与预测分开。
+- `skills/t4-optimization/`：复用决策与跨平台操作规范；只记录已验证或明确标注的假设，链接本仓证据。路线图和源码审计以本仓为准，不维护多份相互冲突的表。
+- CPU 测试只覆盖关键合同、packing、参考输入、结果/释放校验。GPU 实验优先实测相同输入，避免无限扩展泛化测试；单卡 A/B，不拿不同 GPU 绝对速率充当因果证明。微基准筛选阈值、重复稳定性和真实模型验收分层。无新的瓶颈假设不盲跑。
+- 每轮数据、失败、更新决策和源码按中文 Conventional Commits 分功能提交并推送；不提交密钥、模型权重、第三方源码镜像或冗余大日志。不默认公开私有证据。保留已有稳定实现，候选未资格不改默认。

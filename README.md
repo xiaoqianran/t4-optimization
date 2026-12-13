@@ -1,10 +1,14 @@
 # T4 Optimization
 
-SM75/Turing 专项研究：单卡同机对照、可复现微基准、原始证据及 Agent Skill。
+SM75/Turing 专项研究：从上游源码与硬件机制出发，单卡同机对照、可复现微基准、原始证据及 Agent Skill。
+
+[研究路线图](ROADMAP.md) · [上游源码审计](research/upstreams.md) · [实验索引](runs/INDEX.md)
 
 - t4lab.py: 后端无关的六路 GPU 微基准。
 - modal_lab.py: 一次性有界 Modal 实验，CPU 依赖预检通过才分配 GPU，无部署、无自动重试。
-- native_lab.py / native_modal.py: 轻量 CUDA Driver API / cuBLAS 原生后备探针，不依赖 PyTorch。
+- native_lab.py / sm75_lab.py: 原生 CUDA Driver API、PTX、cuBLAS，机制实验不依赖 PyTorch。
+- native_modal.py: 共享 native suite 调度入口；M07 与 M08 复用。
+- record_run.py: 结果与释放核验，自动生成 closeout.json。
 - run_modal.sh: 运行时限、App ID 捕获及独立停止核验。
 - skills/t4-optimization/: 已有 Skill 快照。
 - runs/: 结果及释放凭证。
@@ -18,7 +22,9 @@ bash -n run_modal.sh
 # 经授权且确认资源状态、价格后：
 bash run_modal.sh M07-001 0.25 160
 # 已验证原生 CUDA 镜像的两路轻量实验：
-bash run_modal.sh M07-native 0.04 65 native_modal.py
+bash run_modal.sh M07-native 0.04 65 native_modal.py m07
+# M08 五路原生实验：
+bash run_modal.sh M08-002 0.25 105 native_modal.py m08
 # Kaggle 单张 T4:
 python t4lab.py --track memory
 ```
@@ -34,3 +40,5 @@ python t4lab.py --track memory
 每次实验保存 intent、preflight、partial、results、app-info 和 containers；只有 App 已停止且所属容器列表为空才能核销。预算参数是资源费用预测，并非 Modal 的硬消费上限。
 
 镜像导入超时不代表 T4 不支持某算法。M07 首轮发现历史 CUDA 镜像缺少 PyTorch，第二轮标准 PyTorch 镜像导入在 160 秒内未完成；需核销该 App 和镜像构建容器后再尝试原生路径。
+
+M08 的 ABBA 仅为同卡短时机制筛选；完整输出校验仅限构造输入。独立热态重复、实际 kernel trace、动态布局准备成本和模型质量是进一步资格门禁。每次结束后更新实验索引、SUMMARY 和 skill 决策，中文 Conventional Commits 提交推送。
