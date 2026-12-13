@@ -29,6 +29,15 @@ def preflight(suite,source=None,ref_source=None):
     return result
 
 @app.function(image=image,gpu="T4",cpu=1,memory=2048,max_containers=5,min_containers=0,buffer_containers=0,scaledown_window=TAIL,retries=0,timeout=TIMEOUT,startup_timeout=STARTUP,single_use_containers=True)
+def probe_m11(payload):
+    import traceback
+    from int4_lab import run as int4_run
+    try:
+        return int4_run(payload["track"],payload["cubin"],payload["reference_binary"],payload["records"])
+    except Exception as e:
+        return {"track":payload.get("track"),"fatal":f"{type(e).__name__}: {e}","traceback":traceback.format_exc()[-5000:]}
+
+@app.function(image=image,gpu="T4",cpu=1,memory=2048,max_containers=5,min_containers=0,buffer_containers=0,scaledown_window=TAIL,retries=0,timeout=TIMEOUT,startup_timeout=STARTUP,single_use_containers=True)
 def probe(track,cubin=None,records=None,reference_binary=None,refine=False):
     from native_lab import run as legacy_run
     from sm75_lab import run as sm75_run
@@ -85,7 +94,12 @@ def main(run_id:str,budget:float=.25,suite:str="m07"):
             atomic(root/"references.json",records)
             print("CPU_REFERENCES_READY",sum(map(len,records.values())),"cubin_bytes",len(cubin),"reference_exe_bytes",len(reference_binary),flush=True)
         atomic(root/"preflight.json",info);print("CPU_PREFLIGHT_OK",info,flush=True)
-        for r in probe.map(tracks,[cubin if track=="ldmatrix_mma" or suite in ("m10","m10r","m11","m11d") else None for track in tracks],[records.get(track) for track in tracks],[reference_binary for _ in tracks],[suite=="m10r" for _ in tracks],order_outputs=False,return_exceptions=True):
+        if suite in ("m11","m11d"):
+            payloads=[dict(track=track,cubin=cubin,records=records.get(track),reference_binary=reference_binary) for track in tracks]
+            iterator=probe_m11.map(payloads,order_outputs=False,return_exceptions=True)
+        else:
+            iterator=probe.map(tracks,[cubin if track=="ldmatrix_mma" or suite in ("m10","m10r") else None for track in tracks],[records.get(track) for track in tracks],[reference_binary for _ in tracks],[suite=="m10r" for _ in tracks],order_outputs=False,return_exceptions=True)
+        for r in iterator:
             if isinstance(r,BaseException):r={"fatal":repr(r)}
             results.append(r);atomic(root/"partial.json",results)
             print("RESULT",r.get("track"),len(r.get("rows",[])),r.get("fatal",""),flush=True)
