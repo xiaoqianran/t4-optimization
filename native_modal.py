@@ -8,7 +8,7 @@ from sm75_lab import M08_TRACKS, HOT_TRACKS
 from memory_lab import TRACKS as M09_TRACKS, CHAIN_TRACKS
 from attention_lab import TRACKS as M10_TRACKS
 from int4_lab import TRACKS as M11_TRACKS
-SUITES={"m07":("memory","compute"),"m08":M08_TRACKS,"m08h":HOT_TRACKS,"m09":M09_TRACKS,"m09c":CHAIN_TRACKS,"m10":M10_TRACKS,"m10r":M10_TRACKS,"m11":M11_TRACKS,"m11d":("w4a16",)}
+SUITES={"m07":("memory","compute"),"m08":M08_TRACKS,"m08h":HOT_TRACKS,"m09":M09_TRACKS,"m09c":CHAIN_TRACKS,"m10":M10_TRACKS,"m10r":M10_TRACKS,"m11":M11_TRACKS}
 TIMEOUT,STARTUP,TAIL=75,25,5
 app=modal.App("t4-optimization-native")
 image_id=os.getenv("T4_LAB_NATIVE_IMAGE_ID","im-QufbPbkJiY57ZDfoZ6eG0O")
@@ -23,7 +23,7 @@ def preflight(suite,source=None,ref_source=None):
     if suite in ("m10","m10r"):
         from attention_lab import cpu_preflight
         result["attention_cuda"]=cpu_preflight(source,ref_source)
-    if suite in ("m11","m11d"):
+    if suite=="m11":
         from int4_lab import cpu_preflight
         result["int4_cuda"]=cpu_preflight(source,ref_source)
     return result
@@ -57,13 +57,14 @@ def atomic(path,data):
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(data,indent=2)+"\n");tmp.replace(path)
 
 @app.local_entrypoint()
-def main(run_id:str,budget:float=.25,suite:str="m07"):
+def main(run_id:str,budget:float=0.0,suite:str="m07"):
+    from record_run import valid_row
     tracks=SUITES[suite]
     if not re.fullmatch(r"[a-zA-Z0-9_-]+",run_id):raise ValueError("invalid run id")
     estimate=len(tracks)*(TIMEOUT+STARTUP+TAIL)*RATE+70*(.0000131+2*.00000222)
-    if estimate>budget:raise ValueError("insufficient budget")
+    if budget<0 or (budget>0 and estimate>budget):raise ValueError("estimated expense exceeds explicit budget ceiling")
     root=Path("runs")/run_id;root.mkdir(parents=True,exist_ok=False)
-    atomic(root/"intent.json",dict(app_id=app.app_id,tracks=tracks,budget_target=budget,estimated_resource_cost=estimate,base_image=image_id,suite=suite,started_unix=time.time(),
+    atomic(root/"intent.json",dict(app_id=app.app_id,tracks=tracks,budget_target=budget if budget>0 else None,budget_limit_enforced=budget>0,estimated_resource_cost=estimate,base_image=image_id,suite=suite,started_unix=time.time(),
         git_revision=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
         source_sha256={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in ("native_lab.py","sm75_lab.py","memory_lab.py","attention_lab.py","kernels/attention.cu","kernels/attention_ref.cpp","int4_lab.py","kernels/int4.cu","kernels/int4_ref.cpp","native_modal.py","lab_config.py","run_modal.sh")},
         gpu_timeout_s=TIMEOUT,startup_timeout_s=STARTUP,price_note="estimated only, not hard cap"))
@@ -73,7 +74,7 @@ def main(run_id:str,budget:float=.25,suite:str="m07"):
         if suite in ("m10","m10r"):
             source=Path("kernels/attention.cu").read_text()
             ref_source=Path("kernels/attention_ref.cpp").read_text()
-        if suite in ("m11","m11d"):
+        if suite=="m11":
             source=Path("kernels/int4.cu").read_text()
             ref_source=Path("kernels/int4_ref.cpp").read_text()
         info=preflight.remote(suite,source,ref_source)
@@ -87,14 +88,14 @@ def main(run_id:str,budget:float=.25,suite:str="m07"):
             records=info["attention_cuda"].pop("references")
             atomic(root/"references.json",records)
             print("CPU_REFERENCES_READY",sum(map(len,records.values())),"cubin_bytes",len(cubin),"reference_exe_bytes",len(reference_binary),flush=True)
-        if suite in ("m11","m11d"):
+        if suite=="m11":
             cubin=info["int4_cuda"].pop("cubin_b64")
             reference_binary=info["int4_cuda"].pop("reference_binary_b64")
             records=info["int4_cuda"].pop("records")
             atomic(root/"references.json",records)
             print("CPU_REFERENCES_READY",sum(map(len,records.values())),"cubin_bytes",len(cubin),"reference_exe_bytes",len(reference_binary),flush=True)
         atomic(root/"preflight.json",info);print("CPU_PREFLIGHT_OK",info,flush=True)
-        if suite in ("m11","m11d"):
+        if suite=="m11":
             payloads=[dict(track=track,cubin=cubin,records=records.get(track),reference_binary=reference_binary) for track in tracks]
             iterator=probe_m11.map(payloads,order_outputs=False,return_exceptions=True)
         else:
@@ -104,5 +105,5 @@ def main(run_id:str,budget:float=.25,suite:str="m07"):
             results.append(r);atomic(root/"partial.json",results)
             print("RESULT",r.get("track"),len(r.get("rows",[])),r.get("fatal",""),flush=True)
     finally:atomic(root/"results.json",results)
-    if len(results)!=len(tracks) or any(r.get("fatal") or not r.get("rows") or any(not x.get("sampled_correct") for x in r["rows"]) for r in results):
+    if len(results)!=len(tracks) or any(r.get("fatal") or not r.get("rows") or any(not valid_row(x) for x in r["rows"]) for r in results):
         raise RuntimeError("native probe incomplete; inspect results")

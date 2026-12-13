@@ -37,6 +37,7 @@ def record(root, exit_code):
                   and all(t.get("rows") and not t.get("fatal") for t in entries)
                   and rows and all(valid_row(r) for r in rows))
     if released and complete and exit_code==0: status="microbench_complete"
+    elif released and complete: status="results_complete_entrypoint_error"
     elif released: status="incomplete"
     else: status="release_unverified"
     result={

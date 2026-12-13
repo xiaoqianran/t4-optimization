@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 RUN="$1"
-BUDGET="${2:-0.25}"
+BUDGET="${2:-0}"
 WALL="${3:-160}"
 ENTRY="${4:-modal_lab.py}"
 SUITE="${5:-m07}"

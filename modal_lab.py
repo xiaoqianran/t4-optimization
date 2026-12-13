@@ -30,11 +30,11 @@ def atomic(path,data):
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n");tmp.replace(path)
 
 @app.local_entrypoint()
-def main(run_id: str,budget: float=.25):
+def main(run_id: str,budget: float=0.0):
     if not re.fullmatch(r"[a-zA-Z0-9_-]+",run_id): raise ValueError("invalid run id")
     estimate=validate_plan(budget)
     root=Path("runs")/run_id;root.mkdir(parents=True,exist_ok=False)
-    atomic(root/"intent.json",dict(app_id=app.app_id,tracks=TRACKS,estimated_resource_cost=estimate,budget_target=budget,base_image=image_id or image_ref,started_unix=time.time(),note="estimate, not hard spending cap"))
+    atomic(root/"intent.json",dict(app_id=app.app_id,tracks=TRACKS,estimated_resource_cost=estimate,budget_target=budget if budget>0 else None,budget_limit_enforced=budget>0,base_image=image_id or image_ref,started_unix=time.time(),note="estimate, not hard spending cap"))
     results=[]
     try:
         info=preflight.remote()
