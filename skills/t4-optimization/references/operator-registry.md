@@ -39,3 +39,8 @@ Use one stable candidate ID per implementation and version. Add a new record onl
 - status (proposed, compile-failed, numeric-failed, microbench-pass, engine-pass, rejected, inconclusive), explicit backend/workload scope, evidence archive URI/hash and release receipt.
 
 For a new candidate follow the narrowest applicable gates in SKILL.md. Use `scripts/compile_probe.py` for compiler diagnosis; use existing timing, balance and evaluation helpers where appropriate. Do not report unimplemented ideas as an available operator. Preserve standalone versus full-chain results separately, and never make experimental variants the default without actual model acceptance.
+
+### Modal M09 screening
+- M09-bank: stride32 conflict vs stride1 ~20.6x, baseline variation; address-mapping evidence, no counter.
+- M09-transpose-pad/xor: full byte permutation; INT8 2048² pad ~4x direct, small M32 not qualified.
+- M09-LDSM: exact fragments, conflict layout ~3.39x slower than pad/swizzle; offline SASS validated. See modal-m09.md; no engine default changes.

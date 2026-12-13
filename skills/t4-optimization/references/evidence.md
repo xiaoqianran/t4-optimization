@@ -91,3 +91,5 @@
 
 ## Modal evidence
 [M07](modal-m07.md) and [M08](modal-m08.md) are independent native SM75 mechanism probes. Preserve backend and workload scope, no engine gain claim.
+
+[M09 native memory and LDSM evidence](modal-m09.md) is scoped to mechanism screening; keep separate from model and Kaggle results.

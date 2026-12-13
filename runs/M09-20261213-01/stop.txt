@@ -1,0 +1,1 @@
+App is already stopped. (Finished at 2026-12-13 21:04:19+08:00).

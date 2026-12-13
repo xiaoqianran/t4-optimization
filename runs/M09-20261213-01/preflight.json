@@ -1,0 +1,30 @@
+{
+  "python_import": true,
+  "ptx_sm75": true,
+  "mma_generation": true,
+  "memory_ptx": {
+    "status": "compiled_offline_not_gpu_jit_trace",
+    "modules": {
+      "bank": {
+        "compiled": true,
+        "offline_sass_ldsm_count": 0,
+        "offline_sass_lds_count": 64
+      },
+      "transpose_i8": {
+        "compiled": true,
+        "offline_sass_ldsm_count": 0,
+        "offline_sass_lds_count": 12
+      },
+      "transpose_u32": {
+        "compiled": true,
+        "offline_sass_ldsm_count": 0,
+        "offline_sass_lds_count": 12
+      },
+      "ldmatrix": {
+        "compiled": true,
+        "offline_sass_ldsm_count": 88,
+        "offline_sass_lds_count": 32
+      }
+    }
+  }
+}

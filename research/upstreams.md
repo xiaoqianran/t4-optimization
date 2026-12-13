@@ -44,3 +44,6 @@ M08 验证最小精确值三算子融合，M12 再用真实 RoPE 和 Attention �
 - [NVIDIA PTX ISA: mma 指令](https://docs.nvidia.com/cuda/archive/11.7.1/parallel-thread-execution/index.html)：SM75 使用 m16n8k8 FP16、m8n8k16 S8、m8n8k32 S4。不同 warp fragment 是不同数据类型和布局，不可简单替换更大 Ampere tile。
 - [cuBLAS 12.2: IMMA regular ordering](https://docs.nvidia.com/cuda/archive/12.2.0/cublas/)：regular ordering 的 IMMA 路径要求 TN 布局和对齐/leading dimensions；M08 验证 NN→TN 在相同逻辑输入时的收益，仍需 profiler 证实所选内部 kernel，并衡量输入布局准备代价。
 - 不直接复制第三方源码；若后续移植，先记录许可证、来源、版本和变更范围。
+
+## M09 机制复现
+在 [M09-01](../runs/M09-20261213-01/SUMMARY.md) 中以固定共享内存容量的依赖加载验证了 bank conflict；用实际字节转置验证 padding/XOR 的代价与适用范围；用 SM75 LDSM x1/x2/x4 与 trans fragment 校验隔离 layout。CPU ptxas/cuobjdump 确认离线 SASS 含 LDSM，尚不等同真实 JIT trace。NVIDIA [共享内存 Bank](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#shared-memory-and-memory-banks) 和 [PTX ldmatrix](https://docs.nvidia.com/cuda/archive/11.2.0/parallel-thread-execution/index.html) 是直接依据；ssiu D96 swizzle 属真实上游例子，但此处未运行该项目。

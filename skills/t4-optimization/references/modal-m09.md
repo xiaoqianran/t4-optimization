@@ -1,0 +1,8 @@
+# Modal M09 — shared memory and LDSM mechanism screening
+
+Canonical [M09-01 evidence](https://github.com/xiaoqianran/t4-optimization/tree/main/runs/M09-20261213-01), 2026-12-13. 4 distinct actual T4, 72/72 full-output rows, app stopped and all containers empty. Pinned CUDA 12.4.1, source 85c3e90b218d61a2143417aad6b418cb3ee33a90. Resource estimate $0.05111, billing unknown.
+
+- Shared-memory 32-bit dependent load stride 1/32/33 median 0.07320/1.51028/0.07394 ms, ~20.6x conflict penalty. Stride0 broadcast is a distinct control. Base phases have high spread; not exact serialization/physical counter evidence. Fixed shared capacity across strides; fully checked offsets.
+- Exact arbitrary-byte transpose: 2048² INT8 direct 44.64, tiled 126.27, padded 178.59, XOR 173.69 logical GB/s. Pad ~4x direct, M32 small shape no material gain; 2048² u32 128.47→205.96 GB/s. INT8 pitch36 B, u32 pitch33 words remove predicted column conflicts. Prefer padding when storage/alignment permits; do not generalize to all GEMM.
+- SM75 ldmatrix x1/x2/x4 and trans fully checked. All lanes valid aligned addresses; 8x8 b16 fragments. x4 conflict pitch64 0.08612 ms vs pad80 0.02542 or swizzle64 0.02540 ms (~3.39x); compact16 0.02536 ms. x2 vs scalar only ~1.10x in this loop; address overhead differs. Offline ptxas/cuobjdump confirms LDSM SASS, not actual JIT trace; no measured bank counters. No full model gain claimed.
+- Reuse memory_lab.py and native suite m09; no new driver/scheduler. Next test padded dynamic transpose inside INT8 GEMM and LDSM→MMA chain, then tiled attention. Do not repeat old rejected Kaggle engine candidates.

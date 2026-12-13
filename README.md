@@ -6,7 +6,7 @@ SM75/Turing 专项研究：从上游源码与硬件机制出发，单卡同机�
 
 - t4lab.py: 后端无关的六路 GPU 微基准。
 - modal_lab.py: 一次性有界 Modal 实验，CPU 依赖预检通过才分配 GPU，无部署、无自动重试。
-- native_lab.py / sm75_lab.py: 原生 CUDA Driver API、PTX、cuBLAS，机制实验不依赖 PyTorch。
+- native_lab.py / sm75_lab.py / memory_lab.py: 原生 CUDA Driver API、PTX、cuBLAS，机制实验不依赖 PyTorch。
 - native_modal.py: 共享 native suite 调度入口；M07 与 M08 复用。
 - record_run.py: 结果与释放核验，自动生成 closeout.json。
 - run_modal.sh: 运行时限、App ID 捕获及独立停止核验。
@@ -27,6 +27,8 @@ bash run_modal.sh M07-native 0.04 65 native_modal.py m07
 bash run_modal.sh M08-NEW 0.25 105 native_modal.py m08
 # 热态 MMA 与动态转置：
 bash run_modal.sh M08-HOT-NEW 0.15 105 native_modal.py m08h
+# M09 bank, transpose, ldmatrix:
+bash run_modal.sh M09-NEW 0.15 120 native_modal.py m09
 # Kaggle 单张 T4:
 python t4lab.py --track memory
 ```

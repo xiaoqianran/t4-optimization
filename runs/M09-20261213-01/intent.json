@@ -1,0 +1,26 @@
+{
+  "app_id": "ap-SqpRgRwn4mJCAPyhOKEh5Q",
+  "tracks": [
+    "bank",
+    "transpose_i8",
+    "transpose_u32",
+    "ldmatrix"
+  ],
+  "budget_target": 0.15,
+  "estimated_resource_cost": 0.051114599999999996,
+  "base_image": "im-QufbPbkJiY57ZDfoZ6eG0O",
+  "suite": "m09",
+  "started_unix": 1797167037.2025206,
+  "git_revision": "85c3e90b218d61a2143417aad6b418cb3ee33a90",
+  "source_sha256": {
+    "native_lab.py": "f4351294dd384067eb37ecc37a4d06a2be17e8016d0d9d02e610b940eea4d5ad",
+    "sm75_lab.py": "4f7297de2109a5ac5a66c88d88fc75c41245758a06e3864a08bd71fc5fb8e548",
+    "memory_lab.py": "df9fd4c6ee8de1f8196257e4e3ed74b46da975a7591ddca7665a60b4dc99b2c3",
+    "native_modal.py": "bf0c1aae60bf511d182feba592e3ba34fb3176ef0946b4fb756fc948be5bcb23",
+    "lab_config.py": "b76d019180890c5c21317fcddbd3af508f796d99f63d003dffa17ca74e03563d",
+    "run_modal.sh": "945b7dcf97d745196d236e18bd2f838490c7b5f158fabbadc6be2c325da31f67"
+  },
+  "gpu_timeout_s": 45,
+  "startup_timeout_s": 25,
+  "price_note": "estimated only, not hard cap"
+}
