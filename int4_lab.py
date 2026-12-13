@@ -1,5 +1,6 @@
 """M11 low-bit GEMM and SVDQuant mechanism probes for SM75."""
 import array
+import base64
 import ctypes as C
 import hashlib
 import math

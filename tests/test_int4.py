@@ -1,3 +1,4 @@
+import base64
 import struct
 import unittest
 from int4_lab import parse_fixture,dequant_reference,compare,CASES,TRACKS,as_bytes
