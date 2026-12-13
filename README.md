@@ -8,6 +8,7 @@ SM75/Turing 专项研究：从上游源码与硬件机制出发，单卡同机�
 - modal_lab.py: 一次性有界 Modal 实验，CPU 依赖预检通过才分配 GPU，无部署、无自动重试。
 - native_lab.py / sm75_lab.py / memory_lab.py: 原生 CUDA Driver API、PTX、cuBLAS，机制实验不依赖 PyTorch。
 - attention_lab.py / kernels/attention.cu / kernels/attention_ref.cpp: 原生 SM75 Attention 与独立 CPU 双精度参考。
+- int4_lab.py / kernels/int4.cu / kernels/int4_ref.cpp: SM75 INT4、W4A16、W4A4 与 SVDQuant 低秩分支实验。
 - native_modal.py: 共享 native suite 调度入口；M07–M10 复用。
 - record_run.py: 结果与释放核验，自动生成 closeout.json。
 - run_modal.sh: 运行时限、App ID 捕获及独立停止核验。
@@ -35,6 +36,8 @@ bash run_modal.sh M09-CHAIN-NEW 0.15 120 native_modal.py m09c
 # M10 Attention baseline / register MMA refinement:
 bash run_modal.sh M10-NEW 0.15 150 native_modal.py m10
 bash run_modal.sh M10-REFINE-NEW 0.14 150 native_modal.py m10r
+# M11 INT4 / W4A16 / W4A4 / SVDQuant:
+bash run_modal.sh M11-20261213-01 0.25 160 native_modal.py m11
 # Kaggle 单张 T4:
 python t4lab.py --track memory
 ```

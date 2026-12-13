@@ -24,7 +24,7 @@
 | P0 / M08-H | 真正计算上限与适用边界 | 同卡热态、频率/功耗采样、原生 MMA vs CUTLASS；实际 SASS；TN 布局准备成本（动态 A 与静态权重区分） | M08-02 30/30，热态 63.70/121.49/244.29，含动态准备 1.44–3.13×；实际 kernel/SASS 与长时模型仍未资格验收 |
 | P0 / M09 | 内存系统 | coalescing、缓存容量、shared memory bank conflict、swizzle、LDSM、vector load；仅有证据时比较布局 | M09-01/02 106/106，bank / padding / swizzle / LDSM；INT8 2048³ pad 链 2.32× NN，精确 CUBIN LDSM→MMA 通过；缓存/vector load 仍待验证 |
 | P0 / M10 | Attention 算法 | 朴素 QK/softmax/PV vs tiled online softmax；标记 causal、mask、GQA、D=64/96/128、prefill 与 decode；区分输入输出精度 | M10-02/03 142/142；D64 2048 register MMA 1.32× cuBLAS，D96/D128 未胜；16K Decode Split32 2.43–2.62×；成熟上游与模型未资格验收 |
-| P0 / M11 | 量化与 Linear | INT8/INT4 真实 GEMM/GEMV，CUTLASS/cuBLAS/Marlin；W4A16 vs W4A4，scale、packing、低秩和误差；逐段、整链、模型质量 | M08 已验证原生指令；SVDQuant 尚未验收 |
+| P0 / M11 | 量化与 Linear | INT8/INT4 真实 GEMM/GEMV，CUTLASS/cuBLAS/Marlin；W4A16 vs W4A4，scale、packing、低秩和误差；逐段、整链、模型质量 | 上游源码审计完成；SM75 实验实现待 CPU 编译及真机验收 |
 | P1 / M12 | Kernel Fusion | RoPE+Attention、RMSNorm+Quant、Bias+Activation、反量化+GEMM；记录中间读写与额外重算；原实现 vs 单项融合 | M08 三算子示范；模型融合仍未验收，保留 Kaggle 历史失败 |
 | P1 / M13 | KV Cache / Paged / Split-KV | 不缓存 vs KV 复用；页表、不同页大小、cache traffic、长短序列；防止因隐藏 reformat 或重复 QKV 而虚高 | M06 历史待恢复；M13 需生产路径验证 |
 | P1 / M14 | 编译器/执行 | Triton 官方与审计 fork，实际 PTX/SASS、寄存器、local memory、CUDA Graph、launch 与 stream | 历史 Kaggle 证据见 skill；当前 Modal 待独立验证 |
