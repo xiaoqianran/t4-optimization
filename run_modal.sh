@@ -3,6 +3,8 @@ set -uo pipefail
 RUN="$1"
 BUDGET="${2:-0.25}"
 WALL="${3:-160}"
+ENTRY="${4:-modal_lab.py}"
+[[ "$ENTRY" == "modal_lab.py" || "$ENTRY" == "native_modal.py" ]] || exit 2
 [[ "$WALL" =~ ^[0-9]+$ ]] || exit 2
 [[ "$RUN" =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
 LOG="/tmp/t4-optimization-$RUN.log"
@@ -32,10 +34,22 @@ PY
   fi
   modal app list --json >"runs/$RUN/apps-after.json"
   modal container list --json >"runs/$RUN/all-containers-after.json"
-  echo "CLEANUP_COMPLETE app=$id"
+  if [[ -n "$id" ]] && python - "$RUN" <<'PYVERIFY'
+import json,pathlib,sys
+p=pathlib.Path("runs")/sys.argv[1]
+a=json.loads((p/"app-info.json").read_text())
+c=json.loads((p/"containers.json").read_text())
+assert a["lifecycle"]["state"]=="stopped" and c==[],(a["lifecycle"]["state"],c)
+PYVERIFY
+  then
+    echo "RELEASE_VERIFIED app=$id"
+  else
+    echo "RELEASE_UNVERIFIED app=$id; no further GPU allocation" >&2
+    return 3
+  fi
 }
-trap cleanup EXIT
-timeout -s INT -k 10s "${WALL}s" modal run modal_lab.py --run-id "$RUN" --budget "$BUDGET" 2>&1 | tee "$LOG"
+trap 'rc=$?; cleanup || rc=3; exit "$rc"' EXIT
+timeout -s INT -k 10s "${WALL}s" modal run "$ENTRY" --run-id "$RUN" --budget "$BUDGET" 2>&1 | tee "$LOG"
 rc=$?
 echo "RUN_RC=$rc"
 exit "$rc"

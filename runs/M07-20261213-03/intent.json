@@ -1,0 +1,11 @@
+{
+  "app_id": "ap-7tdFsFA3WB0sOhD1nL68Xd",
+  "tracks": [
+    "memory",
+    "compute"
+  ],
+  "budget_target": 0.04,
+  "estimated_resource_cost": 0.0201048,
+  "base_image": "im-QufbPbkJiY57ZDfoZ6eG0O",
+  "started_unix": 1797165548.5493822
+}

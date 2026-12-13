@@ -1,0 +1,6 @@
+{
+  "status": "cpu_preflight_import_failure",
+  "reason": "lab_config missing from remote source bundle; fixed in native_modal.py",
+  "gpu_calls_dispatched": false,
+  "release_verified": true
+}
