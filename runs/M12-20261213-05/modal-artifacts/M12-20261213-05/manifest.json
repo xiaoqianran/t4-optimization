@@ -1,0 +1,88 @@
+{
+  "files": [
+    {
+      "path": "assets-manifest.json",
+      "bytes": 11717,
+      "sha256": "054633d07a4785a4e52cf581fe4997bad20397ff9e9842e30f6a626ef8952fd6"
+    },
+    {
+      "path": "baseline-admissions.json.gz",
+      "bytes": 268370,
+      "sha256": "6bec05d5dbbaed69d194f1bcde909731c19afc06ebc70aaedf36b1f82249e7da"
+    },
+    {
+      "path": "baseline-ledger.json.gz",
+      "bytes": 4987379,
+      "sha256": "b1fd5aaf71087be9917855cadb3ca85d4ac4979ecd6376973f73dee80df4c195"
+    },
+    {
+      "path": "baseline.json",
+      "bytes": 16386,
+      "sha256": "ddf24ef15b98a6519bb9ba801d6bbcef37a77692475b0ccad0abfc75601c3dce"
+    },
+    {
+      "path": "diag/diag-142.json",
+      "bytes": 26,
+      "sha256": "e6efe9e51d8094b3f5bcdf7fb1f75649cc0731fdfb8a2a265a52021ccd4907a2"
+    },
+    {
+      "path": "diag/diag-263.json",
+      "bytes": 117775,
+      "sha256": "4a307445269ce844ca43aa5a581c28ffd79ae6c139332d7c49b53cbdcfc273c8"
+    },
+    {
+      "path": "hardware.json",
+      "bytes": 17164,
+      "sha256": "7a3bf35d59708607bec6bbf41960b684387f670cd48c0d04ff5c361ed1a7618d"
+    },
+    {
+      "path": "input.json",
+      "bytes": 293,
+      "sha256": "58479b91d4577fb2ca84b2265f5f32406bd531d0b71c06a7eb00f8bee186e5fa"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 2417,
+      "sha256": "1430b1a1db9bfc287fbfd2843cda1edecba22758cd8c505102c427ea0bc7c981"
+    },
+    {
+      "path": "profile-ledger.json.gz",
+      "bytes": 103723,
+      "sha256": "60034801cca888e6df14dadd3ecca9cf069abec6dd93f24a2aab71074f836f81"
+    },
+    {
+      "path": "profile.json",
+      "bytes": 181,
+      "sha256": "869bf0dc7e2b18d32e27e3a5851eec52392cee5726f6ca14bde9b202daea7edd"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 667,
+      "sha256": "f6f080f75a96f1dc85bc24f500a477b98230e19a84050bc92a897d140601fd75"
+    },
+    {
+      "path": "telemetry-errors.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "telemetry.json.gz",
+      "bytes": 17038,
+      "sha256": "2dfb78c77acbbd59d54264df3f9ed7eacbaf835022d9c59f828bf171e0ec814c"
+    },
+    {
+      "path": "trace/m12_rank0.1797179178390443767.pt.trace.json.gz",
+      "bytes": 1058774,
+      "sha256": "06a175e3852b4456cdccac0cb826f7974b14bcd6299dfcc0a1e8560bb7b880e9"
+    },
+    {
+      "path": "trace/m12_rank0.profiler_out.txt",
+      "bytes": 20651,
+      "sha256": "658c29d29160612c50c1400b4c133a7d5de137afe91531d009252570200c7008"
+    }
+  ],
+  "file_count": 16,
+  "total_bytes": 6622564,
+  "run_id": "M12-20261213-05",
+  "backend": "Modal"
+}

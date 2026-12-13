@@ -1,0 +1,10 @@
+{
+  "files": [
+    {
+      "path": "diag/diag-2.json",
+      "bytes": 26,
+      "sha256": "e6efe9e51d8094b3f5bcdf7fb1f75649cc0731fdfb8a2a265a52021ccd4907a2"
+    }
+  ],
+  "reason": "late DiagnosticSink atexit flush after last Volume manifest commit"
+}

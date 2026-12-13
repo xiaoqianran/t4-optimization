@@ -56,3 +56,10 @@ See the immutable source hashes, SASS evidence, timing tables, conclusions and l
 | [M12-20261213-02](M12-20261213-02/SUMMARY.md) | CUDA/Nsight/vLLM image build | CUDA 13.0.1, Nsight Compute/Systems, vLLM 0.34.0 + Torch cu130 and Triton wheel passed; Modal local-source build-step ordering failed before CPU preflight | App stopped; account containers 0; temporary Volume deleted |
 | [M12-20261213-03](M12-20261213-03/SUMMARY.md) | Modal CUDA/Nsight/vLLM image and plugin build | Image + plugin built; CPU function failed during module hydration because local volume-name env was not propagated; no GPU dispatched | App stopped; account containers 0; temporary Volume deleted |
 | [M12-20261213-04](M12-20261213-04/SUMMARY.md) | Modal CPU ABI/asset preflight | CPU preflight passed: exact Phase20 input hashes, vLLM/Torch/Triton/Profiler APIs and SM75 HMMA compile (64 HMMA, 26 regs, zero spills); local return deserialization failed before GPU dispatch | No T4 allocated; App stopped; account containers 0; Volume deleted and SHA-verified |
+
+
+## M12-05 — Modal single-T4 real-engine profile
+
+| Run ID | Experiment | Result | Resource |
+|---|---|---|---|
+| [M12-20261213-05](M12-20261213-05/SUMMARY.md) | Hy-MT3 INT8 hot-state A/A + Phase14 Torch Profiler | Qualified A/A: 2930.37 vs 2905.62 output t/s; 0.848% TPS spread; 12,129 CUDA kernel events; 122/122 matched scheduler/runner steps; 92.59% phase-attributed active-union time. No NCU replay yet. | App stopped; owned/account containers empty; temporary Volume deleted; `release_verified=true`; original exit code 3 preserved as entrypoint/archive-check error |

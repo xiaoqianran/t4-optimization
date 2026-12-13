@@ -100,3 +100,8 @@
 ## Modal M11 — SM75 INT4 / W4A16 / W4A4 (2026-12-13)
 
 See [modal-m11.md](modal-m11.md) for fixed upstream commits, CUDA 12.4.1 compile/SASS evidence, all timing tables, full-output checks, run history and decisions. Final four-lane batch M11-09 produced 84/84 full-correct rows across four independent T4 workers. App stopped; owned and account-wide containers empty. The process exit code was 1 solely because the entrypoint incorrectly required sampled_correct for packing rows that return full_correct; the shared result contract has been unified with record_run.valid_row. This is mechanism-level synthetic evidence only; no production model, quality or end-to-end throughput claim.
+
+
+## Modal M12-00 real-engine profiling baseline
+
+See [modal-m12.md](modal-m12.md). First real Modal single-T4 profile passed same-card A/A (2930.37 vs 2905.62 output tokens/s; 0.848% spread) on Tesla T4 SM75. Captured 12,129 CUDA kernel events and 122/122 matched scheduler/runner steps. 92.59% of kernel active-union time was certified to a scheduler phase; the rest remains unattributed. SW Power Cap active, no thermal/power-brake flags. This qualifies a single-card engine profile and A/A repeatability only; it does not qualify a custom kernel or a cross-provider/dual-card speed claim.

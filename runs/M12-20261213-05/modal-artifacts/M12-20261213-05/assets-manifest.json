@@ -1,0 +1,332 @@
+{
+  "files": [
+    {
+      "path": "dataset/.cache/huggingface/.gitignore",
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    {
+      "path": "dataset/.cache/huggingface/CACHEDIR.TAG",
+      "bytes": 191,
+      "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+    },
+    {
+      "path": "dataset/.cache/huggingface/download/dev.parquet.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dataset/.cache/huggingface/download/dev.parquet.metadata",
+      "bytes": 125,
+      "sha256": "3675afc88d4c8109533b89f8b9fc47de9501bcdd1cd528f66765358e16e0df43"
+    },
+    {
+      "path": "dataset/dev.parquet",
+      "bytes": 21520207,
+      "sha256": "024301782a6ae84962bef679dd994f84ea46062d92dd379d14ff8df9f244aca2"
+    },
+    {
+      "path": "dev-inputs.json.gz",
+      "bytes": 6003651,
+      "sha256": "fdf4b240bf30c9f348e164b3b4839da1e9dbca201a7a0c705fac860eb00e89e4"
+    },
+    {
+      "path": "int8/.cache/huggingface/.gitignore",
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    {
+      "path": "int8/.cache/huggingface/CACHEDIR.TAG",
+      "bytes": 191,
+      "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/LICENSE.txt.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/LICENSE.txt.metadata",
+      "bytes": 100,
+      "sha256": "c0f7d3438ebe68f6e5c479a620a251214f030340ae066353ff0177fd0abc5aee"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/README.md.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/README.md.metadata",
+      "bytes": 100,
+      "sha256": "26b608995a954b884d26f69aa70ae8359e29c5c46b4164ef09c0ef3af309e759"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/chat_template.jinja.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/chat_template.jinja.metadata",
+      "bytes": 101,
+      "sha256": "c4d24fec400e92e65d9ea0668759106d31996ddb90b0976b34694a332b4eb3e1"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/config.json.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/config.json.metadata",
+      "bytes": 101,
+      "sha256": "7c1ace42ea6118bef7d28e31eeb5916088863801010666b68507b5d37b07b4cb"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/generation_config.json.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/generation_config.json.metadata",
+      "bytes": 100,
+      "sha256": "232d3601fbb812f6ee181da995f476451d2134e9b61aea73b1ee01d125422cf9"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/model.safetensors.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/model.safetensors.metadata",
+      "bytes": 124,
+      "sha256": "b86f969f4985deedf374d2c1ae35caf288e7aec6e6101157bb5831b8f1d77780"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/recipe.yaml.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/recipe.yaml.metadata",
+      "bytes": 101,
+      "sha256": "02b7d3cba7e78d2bcfa31275053bec400a25c714f9d88d014f2373d646592a00"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/tokenizer.json.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/tokenizer.json.metadata",
+      "bytes": 101,
+      "sha256": "70c4d2fa9b112f3651ba2afdafa21fa2c12592b79677173787353f1314b4ca53"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/tokenizer_config.json.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "int8/.cache/huggingface/download/tokenizer_config.json.metadata",
+      "bytes": 100,
+      "sha256": "f6db666e9b08321fa4ad646139fe6b6b938d918e5c3ba2a7e3847549d071513a"
+    },
+    {
+      "path": "int8/.cache/huggingface/trees/3d089364038b5a2e44a053af0666fce15fffa059.json",
+      "bytes": 1258,
+      "sha256": "253ad9d3b628eda5e1542ade9d075f418227fd43ef9ab31961ac20fecb8e06ae"
+    },
+    {
+      "path": "int8/LICENSE.txt",
+      "bytes": 9673,
+      "sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc"
+    },
+    {
+      "path": "int8/README.md",
+      "bytes": 2271,
+      "sha256": "2004acff272e1d816f133325e406cdcaca114e5acc82506e8c5070186f38a58d"
+    },
+    {
+      "path": "int8/chat_template.jinja",
+      "bytes": 654,
+      "sha256": "b7491ec0e9c869dfce20f2176758099bf248d979dd05530ede99deb21698acee"
+    },
+    {
+      "path": "int8/config.json",
+      "bytes": 2372,
+      "sha256": "db34dec9f1ac0b2b1980f43fc3114d6f6002a05a969ff569525cb760c98025c2"
+    },
+    {
+      "path": "int8/generation_config.json",
+      "bytes": 221,
+      "sha256": "18ebc52047a8fa3504b58885e1ab27d956fe847d896ce3cd74fe6806a4fff020"
+    },
+    {
+      "path": "int8/model.safetensors",
+      "bytes": 2039968448,
+      "sha256": "71393ada54dd26f0837e26cc103b29fc7792755442e211a7caf9d4e1b7497f07"
+    },
+    {
+      "path": "int8/recipe.yaml",
+      "bytes": 631,
+      "sha256": "a98434475830f27ba954d2a2771531ebdfea252b9345cc522fe9171fd8e695af"
+    },
+    {
+      "path": "int8/tokenizer.json",
+      "bytes": 9527386,
+      "sha256": "2c2f6a017ba18d7c9ef52961fcef9a140ee6d3c202923729203f3b5b6ac14942"
+    },
+    {
+      "path": "int8/tokenizer_config.json",
+      "bytes": 360,
+      "sha256": "1ff7ef7b8a5d740a4489df7bc91232e3e5c17c541b389086634bda159f2a089c"
+    },
+    {
+      "path": "model/.cache/huggingface/.gitignore",
+      "bytes": 1,
+      "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+    },
+    {
+      "path": "model/.cache/huggingface/CACHEDIR.TAG",
+      "bytes": 191,
+      "sha256": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d"
+    },
+    {
+      "path": "model/.cache/huggingface/download/LICENSE.txt.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "model/.cache/huggingface/download/LICENSE.txt.metadata",
+      "bytes": 101,
+      "sha256": "79a5b90e3af72db28fe24c138203af433851d31476f2001138bc5c610d9186b8"
+    },
+    {
+      "path": "model/.cache/huggingface/download/chat_template.jinja.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "model/.cache/huggingface/download/chat_template.jinja.metadata",
+      "bytes": 100,
+      "sha256": "752936dfd67c21b4388591dca1bd25515ada8c956e5f1b17fb9a63f49e40b5ff"
+    },
+    {
+      "path": "model/.cache/huggingface/download/config.json.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "model/.cache/huggingface/download/config.json.metadata",
+      "bytes": 100,
+      "sha256": "30b82558860ce738bbdb5ddd46e25f612d2d1011a1d676a4e5ab75670e455762"
+    },
+    {
+      "path": "model/.cache/huggingface/download/generation_config.json.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "model/.cache/huggingface/download/generation_config.json.metadata",
+      "bytes": 101,
+      "sha256": "a776983a59c30c4530c2bf02cd456aacf8eba4e3f5a952df056a1ab965a55d15"
+    },
+    {
+      "path": "model/.cache/huggingface/download/special_tokens_map.json.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "model/.cache/huggingface/download/special_tokens_map.json.metadata",
+      "bytes": 101,
+      "sha256": "d6c8caf9ca7ee20581c0312e4c0fc12c972e27a17a6677742d90b6a17b6844a4"
+    },
+    {
+      "path": "model/.cache/huggingface/download/tokenizer.json.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "model/.cache/huggingface/download/tokenizer.json.metadata",
+      "bytes": 101,
+      "sha256": "908502e3c2f8624da21b3764289e7915c44740029175c373c764fdfd815a89f0"
+    },
+    {
+      "path": "model/.cache/huggingface/download/tokenizer_config.json.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "model/.cache/huggingface/download/tokenizer_config.json.metadata",
+      "bytes": 100,
+      "sha256": "d68cbc7a344c6a6f2ac1ab502fa4c64278f7383257d815bf5c764c31b1b2e114"
+    },
+    {
+      "path": "model/.cache/huggingface/trees/3e6f986e50bc409f31168973183bf653b236174d.json",
+      "bytes": 3002,
+      "sha256": "320ac20abd5d2386a4c92f7281d8c6f7d08ffc706393e30e2c8735ff94a5e015"
+    },
+    {
+      "path": "model/LICENSE.txt",
+      "bytes": 9673,
+      "sha256": "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc"
+    },
+    {
+      "path": "model/chat_template.jinja",
+      "bytes": 654,
+      "sha256": "b7491ec0e9c869dfce20f2176758099bf248d979dd05530ede99deb21698acee"
+    },
+    {
+      "path": "model/config.json",
+      "bytes": 1348,
+      "sha256": "478ada4b2ad7673c55fb76c1fa2501a2751bf55d545c32807275e3198428f0f6"
+    },
+    {
+      "path": "model/generation_config.json",
+      "bytes": 221,
+      "sha256": "726f6353ca88628275c13ecab6e7f337c8573a9aa70776eae0bbd3eed6888035"
+    },
+    {
+      "path": "model/special_tokens_map.json",
+      "bytes": 488,
+      "sha256": "bb9f59990034dae326581b9c62471523975417869f78a244b7ae2ce8cbb085eb"
+    },
+    {
+      "path": "model/tokenizer.json",
+      "bytes": 9527287,
+      "sha256": "b475bbef1b0b2fd57dcb865332b546475bd1ede2deb3bb91bafd0c047a8a530a"
+    },
+    {
+      "path": "model/tokenizer_config.json",
+      "bytes": 165815,
+      "sha256": "53bd8581b601a8ee9caefeb988207de50b3fc0b733295bdf5ad68dec4cc0b07c"
+    }
+  ],
+  "file_count": 60,
+  "total_bytes": 2086747953,
+  "run_id": "M12-20261213-05",
+  "model": {
+    "repo": "tencent/Hy-MT3-1.8B",
+    "revision": "3e6f986e50bc409f31168973183bf653b236174d"
+  },
+  "int8": {
+    "repo": "the-dev-kumar/Hy-MT3-1.8B-INT8",
+    "revision": "3d089364038b5a2e44a053af0666fce15fffa059"
+  },
+  "dataset": {
+    "repo": "yash9439/flores200",
+    "revision": "3c6628a4571f383d029d6e897a89ac953ae756d3",
+    "split": "dev"
+  },
+  "dev_rows": 21934,
+  "dev_sha256": "cdf94ec90af620ec46cbd3d74b5a327baf28be42436c0443e1d20181ffb6d435",
+  "warm_hashes": {
+    "warm0": "0691fdc516748af1014abc8570e4c9986eedf60f22face0555e32e316ebe4098",
+    "warm1": "6fe84a356ed38418c03a3147fb527a1830c4df1c206452c63942e283cbaa2b15"
+  },
+  "download_paths": [
+    "/__modal/volumes/vo-afft4HZWexFT5Llm3FfuoY/assets/model",
+    "/__modal/volumes/vo-afft4HZWexFT5Llm3FfuoY/assets/int8",
+    "/__modal/volumes/vo-afft4HZWexFT5Llm3FfuoY/assets/dataset/dev.parquet"
+  ],
+  "prepare_seconds": 19.723603301
+}

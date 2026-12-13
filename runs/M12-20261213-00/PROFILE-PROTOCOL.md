@@ -14,8 +14,8 @@ The latest AgentDock ML Lab notebook embeds the Phase14 profiler implementation 
 
 ## Runtime gate — must pass before GPU allocation
 
-1. Reconcile Phase20 archive and live Kaggle release. Confirm the exact owned session is terminal and the account's Active Events page shows zero. `kernels status=COMPLETE` and accelerator quota reserved=0 are not substitutes for the Active Events check.
-2. Confirm no Modal T4 containers or other owned T4 work remain. Use the existing Kaggle/Modal runtime procedures; do not add another lifecycle implementation to this repository.
+1. Reconcile outstanding resources on the **selected backend only**. For Modal, inspect the selected Modal profile, Apps, owned/account containers and Volumes using `modal-runtime`. A historical Kaggle session is not a Modal allocation gate unless a shared quota/resource dependency is explicitly demonstrated. For Kaggle runs, follow the Kaggle procedure in `platform-portability.md` (and use `kaggle-runtime` only if installed) and independently verify Kaggle Active Events.
+2. Confirm no Modal T4 containers or other owned Modal T4 work remain before a Modal allocation. Do not add another lifecycle implementation to this repository.
 3. On the actual Kaggle runtime, verify one Tesla T4 (SM75 / compute capability 7.5), driver/CUDA, Python 3.12.3, Torch 2.14.0+cu130, vLLM 0.34.0, pinned Triton-Turing import, `profiler_config` support, and `AsyncLLM.start_profile/stop_profile`. Check `ncu --version` and `ncu --query-metrics`; do not assume counter permissions or metric availability.
 4. Freeze source/config/input hashes before starting. One worker and one T4 only; no code changes while the worker is active.
 

@@ -1,0 +1,657 @@
+{
+  "diagnostic_rows": 490,
+  "dropped_rows": 0,
+  "nonempty_scheduler_steps": 122,
+  "matched_batches": 122,
+  "duplicates": {
+    "scheduler": 0,
+    "runner_batch": 0,
+    "runner_execute": 0,
+    "scheduler_cpu": 0
+  },
+  "rejected": {},
+  "phase": {
+    "prefill": {
+      "steps": 1,
+      "tokens": {
+        "prefill": 44,
+        "decode": 0,
+        "unknown": 0
+      },
+      "matched_batches": 1,
+      "logical_tokens": 44,
+      "padded_tokens": 48,
+      "modes": {
+        "PIECEWISE": 1
+      },
+      "padding_fraction": 0.08333333333333337,
+      "scheduler_cpu_median_us": 478.4
+    },
+    "mixed": {
+      "steps": 26,
+      "tokens": {
+        "prefill": 19303,
+        "decode": 6172,
+        "unknown": 0
+      },
+      "matched_batches": 26,
+      "logical_tokens": 25475,
+      "padded_tokens": 25538,
+      "modes": {
+        "NONE": 14,
+        "PIECEWISE": 12
+      },
+      "padding_fraction": 0.0024669120526275012,
+      "scheduler_cpu_median_us": 4752.5154999999995
+    },
+    "decode": {
+      "steps": 95,
+      "tokens": {
+        "prefill": 0,
+        "decode": 8436,
+        "unknown": 0
+      },
+      "matched_batches": 95,
+      "logical_tokens": 8436,
+      "padded_tokens": 8634,
+      "modes": {
+        "FULL": 95
+      },
+      "padding_fraction": 0.022932592077831826,
+      "scheduler_cpu_median_us": 1577.132
+    }
+  },
+  "traces": [
+    {
+      "file": "m12_rank0.1797179178390443767.pt.trace.json.gz",
+      "step_annotations": {
+        "prefill": 2,
+        "mixed": 22,
+        "decode": 24
+      },
+      "replay_wrapper_annotations": {
+        "PIECEWISE": 594
+      },
+      "attributed_cpu_launches": {
+        "other": 2307,
+        "graph": 309
+      },
+      "kernel_counts": {
+        "prefill": 498,
+        "unattributed": 264,
+        "mixed": 5475,
+        "decode": 5892
+      },
+      "gpu_active_union_us_by_label": {
+        "prefill": 12851.8056640625,
+        "unattributed": 197514.5947265625,
+        "mixed": 1992432.9794921875,
+        "decode": 462774.33203125
+      },
+      "gpu_active_union_us": 2665573.7119140625,
+      "certified_phase_active_fraction": 0.9259016571765581,
+      "note": "Only unique CUDA launch correlation inside exact signature+occurrence scope; no imputation from kernel names."
+    }
+  ],
+  "kernel_summaries": [
+    {
+      "file": "m12_rank0.1797179178390443767.pt.trace.json.gz",
+      "kernel_event_count": 12129,
+      "kernel_unique_names": 43,
+      "kernel_cumulative_us": 2665573.6890000016,
+      "kernel_active_union_us": 2665573.7119140625,
+      "kernel_exclusive_us_by_name": {
+        "void cutlass::Kernel2<enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> > >(enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> >::Params)": 1594110.09375,
+        "void cutlass::Kernel2<enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> > >(enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> >::Params)": 337044.8935546875,
+        "kernel_unified_attention": 180154.2060546875,
+        "void vllm::dynamic_scaled_int8_quant_kernel<c10::Half, float>(c10::Half const*, signed char*, float*, int)": 105757.3974609375,
+        "turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn": 104190.599609375,
+        "triton_poi_fused_dynamic_scaled_int8_quant_mul_silu_slice_view_1": 96660.6396484375,
+        "triton_red_fused_add_dynamic_scaled_int8_quant_rms_norm_view_2": 49478.9521484375,
+        "_penalties_kernel": 47085.89453125,
+        "triton_red_fused_add_dynamic_scaled_int8_quant_rms_norm_view_0": 31378.158203125,
+        "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1})": 26266.873046875,
+        "triton_per_fused_add_cat_mul_neg_rms_norm_slice_split_with_sizes_transpose_unsqueeze_view_4": 22100.2763671875,
+        "reshape_and_cache_kernel_flash": 21232.90625,
+        "triton_per_fused_add_cat_mul_neg_rms_norm_slice_split_with_sizes_transpose_unsqueeze_view_3": 13323.5322265625,
+        "_gumbel_sample_kernel": 11454.3603515625,
+        "void cutlass::Kernel2<enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> > >(enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> >::Params)": 11431.513671875,
+        "turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn": 5517.5546875,
+        "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)": 1914.5107421875,
+        "triton_red_fused_add_rms_norm_view_2": 1320.8916015625,
+        "triton_red_fused__to_copy_dynamic_scaled_int8_quant_embedding_rms_norm_0": 1055.5546875,
+        "void at::native::index_elementwise_kernel<128, 4, at::native::index_fill_kernel_impl<at::native::OpaqueType<4> >(at::TensorIterator&, long, long, long, at::native::OpaqueType<4>)::{lambda(int)#1}>(long, at::native::index_fill_kernel_impl<at::native::OpaqueType<4> >(at::TensorIterator&, long, long, long, at::native::OpaqueType<4>)::{lambda(int)#1})": 983.146484375,
+        "_apply_write_kernel": 397.205078125,
+        "triton_per_fused_add_cat_mul_neg_rms_norm_slice_split_with_sizes_transpose_unsqueeze_view_2": 341.369140625,
+        "_compute_slot_mappings_kernel": 213.8173828125,
+        "_gather_block_tables_kernel": 202.4560546875,
+        "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})": 190.712890625,
+        "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)": 176.3818359375,
+        "_combine_sampled_and_draft_tokens_kernel": 170.267578125,
+        "_get_num_sampled_and_rejected_kernel": 169.947265625,
+        "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})": 166.8740234375,
+        "_post_update_kernel": 160.318359375
+      },
+      "top_kernels_cumulative": [
+        {
+          "name": "void cutlass::Kernel2<enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> > >(enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 64>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> >::Params)",
+          "count": 1408,
+          "cumulative_us": 1594110.083000002,
+          "mean_us": 1132.1804566761377
+        },
+        {
+          "name": "void cutlass::Kernel2<enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> > >(enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<128, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> >::Params)",
+          "count": 1536,
+          "cumulative_us": 337044.90099999984,
+          "mean_us": 219.43027408854155
+        },
+        {
+          "name": "kernel_unified_attention",
+          "count": 768,
+          "cumulative_us": 180154.20999999982,
+          "mean_us": 234.5757942708331
+        },
+        {
+          "name": "void vllm::dynamic_scaled_int8_quant_kernel<c10::Half, float>(c10::Half const*, signed char*, float*, int)",
+          "count": 3072,
+          "cumulative_us": 105757.39000000025,
+          "mean_us": 34.42623372395841
+        },
+        {
+          "name": "turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn",
+          "count": 22,
+          "cumulative_us": 104190.60099999998,
+          "mean_us": 4735.9364090909085
+        },
+        {
+          "name": "triton_poi_fused_dynamic_scaled_int8_quant_mul_silu_slice_view_1",
+          "count": 768,
+          "cumulative_us": 96660.639,
+          "mean_us": 125.86020703125
+        },
+        {
+          "name": "triton_red_fused_add_dynamic_scaled_int8_quant_rms_norm_view_2",
+          "count": 744,
+          "cumulative_us": 49478.95499999997,
+          "mean_us": 66.50397177419352
+        },
+        {
+          "name": "_penalties_kernel",
+          "count": 24,
+          "cumulative_us": 47085.896,
+          "mean_us": 1961.9123333333334
+        },
+        {
+          "name": "triton_red_fused_add_dynamic_scaled_int8_quant_rms_norm_view_0",
+          "count": 768,
+          "cumulative_us": 31378.15899999998,
+          "mean_us": 40.85697786458331
+        },
+        {
+          "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1})",
+          "count": 23,
+          "cumulative_us": 26266.873999999996,
+          "mean_us": 1142.0379999999998
+        },
+        {
+          "name": "triton_per_fused_add_cat_mul_neg_rms_norm_slice_split_with_sizes_transpose_unsqueeze_view_4",
+          "count": 744,
+          "cumulative_us": 22100.275000000005,
+          "mean_us": 29.704670698924737
+        },
+        {
+          "name": "reshape_and_cache_kernel_flash",
+          "count": 768,
+          "cumulative_us": 21232.885999999922,
+          "mean_us": 27.646986979166567
+        },
+        {
+          "name": "triton_per_fused_add_cat_mul_neg_rms_norm_slice_split_with_sizes_transpose_unsqueeze_view_3",
+          "count": 768,
+          "cumulative_us": 13323.525000000023,
+          "mean_us": 17.34833984375003
+        },
+        {
+          "name": "_gumbel_sample_kernel",
+          "count": 24,
+          "cumulative_us": 11454.361,
+          "mean_us": 477.2650416666667
+        },
+        {
+          "name": "void cutlass::Kernel2<enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> > >(enable_sm75_to_sm80<cutlass::gemm::kernel::DefaultGemmWithVisitor<signed char, cutlass::layout::RowMajor, (cutlass::ComplexTransform)0, 16, signed char, cutlass::layout::ColumnMajor, (cutlass::ComplexTransform)0, 16, float, cutlass::layout::RowMajor, 4, int, float, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorAuxStore<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, cutlass::half_t, (cutlass::FloatRoundStyle)2, cute::tuple<long, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, cutlass::half_t, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorColOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<1>, cute::C<0>, cute::C<0> > >, cutlass::epilogue::threadblock::TreeVisitor2x<cutlass::epilogue::threadblock::VisitorCompute<cutlass::multiplies, float, float, (cutlass::FloatRoundStyle)2, void>, cutlass::epilogue::threadblock::VisitorRowOrScalarBroadcast<cutlass::epilogue::threadblock::OutputTileThreadLayout<cutlass::gemm::GemmShape<64, 128, 128>, cutlass::gemm::GemmShape<64, 64, 64>, float, 4, 1>, float, cute::tuple<cute::C<0>, cute::C<1>, cute::C<0> > >, cutlass::epilogue::threadblock::VisitorAccFetch> > >, cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, 2, cutlass::arch::OpMultiplyAddSaturate, 1>::SelectBase<cutlass::gemm::threadblock::ThreadblockSwizzleStreamK, void> >::Params)",
+          "count": 128,
+          "cumulative_us": 11431.510999999997,
+          "mean_us": 89.30867968749997
+        },
+        {
+          "name": "turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn",
+          "count": 1,
+          "cumulative_us": 5517.555,
+          "mean_us": 5517.555
+        },
+        {
+          "name": "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, false, true, true, false, 6, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorStridedBatched<__half>, float>)",
+          "count": 1,
+          "cumulative_us": 1914.511,
+          "mean_us": 1914.511
+        },
+        {
+          "name": "triton_red_fused_add_rms_norm_view_2",
+          "count": 24,
+          "cumulative_us": 1320.893,
+          "mean_us": 55.03720833333333
+        },
+        {
+          "name": "triton_red_fused__to_copy_dynamic_scaled_int8_quant_embedding_rms_norm_0",
+          "count": 24,
+          "cumulative_us": 1055.5560000000003,
+          "mean_us": 43.98150000000001
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::index_fill_kernel_impl<at::native::OpaqueType<4> >(at::TensorIterator&, long, long, long, at::native::OpaqueType<4>)::{lambda(int)#1}>(long, at::native::index_fill_kernel_impl<at::native::OpaqueType<4> >(at::TensorIterator&, long, long, long, at::native::OpaqueType<4>)::{lambda(int)#1})",
+          "count": 24,
+          "cumulative_us": 983.1439999999999,
+          "mean_us": 40.96433333333333
+        },
+        {
+          "name": "_apply_write_kernel",
+          "count": 60,
+          "cumulative_us": 397.20599999999996,
+          "mean_us": 6.620099999999999
+        },
+        {
+          "name": "triton_per_fused_add_cat_mul_neg_rms_norm_slice_split_with_sizes_transpose_unsqueeze_view_2",
+          "count": 24,
+          "cumulative_us": 341.369,
+          "mean_us": 14.223708333333335
+        },
+        {
+          "name": "_compute_slot_mappings_kernel",
+          "count": 24,
+          "cumulative_us": 213.817,
+          "mean_us": 8.909041666666667
+        },
+        {
+          "name": "_gather_block_tables_kernel",
+          "count": 24,
+          "cumulative_us": 202.45800000000003,
+          "mean_us": 8.43575
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+          "count": 24,
+          "cumulative_us": 190.714,
+          "mean_us": 7.946416666666667
+        },
+        {
+          "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+          "count": 23,
+          "cumulative_us": 176.38200000000003,
+          "mean_us": 7.668782608695653
+        },
+        {
+          "name": "_combine_sampled_and_draft_tokens_kernel",
+          "count": 24,
+          "cumulative_us": 170.26900000000006,
+          "mean_us": 7.094541666666669
+        },
+        {
+          "name": "_get_num_sampled_and_rejected_kernel",
+          "count": 24,
+          "cumulative_us": 169.947,
+          "mean_us": 7.081125
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1}>(long, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1}>(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>, at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1} const&, bool)::{lambda(int)#1})",
+          "count": 24,
+          "cumulative_us": 166.87599999999998,
+          "mean_us": 6.953166666666665
+        },
+        {
+          "name": "_post_update_kernel",
+          "count": 24,
+          "cumulative_us": 160.318,
+          "mean_us": 6.679916666666667
+        }
+      ],
+      "top_cuda_api_cumulative": [
+        {
+          "name": "cudaEventSynchronize",
+          "cumulative_us": 1836335.0469999998
+        },
+        {
+          "name": "cudaDeviceSynchronize",
+          "cumulative_us": 80507.805
+        },
+        {
+          "name": "cudaGraphLaunch",
+          "cumulative_us": 31481.281000000003
+        },
+        {
+          "name": "cuLaunchKernelEx",
+          "cumulative_us": 19921.003000000008
+        },
+        {
+          "name": "cudaLaunchKernel",
+          "cumulative_us": 12810.069000000007
+        },
+        {
+          "name": "cudaMalloc",
+          "cumulative_us": 8971.992
+        },
+        {
+          "name": "cuLaunchKernel",
+          "cumulative_us": 5014.783999999996
+        },
+        {
+          "name": "cudaMemcpyAsync",
+          "cumulative_us": 1889.7340000000004
+        },
+        {
+          "name": "cudaEventQuery",
+          "cumulative_us": 758.9340000000001
+        },
+        {
+          "name": "cudaPointerGetAttributes",
+          "cumulative_us": 669.8500000000001
+        },
+        {
+          "name": "cudaDeviceGetAttribute",
+          "cumulative_us": 603.4480000000002
+        },
+        {
+          "name": "cudaEventRecordWithFlags",
+          "cumulative_us": 488.4850000000002
+        },
+        {
+          "name": "cudaStreamIsCapturing",
+          "cumulative_us": 295.7119999999998
+        },
+        {
+          "name": "cudaOccupancyMaxActiveBlocksPerMultiprocessor",
+          "cumulative_us": 131.50500000000002
+        },
+        {
+          "name": "cudaStreamWaitEvent",
+          "cumulative_us": 78.68599999999999
+        },
+        {
+          "name": "cudaHostAlloc",
+          "cumulative_us": 49.026
+        },
+        {
+          "name": "cudaHostGetDevicePointer",
+          "cumulative_us": 2.837
+        }
+      ],
+      "shape_derived_matmul_estimates": [
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 256,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 126701535232,
+          "minimum_tensor_bytes_estimate": 557842432,
+          "arithmetic_intensity_estimate_flop_per_byte": 227.12781954887217,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 163,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 80673243136,
+          "minimum_tensor_bytes_estimate": 534986752,
+          "arithmetic_intensity_estimate_flop_per_byte": 150.79484274033013,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        },
+        {
+          "op": "aten::mm",
+          "m": 1,
+          "n": 120832,
+          "k": 2048,
+          "dtype_bytes": 2,
+          "flops_estimate": 494927872,
+          "minimum_tensor_bytes_estimate": 495173632,
+          "arithmetic_intensity_estimate_flop_per_byte": 0.9995036892432916,
+          "note": "shape-derived minimum tensor bytes; not measured DRAM traffic"
+        }
+      ],
+      "timing_note": "Cumulative kernel durations can overlap; kernel_active_union_us deduplicates overlap. Exclusive-by-name time is conservative; it is not a hardware-counter Roofline measurement."
+    }
+  ],
+  "roofline_status": "shape-derived estimates only unless a separate NCU counter capture is present"
+}

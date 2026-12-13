@@ -33,3 +33,8 @@ Additional CPU validation:
 ## Decision
 
 Do not allocate a new T4 yet. The missing Phase20 evidence ZIPs and unverified Active Events state must be reconciled first. Once browser/session access is restored, use `PROFILE-PROTOCOL.md` to run the bounded one-T4 diagnostic. No model default, kernel or production configuration was changed.
+
+
+## Superseded backend gate correction (2026-12-14)
+
+The original M12-00 design incorrectly treated the historical Kaggle Phase20 Active Events check as a prerequisite for starting a Modal App. That was a cross-backend gating error. M12-05 subsequently ran on Modal after checking Modal's own profile, Apps, account-wide containers and Volumes. The Kaggle release check applies only before further Kaggle allocations; it is not a Modal gate unless a shared quota/resource dependency is proven. See `skills/modal-runtime` and `skills/t4-optimization/references/platform-portability.md`.

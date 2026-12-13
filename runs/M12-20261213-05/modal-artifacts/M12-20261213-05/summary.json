@@ -1,0 +1,30 @@
+{
+  "status": "profile_complete",
+  "backend": "Modal",
+  "gpu": {
+    "index": 0,
+    "name": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ],
+    "memory_bytes": 15651373056,
+    "multi_processor_count": 40
+  },
+  "baseline_qualified": true,
+  "baseline_reasons": [],
+  "A1_tps": 2930.366666666667,
+  "A2_tps": 2905.616666666667,
+  "A1_sps": 78.56666666666666,
+  "A2_sps": 78.2,
+  "trace_files": [
+    "trace/m12_rank0.1797179178390443767.pt.trace.json.gz",
+    "trace/m12_rank0.profiler_out.txt"
+  ],
+  "diag_files": [
+    "diag/diag-142.json",
+    "diag/diag-263.json"
+  ],
+  "ncu_available": true,
+  "raw_evidence_path": "/data/results/M12-20261213-05"
+}

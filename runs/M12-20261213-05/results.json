@@ -1,0 +1,14 @@
+[
+  {
+    "track": "m12_profile",
+    "rows": [
+      {
+        "status": "pass",
+        "profile_complete": true,
+        "baseline_qualified": true,
+        "trace_files": 2,
+        "diag_files": 2
+      }
+    ]
+  }
+]
