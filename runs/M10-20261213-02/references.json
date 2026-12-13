@@ -1,0 +1,178 @@
+{
+  "prefill_d64": [
+    {
+      "case": [
+        256,
+        256,
+        64,
+        2,
+        2,
+        0,
+        64
+      ],
+      "input_sha256": "0ae4789a23b2a5ed6068d3fb244d157739c22051880e5d5281ab20c11054eb54",
+      "reference_sha256": "2ba4db20d80725f5bdbd03c4c54db53798fbf933794b8c6135401bb37499c89c",
+      "cpu_reference_s": 0.017840467000000082
+    },
+    {
+      "case": [
+        1024,
+        1024,
+        64,
+        2,
+        2,
+        0,
+        65
+      ],
+      "input_sha256": "422fdca3c05dc31c4d253fdc0abc2f3010a5023b59d7e1868843f03c6bf2299c",
+      "reference_sha256": "141e97f068e727521f1f95e5b14b60a5fbcc522e5f48acbe3ea1f4f645444295",
+      "cpu_reference_s": 0.14428059599999976
+    },
+    {
+      "case": [
+        2048,
+        2048,
+        64,
+        2,
+        2,
+        0,
+        66
+      ],
+      "input_sha256": "76f77d58fb64213dc094ef96cdb1324b215900550fcf6b4fa1684e9573f6297e",
+      "reference_sha256": "9491d02a28a12fd9e511738ca04c707e5526addd5d5b1bd513c4a86c79a0971b",
+      "cpu_reference_s": 0.5228897339999996
+    }
+  ],
+  "prefill_d96": [
+    {
+      "case": [
+        193,
+        259,
+        96,
+        2,
+        1,
+        1,
+        96
+      ],
+      "input_sha256": "c577e5c9b7d015a9359cdd80e6b809963cb19aee3632cb0090f2bc05886c4d23",
+      "reference_sha256": "4902703daf7cb27f293d01ef189c115cbe245f486838f303a68b9fff3512503c",
+      "cpu_reference_s": 0.01377139900000035
+    },
+    {
+      "case": [
+        512,
+        512,
+        96,
+        2,
+        2,
+        0,
+        97
+      ],
+      "input_sha256": "70102160f73f592a23d42bacdaa03dd57021f5983dee673719c73c656a8992ca",
+      "reference_sha256": "053e81859dc3b3d6988e551ff8fcdd1662f77b4f8def1217ee637975cdfccb18",
+      "cpu_reference_s": 0.06103894600000004
+    },
+    {
+      "case": [
+        1024,
+        1024,
+        96,
+        2,
+        2,
+        1,
+        98
+      ],
+      "input_sha256": "c15ba7a1079061161749e88e2ab0fa763694ce060f5cde52f703aeb644592bb7",
+      "reference_sha256": "fa7bbe2a58e1338cd9bd31410027c0d00280d5193c36c258bdf90f0cd599257c",
+      "cpu_reference_s": 0.1422300279999993
+    }
+  ],
+  "prefill_d128": [
+    {
+      "case": [
+        256,
+        256,
+        128,
+        2,
+        2,
+        1,
+        128
+      ],
+      "input_sha256": "22f2599fda189467c8b86a95646f8c41772fec4dc12ff496c90306d213fae26e",
+      "reference_sha256": "33502340f5d6a03db11ae9abe1e155431596ded512ec8f4997a5966100be8078",
+      "cpu_reference_s": 0.022554389999999813
+    },
+    {
+      "case": [
+        1024,
+        1024,
+        128,
+        2,
+        2,
+        1,
+        129
+      ],
+      "input_sha256": "385d809572f414ae34a9ff8cd216ae8301ab1117892ee37d0bb6132af137ea0f",
+      "reference_sha256": "3a894b23f27bef288313abcf5bf2b81d08450a5e3a4ec3e9e5deac85ae871616",
+      "cpu_reference_s": 0.1774709200000002
+    },
+    {
+      "case": [
+        2048,
+        2048,
+        128,
+        2,
+        2,
+        1,
+        130
+      ],
+      "input_sha256": "43b19e14bff41cc50006434727a2ed5899bebea718b60daeb1cdb8ea15a580fd",
+      "reference_sha256": "52d087add0ba426b5f5cf371c448f879ad11e5c07047234ea578f58b9754b6e1",
+      "cpu_reference_s": 0.6084521880000002
+    }
+  ],
+  "decode_gqa": [
+    {
+      "case": [
+        1,
+        1024,
+        128,
+        8,
+        2,
+        1,
+        75
+      ],
+      "input_sha256": "6a711cc98c1f87fde578a4a1b89a7bee88879e32152ff9e7234c4d78e068bbb5",
+      "reference_sha256": "0aa840e1964c5459e09fd96c2ef8b57aef6035df014b36ab8b4fb12d7022e57b",
+      "cpu_reference_s": 0.026126161000000536
+    },
+    {
+      "case": [
+        1,
+        4096,
+        128,
+        8,
+        2,
+        1,
+        76
+      ],
+      "input_sha256": "9124fae1471b2b3a4d585044863e5383b6e7d9ac3b74f95cdbb75108b4815433",
+      "reference_sha256": "caa7451b81bf787ae3a0d4c06664dea3afc53b6496711cdd82e998ad85377e8c",
+      "cpu_reference_s": 0.0686985920000005
+    },
+    {
+      "case": [
+        1,
+        16384,
+        128,
+        8,
+        2,
+        1,
+        77
+      ],
+      "input_sha256": "fe748447f06d04c4c2f80450613b1502c7dc95bbbc8e97456c387ced3d2249dd",
+      "reference_sha256": "a93ff5f7cb4b206bf4fc7a4b5937a1175e252c73b3d22e6eb0bf0beb75e5fbe9",
+      "cpu_reference_s": 0.1990566300000003
+    }
+  ]
+}
