@@ -1,0 +1,29 @@
+{
+  "run_id": "M12-20261213-01",
+  "suite": "m12-profile",
+  "backend": "Modal",
+  "app_id": "ap-14cw9hr6tpmQoZfzQcpZ7Y",
+  "volume_name": "t4-m12-m12-20261213-01",
+  "profile": "weizhiqianran",
+  "gpu": "T4",
+  "gpu_count": 1,
+  "gpu_allocated": false,
+  "phase": "image_build",
+  "status": "blocked_before_gpu",
+  "source_revision": "5b15f3c43c4c745cda018aa32111908ac88514db",
+  "failure": "CUDA base image already had the NVIDIA CUDA apt repository configured; installing cuda-keyring added a duplicate Signed-By source and apt-get failed.",
+  "resource_closeout": {
+    "app_stopped": true,
+    "owned_containers_empty": true,
+    "account_containers_empty": true,
+    "temporary_volume_deleted": true
+  },
+  "note": "No GPU function was dispatched. This run is preserved as an image-build failure and is not a T4 measurement.",
+  "tracks": [
+    "m12_profile"
+  ],
+  "git_revision": "5b15f3c43c4c745cda018aa32111908ac88514db",
+  "estimated_resource_cost": 0.4947,
+  "budget_target": null,
+  "budget_limit_enforced": false
+}

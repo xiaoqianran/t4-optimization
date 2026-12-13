@@ -46,3 +46,10 @@ See the immutable source hashes, SASS evidence, timing tables, conclusions and l
 | Run ID | Experiment | Result | Resource |
 |---|---|---|---|
 | [M12-20261213-00](M12-20261213-00/SUMMARY.md) | Phase20 archive reconciliation + Phase14 vLLM Torch Profiler CPU preflight | 87 CPU checks passed; Phase20 source ZIP recovered with exact SHA-256; six raw Evidence ZIPs absent; Active Events not independently verified; blocked before GPU | No GPU allocated; Modal account-wide containers 0 |
+
+
+## M12 — Modal T4 profile-guided optimization
+
+| Run ID | Experiment | Result | Resource |
+|---|---|---|---|
+| [M12-20261213-01](M12-20261213-01/SUMMARY.md) | CUDA 13.0.1 + Nsight image build | Failed before CPU preflight: duplicate NVIDIA apt source `Signed-By` conflict; no GPU allocated | App stopped; account containers 0; temporary Volume deleted |

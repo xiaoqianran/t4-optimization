@@ -25,8 +25,7 @@ image = (
     )
     .apt_install("curl", "ca-certificates", "gnupg")
     .run_commands(
-        "set -eu; curl -fsSLO https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb; "
-        "dpkg -i cuda-keyring_1.1-1_all.deb; apt-get update; "
+        "set -eu; apt-get update; "
         "DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cuda-nsight-compute-13-0 cuda-nsight-systems-13-0; "
         "rm -rf /var/lib/apt/lists/*"
     )
