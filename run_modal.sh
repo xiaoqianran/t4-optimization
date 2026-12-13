@@ -59,7 +59,7 @@ PYVERIFY
     return 3
   fi
 }
-trap 'rc=$?; cleanup || rc=3; exit "$rc"' EXIT
+trap 'rc=$?; cleanup || rc=3; python record_run.py "$RUN" --exit-code "$rc" || { [ "$rc" -ne 0 ] || rc=1; }; exit "$rc"' EXIT
 timeout -s INT -k 10s "${WALL}s" modal run "$ENTRY" --run-id "$RUN" --budget "$BUDGET" "${ARGS[@]}" 2>&1 | tee "$LOG"
 rc=$?
 echo "RUN_RC=$rc"
