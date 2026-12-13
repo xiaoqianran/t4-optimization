@@ -156,7 +156,7 @@ extern "C" __global__ void decode_tile(const half* Q,const half* K,const half* V
 extern "C" __global__ void decode_merge(const float* partial,float* O,int d,int splits){
     int row=blockIdx.x,t=threadIdx.x;
     const float* p=partial+(size_t)row*splits*(d+2);
-    __shared__ float scales[32],denom;
+    __shared__ float scales[64],denom;
     if(t==0){
         float m=-CUDART_INF_F,l=0;
         for(int j=0;j<splits;++j)m=fmaxf(m,p[j*(d+2)+d]);
@@ -170,4 +170,115 @@ extern "C" __global__ void decode_merge(const float* partial,float* O,int d,int 
         O[(size_t)row*d+t]=acc/denom;
     }
 }
+
+
+// Register-resident SM75 variant: 16x8x8 MMA, four-lane row softmax,
+// shared V laid out as compact 8-column tiles for LDSM.trans.
+__device__ __forceinline__ unsigned pack2(float a,float b){
+    return unsigned(__half_as_ushort(__float2half_rn(a))) |
+           (unsigned(__half_as_ushort(__float2half_rn(b)))<<16);
+}
+__device__ __forceinline__ unsigned read2(const half* p){
+    return *reinterpret_cast<const unsigned*>(p);
+}
+__device__ __forceinline__ void mma75(float *c,unsigned a0,unsigned a1,unsigned b){
+    asm volatile("mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32 "
+                 "{%0,%1,%2,%3}, {%4,%5}, {%6}, {%0,%1,%2,%3};"
+                 : "+f"(c[0]),"+f"(c[1]),"+f"(c[2]),"+f"(c[3])
+                 : "r"(a0),"r"(a1),"r"(b));
+}
+__device__ __forceinline__ float max4(float x){
+    x=fmaxf(x,__shfl_xor_sync(0xffffffff,x,1,4));
+    return fmaxf(x,__shfl_xor_sync(0xffffffff,x,2,4));
+}
+__device__ __forceinline__ float sum4(float x){
+    x+=__shfl_xor_sync(0xffffffff,x,1,4);
+    return x+__shfl_xor_sync(0xffffffff,x,2,4);
+}
+__device__ __forceinline__ void online_row(float *s,float &m,float &l,float &a,unsigned &p0,unsigned &p1){
+    float nm=fmaxf(m,max4(fmaxf(fmaxf(s[0],s[1]),fmaxf(s[2],s[3]))));
+    a=isfinite(nm)?(l>0?expf(m-nm):0.0f):1.0f;
+    float p[4];
+    #pragma unroll
+    for(int j=0;j<4;++j)p[j]=isfinite(s[j])?expf(s[j]-nm):0.0f;
+    l=l*a+sum4(p[0]+p[1]+p[2]+p[3]);m=nm;
+    p0=pack2(p[0],p[1]);p1=pack2(p[2],p[3]);
+}
+template<int D> __device__ void register_attention(const half* Q,const half* K,const half* V,float* O,
+                                                  int q,int k,int h,int g,int causal,float scale){
+    int lane=threadIdx.x, group=lane>>2, pair=lane&3, qi0=blockIdx.x*16, head=blockIdx.y;
+    int qp=round16(q),kp=round16(k),kh=head/(h/g);
+    const half* qq=Q+((size_t)head*qp+qi0)*D;
+    const half* kk=K+(size_t)kh*kp*D;
+    const half* vv=V+(size_t)kh*kp*D;
+    __shared__ __align__(16) half vt[16*D];
+    unsigned qa[D/8][2];
+    float accum[D/8][4];
+    #pragma unroll
+    for(int b=0;b<D/8;++b){
+        qa[b][0]=read2(qq+group*D+b*8+pair*2);
+        qa[b][1]=read2(qq+(group+8)*D+b*8+pair*2);
+        #pragma unroll
+        for(int j=0;j<4;++j)accum[b][j]=0;
+    }
+    float m0=-CUDART_INF_F,m1=-CUDART_INF_F,l0=0,l1=0;
+    int limit=causal?visible_keys(min(q-1,qi0+15),q,k,1):k;
+    int valid0=qi0+group<q?visible_keys(qi0+group,q,k,causal):0;
+    int valid1=qi0+group+8<q?visible_keys(qi0+group+8,q,k,causal):0;
+    for(int kt=0;kt<limit;kt+=16){
+        float c0[4]={0,0,0,0},c1[4]={0,0,0,0};
+        #pragma unroll
+        for(int b=0;b<D/8;++b){
+            unsigned kb0=read2(kk+(size_t)(kt+group)*D+b*8+pair*2);
+            unsigned kb1=read2(kk+(size_t)(kt+group+8)*D+b*8+pair*2);
+            mma75(c0,qa[b][0],qa[b][1],kb0);
+            mma75(c1,qa[b][0],qa[b][1],kb1);
+        }
+        float s0[4],s1[4];
+        #pragma unroll
+        for(int j=0;j<4;++j){
+            int key=kt+pair*2+(j&1)+(j>=2?8:0);
+            float a=j<2?c0[j]:c1[j-2];
+            float b=j<2?c0[j+2]:c1[j];
+            s0[j]=key<valid0?a*scale:-CUDART_INF_F;
+            s1[j]=key<valid1?b*scale:-CUDART_INF_F;
+        }
+        float a0,a1;unsigned p00,p01,p10,p11;
+        online_row(s0,m0,l0,a0,p00,p01);
+        online_row(s1,m1,l1,a1,p10,p11);
+        // Coalesced half2 global loads; per-8-column shared tiles are 16x8.
+        for(int i=2*lane;i<16*D;i+=64){
+            int row=i/D,col=i%D;
+            *reinterpret_cast<unsigned*>(vt+(col/8)*128+row*8+col%8)=read2(vv+(size_t)(kt+row)*D+col);
+        }
+        __syncwarp();
+        #pragma unroll
+        for(int b=0;b<D/8;++b){
+            unsigned vb0,vb1;
+            unsigned addr=static_cast<unsigned>(__cvta_generic_to_shared(vt+b*128+((lane>>3)&1)*64+(lane&7)*8));
+            asm volatile("ldmatrix.sync.aligned.m8n8.x2.trans.shared.b16 {%0,%1}, [%2];"
+                         : "=r"(vb0),"=r"(vb1):"r"(addr));
+            accum[b][0]*=a0;accum[b][1]*=a0;accum[b][2]*=a1;accum[b][3]*=a1;
+            mma75(accum[b],p00,p10,vb0);
+            mma75(accum[b],p01,p11,vb1);
+        }
+        __syncwarp();
+    }
+    #pragma unroll
+    for(int b=0;b<D/8;++b){
+        int col=b*8+pair*2;
+        if(qi0+group<q){
+            float* o=O+((size_t)head*q+qi0+group)*D+col;
+            o[0]=accum[b][0]/l0;o[1]=accum[b][1]/l0;
+        }
+        if(qi0+group+8<q){
+            float* o=O+((size_t)head*q+qi0+group+8)*D+col;
+            o[0]=accum[b][2]/l1;o[1]=accum[b][3]/l1;
+        }
+    }
+}
+#define MMA75(D) extern "C" __global__ void online_mma_##D(const half* q,const half* k,const half* v,float* o,int nq,int nk,int h,int g,int causal,float scale){register_attention<D>(q,k,v,o,nq,nk,h,g,causal,scale);}
+MMA75(64)
+MMA75(96)
+MMA75(128)
 

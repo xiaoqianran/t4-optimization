@@ -97,7 +97,7 @@ def compare(got,ref):
 def ptr_table(d,ptrs,address):
     upload(d,address,struct.pack("<"+"Q"*len(ptrs),*ptrs))
 
-def experiment(d,fs,case_record,cubin_sha,decode):
+def experiment(d,fs,case_record,cubin_sha,decode,refine=False):
     q,k,dim,h,g,causal,seed=case_record["case"];qp,kp=round16(q),round16(k)
     raw=inputs(case_record["case"]);ref=case_record["ref"]
     if SHA(b"".join(raw))!=case_record["input_sha256"] or SHA(ref)!=case_record["reference_sha256"]:
@@ -109,7 +109,7 @@ def experiment(d,fs,case_record,cubin_sha,decode):
     create=bind(lib,"cublasCreate_v2",[C.POINTER(P)]);destroy=bind(lib,"cublasDestroy_v2",[P])
     gemm=bind(lib,"cublasGemmBatchedEx",[P,I,I,I,I,I,P,P,I,I,P,I,I,P,P,I,I,I,I,I])
     handle=P();create(C.byref(handle))
-    split_scratch=4*h*q*32*(dim+2) if decode else 4
+    split_scratch=4*h*q*(64 if refine else 32)*(dim+2) if decode else 4
     try:
         with buffers(d,*map(len,raw),out_bytes,score_bytes,prob_bytes,split_scratch,*([8*h]*6)) as ptrs:
             Q,K,V,O,S,Prob,Partial,*tables=ptrs
@@ -131,17 +131,20 @@ def experiment(d,fs,case_record,cubin_sha,decode):
                 gemm(handle,0,0,dim,q,k,C.byref(one),P(v),2,dim,P(p),2,k,C.byref(zero),P(o),0,dim,h,68,-1)
             def material():
                 qk();softmax();pv()
-            def wmma():
-                kernel(d,fs["online_wmma_"+str(dim)],(q+15)//16,h,32,
+            def wmma(kind="wmma"):
+                kernel(d,fs["online_"+kind+"_"+str(dim)],(q+15)//16,h,32,
                        [U64(Q),U64(K),U64(V),U64(O),U32(q),U32(k),U32(h),U32(g),U32(causal),scale])
             def split(splits):
                 kernel(d,fs["decode_tile"],h*q,splits,128,
                        [U64(Q),U64(K),U64(V),U64(O),U64(Partial),U32(q),U32(k),U32(dim),U32(h),U32(g),U32(causal),U32(splits),scale])
                 if splits>1:kernel(d,fs["decode_merge"],h*q,1,128,[U64(Partial),U64(O),U32(dim),U32(splits)])
             variants=["materialized","online_wmma"] if not decode else ["materialized","split1","split8","split32"]
+            if refine:
+                variants=["materialized","online_wmma","online_mma"] if not decode else ["materialized","split8","split16","split32"]+(["split64"] if k>=2048 else [])
             for phase,variant in enumerate(variants+variants[::-1]):
                 if variant=="materialized":fn=material
                 elif variant=="online_wmma":fn=wmma
+                elif variant=="online_mma":fn=lambda:wmma("mma")
                 else:
                     splits=int(variant[5:]);fn=lambda:split(splits)
                 d.memset(O,0x7fc00000,out_bytes//4)
@@ -164,12 +167,13 @@ def experiment(d,fs,case_record,cubin_sha,decode):
     finally:destroy(handle)
     return rows
 
-def run(track,cubin,records,reference_binary):
+def run(track,cubin,records,reference_binary,refine=False):
     if track not in TRACKS or not cubin or not records or not reference_binary:raise ValueError("missing prepared M10 input")
     if [tuple(x["case"]) for x in records]!=list(CASES[track]):raise ValueError("case order")
     start=time.time();d=Driver();before=telemetry();measured_start=time.time();rows=[]
     try:
         names=["material_softmax","online_wmma_64","online_wmma_96","online_wmma_128","decode_tile","decode_merge"]
+        if refine:names.extend(["online_mma_64","online_mma_96","online_mma_128"])
         digest=SHA(cubin)
         with tempfile.TemporaryDirectory() as tmp,module(d,cubin,names) as fs:
             exe=Path(tmp)/"reference";exe.write_bytes(reference_binary);exe.chmod(0o700)
@@ -177,7 +181,7 @@ def run(track,cubin,records,reference_binary):
             for record,actual in zip(records,regenerated):
                 if record["input_sha256"]!=actual["input_sha256"] or record["reference_sha256"]!=actual["reference_sha256"]:
                     raise RuntimeError("CPU reference reconstruction digest mismatch")
-                rows.extend(experiment(d,fs,actual,digest,track=="decode_gqa"))
+                rows.extend(experiment(d,fs,actual,digest,track=="decode_gqa",refine=refine))
         return dict(track=track,started_unix=start,measured_start_unix=measured_start,measured_end_unix=time.time(),
                     reference_binary_sha256=SHA(reference_binary),task_id=os.getenv("MODAL_TASK_ID"),telemetry_before=before,telemetry_after=telemetry(),**d.props,rows=rows)
     finally:d.close()
