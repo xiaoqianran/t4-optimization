@@ -22,7 +22,7 @@
 | P0 / M07 | 硬件画像 | GDDR6 有效访存、stride、cuBLAS 基线；记录频率、温度、算法 | Modal 已验证 native 18 条，历史 PyTorch 镜像失败保留 |
 | P0 / M08 | Tensor Core 与布局 | SM75 FP16 m16n8k8、INT8 m8n8k16、INT4 m8n8k32；依赖链/独立累加；NN/TN 与融合 | Modal 48/48 完整输出校验，见 M08-01 |
 | P0 / M08-H | 真正计算上限与适用边界 | 同卡热态、频率/功耗采样、原生 MMA vs CUTLASS；实际 SASS；TN 布局准备成本（动态 A 与静态权重区分） | M08-02 30/30，热态 63.70/121.49/244.29，含动态准备 1.44–3.13×；实际 kernel/SASS 与长时模型仍未资格验收 |
-| P0 / M09 | 内存系统 | coalescing、缓存容量、shared memory bank conflict、swizzle、LDSM、vector load；仅有证据时比较布局 | M09-01 72/72，bank conflict / padding / swizzle / LDSM 实测；实际 GEMM 链、缓存与 vector load 待验证 |
+| P0 / M09 | 内存系统 | coalescing、缓存容量、shared memory bank conflict、swizzle、LDSM、vector load；仅有证据时比较布局 | M09-01/02 106/106，bank / padding / swizzle / LDSM；INT8 2048³ pad 链 2.32× NN，精确 CUBIN LDSM→MMA 通过；缓存/vector load 仍待验证 |
 | P0 / M10 | Attention 算法 | 朴素 QK/softmax/PV vs tiled online softmax；标记 causal、mask、GQA、D=64/96/128、prefill 与 decode；区分输入输出精度 | 历史 M05/M06 为待恢复证据；FlashAttention-Turing 尚未本仓验收 |
 | P0 / M11 | 量化与 Linear | INT8/INT4 真实 GEMM/GEMV，CUTLASS/cuBLAS/Marlin；W4A16 vs W4A4，scale、packing、低秩和误差；逐段、整链、模型质量 | M08 已验证原生指令；SVDQuant 尚未验收 |
 | P1 / M12 | Kernel Fusion | RoPE+Attention、RMSNorm+Quant、Bias+Activation、反量化+GEMM；记录中间读写与额外重算；原实现 vs 单项融合 | M08 三算子示范；模型融合仍未验收，保留 Kaggle 历史失败 |
@@ -35,7 +35,7 @@
 
 ## 架构与门禁
 
-- `native_lab.py`：共享 Driver API / M07 参考；`sm75_lab.py`：M08 机制验证，memory_lab.py：M09 内存与片上 fragment；后续按算子族增加少量模块而非每轮复制框架；`t4lab.py`：PyTorch 对照（真实兼容预检后运行）。
+- `native_lab.py`：共享 Driver API / M07 参考；`sm75_lab.py`：M08 机制验证，memory_lab.py：M09 内存与片上 fragment（含 INT8 转置链、LDSM→MMA）；后续按算子族增加少量模块而非每轮复制框架；`t4lab.py`：PyTorch 对照（真实兼容预检后运行）。
 - `native_modal.py` / `modal_lab.py`：平台 adapter；`run_modal.sh`：唯一受限 Modal 入口，预检、一次性 App、有限并发、退出和独立释放；新实验扩展 suite，不复制调度器。Kaggle 直接运行后端无关代码，先建立同机新基线。
 - `runs/<run-id>/`：intent（代码 SHA、镜像、资源、输入/候选）、preflight、原始 results、closeout、SUMMARY。原始数据不覆盖；中间 partial 只用于断点，最终等同结果时不重复提交。所有错误留档。实际账单与预测分开。
 - `skills/t4-optimization/`：复用决策与跨平台操作规范；只记录已验证或明确标注的假设，链接本仓证据。路线图和源码审计以本仓为准，不维护多份相互冲突的表。

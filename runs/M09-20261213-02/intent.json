@@ -1,0 +1,26 @@
+{
+  "app_id": "ap-aeak9axOBFvMjpbPwRVoY1",
+  "tracks": [
+    "chain_m32",
+    "chain_m256",
+    "chain_m2048",
+    "ldmatrix_mma"
+  ],
+  "budget_target": 0.15,
+  "estimated_resource_cost": 0.051114599999999996,
+  "base_image": "im-QufbPbkJiY57ZDfoZ6eG0O",
+  "suite": "m09c",
+  "started_unix": 1797167180.5545118,
+  "git_revision": "046d06316dc0a737448c2e4bece38124fb076502",
+  "source_sha256": {
+    "native_lab.py": "f4351294dd384067eb37ecc37a4d06a2be17e8016d0d9d02e610b940eea4d5ad",
+    "sm75_lab.py": "16f6f006a57fd7ca49f202c1a96f520cc4c2dd21b541dc687cac6f2b4038038a",
+    "memory_lab.py": "7cd54d4b9403aaba462c25ca68767d99bb3006cbc6abe08a2e6a4603ce035736",
+    "native_modal.py": "4abb9bc4d6b52960388850100d173d44f5ac6a00e439b173767943330f32204d",
+    "lab_config.py": "b76d019180890c5c21317fcddbd3af508f796d99f63d003dffa17ca74e03563d",
+    "run_modal.sh": "945b7dcf97d745196d236e18bd2f838490c7b5f158fabbadc6be2c325da31f67"
+  },
+  "gpu_timeout_s": 45,
+  "startup_timeout_s": 25,
+  "price_note": "estimated only, not hard cap"
+}

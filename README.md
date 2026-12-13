@@ -29,6 +29,8 @@ bash run_modal.sh M08-NEW 0.25 105 native_modal.py m08
 bash run_modal.sh M08-HOT-NEW 0.15 105 native_modal.py m08h
 # M09 bank, transpose, ldmatrix:
 bash run_modal.sh M09-NEW 0.15 120 native_modal.py m09
+# M09 完整计算链（CPU 端 ptxas/cuobjdump 门禁）：
+bash run_modal.sh M09-CHAIN-NEW 0.15 120 native_modal.py m09c
 # Kaggle 单张 T4:
 python t4lab.py --track memory
 ```

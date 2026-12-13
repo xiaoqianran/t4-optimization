@@ -1,0 +1,28 @@
+{
+  "run_id": "M09-20261213-02",
+  "exit_code": 0,
+  "status": "microbench_complete",
+  "app_id": "ap-aeak9axOBFvMjpbPwRVoY1",
+  "release_verified": true,
+  "account_empty": true,
+  "expected_tracks": [
+    "chain_m32",
+    "chain_m256",
+    "chain_m2048",
+    "ldmatrix_mma"
+  ],
+  "returned_tracks": [
+    "chain_m32",
+    "chain_m256",
+    "chain_m2048",
+    "ldmatrix_mma"
+  ],
+  "rows": 34,
+  "correct_rows": 34,
+  "full_correct_rows": 34,
+  "results_file": "results.json",
+  "results_sha256": "420ff5705e4580c2b3f9c1f0c0230ce437edc683301e69a22d0d908009f67c2c",
+  "git_revision": "046d06316dc0a737448c2e4bece38124fb076502",
+  "estimated_resource_cost": 0.051114599999999996,
+  "actual_billed_cost": null
+}

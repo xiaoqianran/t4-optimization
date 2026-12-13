@@ -44,3 +44,6 @@ For a new candidate follow the narrowest applicable gates in SKILL.md. Use `scri
 - M09-bank: stride32 conflict vs stride1 ~20.6x, baseline variation; address-mapping evidence, no counter.
 - M09-transpose-pad/xor: full byte permutation; INT8 2048² pad ~4x direct, small M32 not qualified.
 - M09-LDSM: exact fragments, conflict layout ~3.39x slower than pad/swizzle; offline SASS validated. See modal-m09.md; no engine default changes.
+
+- M09-TN-pad-chain: microbench-pass with full dynamic copy, 2048³ 2.32x NN / 1.32x previous copy chain, small M32 no adoption; actual cuBLAS dispatch untraced.
+- M09-LDSM-MMA: exact SM75 CUBIN hash and full fragment reference; conflict vs compact ~3x, good-layout ranking unqualified. No production attention/GEMM claim.

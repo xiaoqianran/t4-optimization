@@ -1,0 +1,23 @@
+{
+  "python_import": true,
+  "ptx_sm75": true,
+  "mma_generation": true,
+  "memory_ptx": {
+    "status": "compiled_exact_cubin_for_mma_chain",
+    "modules": {
+      "ldmatrix_mma": {
+        "compiled": true,
+        "offline_sass_ldsm_count": 64,
+        "offline_sass_lds_count": 24,
+        "offline_sass_hmma_count": 40,
+        "cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24"
+      },
+      "transpose_i8": {
+        "compiled": true,
+        "offline_sass_ldsm_count": 0,
+        "offline_sass_lds_count": 12,
+        "offline_sass_hmma_count": 0
+      }
+    }
+  }
+}

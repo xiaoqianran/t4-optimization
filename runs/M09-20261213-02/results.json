@@ -1,0 +1,1681 @@
+[
+  {
+    "track": "chain_m32",
+    "started_unix": 1797167191.7783139,
+    "measured_start_unix": 1797167192.0163825,
+    "measured_end_unix": 1797167195.8101377,
+    "task_id": "ta-01M9QR62Q6Y4DQAYFV9NX0E1XR",
+    "telemetry_before": "GPU-4e6d0ab3-fd45-7a90-1865-5985c85928e7, Tesla T4, 620.70.10, 825, 5000, 25.06, 26.40, 70.00",
+    "telemetry_after": "GPU-4e6d0ab3-fd45-7a90-1865-5985c85928e7, Tesla T4, 620.70.10, 1500, 5000, 28.72, 69.38, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 0,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 32,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 4.475714527205218,
+        "ms": 0.2399040013551712,
+        "samples_ms": [
+          0.2396160066127777,
+          0.23972399532794952,
+          0.24012799561023712,
+          0.24014000594615936,
+          0.2399040013551712
+        ],
+        "spread_pct": 0.21842042251137211,
+        "warmup_s": 0.3514493970000001,
+        "warmup_launches": 1088,
+        "warm_started_unix": 1797167192.3555894,
+        "measurement_start_unix": 1797167192.707039,
+        "measurement_end_unix": 1797167192.7172177,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:32.378, 765, 5000, 25.73, 25.69, 17, P0",
+          "2026/12/13 13:06:32.498, 735, 5000, 50.76, 26.09, 17, P0",
+          "2026/12/13 13:06:32.613, 1320, 5000, 51.35, 26.81, 100, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 1,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 11.459847215690232,
+        "ms": 0.0936959981918335,
+        "samples_ms": [
+          0.09372799843549728,
+          0.0936959981918335,
+          0.09437199681997299,
+          0.09344000369310379,
+          0.09344000369310379
+        ],
+        "spread_pct": 0.9946989677841266,
+        "warmup_s": 0.3505627470000001,
+        "warmup_launches": 3776,
+        "warm_started_unix": 1797167192.7948806,
+        "measurement_start_unix": 1797167193.1454427,
+        "measurement_end_unix": 1797167193.1494722,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:32.817, 1560, 5000, 78.91, 27.31, 64, P0",
+          "2026/12/13 13:06:32.942, 1320, 5000, 69.28, 27.53, 64, P0",
+          "2026/12/13 13:06:33.060, 1335, 5000, 70.11, 27.66, 98, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 2,
+        "layout": "TN+copy",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 262144,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 10.712565338152901,
+        "ms": 0.10023199766874313,
+        "samples_ms": [
+          0.10073599964380264,
+          0.10009600222110748,
+          0.10077600181102753,
+          0.10023199766874313,
+          0.09986399859189987
+        ],
+        "spread_pct": 0.9098922902262566,
+        "warmup_s": 0.35049079400000016,
+        "warmup_launches": 3552,
+        "warm_started_unix": 1797167193.2447076,
+        "measurement_start_unix": 1797167193.5951982,
+        "measurement_end_unix": 1797167193.5995102,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:33.267, 1575, 5000, 30.73, 27.72, 77, P0",
+          "2026/12/13 13:06:33.385, 1380, 5000, 70.55, 27.94, 76, P0",
+          "2026/12/13 13:06:33.504, 1380, 5000, 70.21, 28.16, 76, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 3,
+        "layout": "TN+pad",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 262144,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 10.876198516106728,
+        "ms": 0.09872400015592575,
+        "samples_ms": [
+          0.09867600351572037,
+          0.09872400015592575,
+          0.0983320027589798,
+          0.09883599728345871,
+          0.09910400211811066
+        ],
+        "spread_pct": 0.7819773894003031,
+        "warmup_s": 0.35042142200000015,
+        "warmup_launches": 3616,
+        "warm_started_unix": 1797167193.6591346,
+        "measurement_start_unix": 1797167194.009556,
+        "measurement_end_unix": 1797167194.0137968,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:33.681, 1575, 5000, 32.88, 28.25, 99, P0",
+          "2026/12/13 13:06:33.806, 1350, 5000, 72.36, 28.31, 71, P0",
+          "2026/12/13 13:06:33.924, 1365, 5000, 69.62, 28.44, 71, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 4,
+        "layout": "TN+pad",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 262144,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 10.866072547092287,
+        "ms": 0.09881599992513657,
+        "samples_ms": [
+          0.0988439992070198,
+          0.09892000257968903,
+          0.09881599992513657,
+          0.09862799942493439,
+          0.09879200160503387
+        ],
+        "spread_pct": 0.29550189744156974,
+        "warmup_s": 0.35029063299999974,
+        "warmup_launches": 3616,
+        "warm_started_unix": 1797167194.1047199,
+        "measurement_start_unix": 1797167194.4550104,
+        "measurement_end_unix": 1797167194.4592638,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:34.128, 1575, 5000, 79.35, 28.44, 99, P0",
+          "2026/12/13 13:06:34.255, 1365, 5000, 69.52, 28.56, 56, P0",
+          "2026/12/13 13:06:34.377, 1365, 5000, 70.46, 28.75, 56, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 5,
+        "layout": "TN+copy",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 262144,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 10.69208389721931,
+        "ms": 0.10042399913072586,
+        "samples_ms": [
+          0.10103199630975723,
+          0.10035199671983719,
+          0.10042399913072586,
+          0.1005920022726059,
+          0.10034000128507614
+        ],
+        "spread_pct": 0.6890733596262126,
+        "warmup_s": 0.35064898200000005,
+        "warmup_launches": 3552,
+        "warm_started_unix": 1797167194.5497725,
+        "measurement_start_unix": 1797167194.9004214,
+        "measurement_end_unix": 1797167194.9047399,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:34.571, 1575, 5000, 30.84, 28.69, 99, P0",
+          "2026/12/13 13:06:34.695, 1365, 5000, 70.46, 28.88, 56, P0",
+          "2026/12/13 13:06:34.813, 1380, 5000, 70.11, 28.94, 99, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 6,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 11.420355305666433,
+        "ms": 0.09402000159025192,
+        "samples_ms": [
+          0.094200000166893,
+          0.09402000159025192,
+          0.09399600327014923,
+          0.09377600252628326,
+          0.0940999984741211
+        ],
+        "spread_pct": 0.4509653620913166,
+        "warmup_s": 0.35079282699999936,
+        "warmup_launches": 3776,
+        "warm_started_unix": 1797167194.9903088,
+        "measurement_start_unix": 1797167195.3411016,
+        "measurement_end_unix": 1797167195.3451474,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:35.012, 1575, 5000, 31.42, 29.03, 58, P0",
+          "2026/12/13 13:06:35.139, 1320, 5000, 76.96, 29.06, 58, P0",
+          "2026/12/13 13:06:35.258, 1335, 5000, 70.21, 29.22, 99, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          32,
+          4096,
+          4096
+        ],
+        "phase": 7,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 32,
+        "ldb": 4096,
+        "ldc": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 131072,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 4.429627887026329,
+        "ms": 0.24240000545978546,
+        "samples_ms": [
+          0.24235999584197998,
+          0.24294400215148926,
+          0.242684006690979,
+          0.24217599630355835,
+          0.24240000545978546
+        ],
+        "spread_pct": 0.3168340885447387,
+        "warmup_s": 0.3534068560000003,
+        "warmup_launches": 1504,
+        "warm_started_unix": 1797167195.4287775,
+        "measurement_start_unix": 1797167195.7821841,
+        "measurement_end_unix": 1797167195.7924676,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:35.452, 1470, 5000, 87.23, 29.31, 65, P0",
+          "2026/12/13 13:06:35.567, 1245, 5000, 68.35, 29.31, 65, P0",
+          "2026/12/13 13:06:35.685, 1260, 5000, 70.21, 29.50, 95, P0"
+        ]
+      }
+    ]
+  },
+  {
+    "track": "chain_m256",
+    "started_unix": 1797167191.946512,
+    "measured_start_unix": 1797167192.6127331,
+    "measured_end_unix": 1797167196.699813,
+    "task_id": "ta-01M9QR638FX2CZTQB0V3YWC7CR",
+    "telemetry_before": "GPU-b3d922c5-d68d-c0b8-6559-837b24b34548, Tesla T4, 620.70.10, 585, 5000, 43.19, 27.50, 70.00",
+    "telemetry_after": "GPU-b3d922c5-d68d-c0b8-6559-837b24b34548, Tesla T4, 620.70.10, 1575, 5000, 46.25, 32.30, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 0,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 256,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 16.737986832838335,
+        "ms": 0.5131999850273132,
+        "samples_ms": [
+          0.5128639936447144,
+          0.5140960216522217,
+          0.5131999850273132,
+          0.5137760043144226,
+          0.511243999004364
+        ],
+        "spread_pct": 0.555733189997244,
+        "warmup_s": 0.355328788,
+        "warmup_launches": 480,
+        "warm_started_unix": 1797167192.9977057,
+        "measurement_start_unix": 1797167193.3530347,
+        "measurement_end_unix": 1797167193.3754704,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:33.021, 585, 5000, 27.59, 43.72, 19, P0",
+          "2026/12/13 13:06:33.147, 585, 5000, 49.77, 44.03, 19, P0",
+          "2026/12/13 13:06:33.267, 1125, 5000, 65.83, 44.66, 100, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 1,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 28.638459877415244,
+        "ms": 0.2999440133571625,
+        "samples_ms": [
+          0.30190399289131165,
+          0.30306801199913025,
+          0.2990480065345764,
+          0.2999440133571625,
+          0.29974400997161865
+        ],
+        "spread_pct": 1.3402519422072798,
+        "warmup_s": 0.356694015,
+        "warmup_launches": 1216,
+        "warm_started_unix": 1797167193.480619,
+        "measurement_start_unix": 1797167193.837313,
+        "measurement_end_unix": 1797167193.8506246,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:33.529, 1095, 5000, 33.02, 45.09, 70, P0",
+          "2026/12/13 13:06:33.665, 1155, 5000, 65.80, 45.34, 79, P0",
+          "2026/12/13 13:06:33.778, 1095, 5000, 68.73, 45.47, 79, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 2,
+        "layout": "TN+copy",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2097152,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 25.26510896351494,
+        "ms": 0.3399919867515564,
+        "samples_ms": [
+          0.3381560146808624,
+          0.3362480103969574,
+          0.3403080105781555,
+          0.3399919867515564,
+          0.34018799662590027
+        ],
+        "spread_pct": 1.1941458444327686,
+        "warmup_s": 0.3587012220000001,
+        "warmup_launches": 1088,
+        "warm_started_unix": 1797167193.9700627,
+        "measurement_start_unix": 1797167194.328764,
+        "measurement_end_unix": 1797167194.3431077,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:34.009, 1230, 5000, 34.06, 45.62, 98, P0",
+          "2026/12/13 13:06:34.132, 1140, 5000, 64.68, 45.62, 43, P0",
+          "2026/12/13 13:06:34.250, 1125, 5000, 67.65, 45.78, 100, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 3,
+        "layout": "TN+pad",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2097152,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 26.74192734530486,
+        "ms": 0.32121598720550537,
+        "samples_ms": [
+          0.31883999705314636,
+          0.3206399977207184,
+          0.32128000259399414,
+          0.32121598720550537,
+          0.3218800127506256
+        ],
+        "spread_pct": 0.9464085906578266,
+        "warmup_s": 0.3574919259999998,
+        "warmup_launches": 1184,
+        "warm_started_unix": 1797167194.4454372,
+        "measurement_start_unix": 1797167194.802929,
+        "measurement_end_unix": 1797167194.8165076,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:34.466, 1335, 5000, 98.81, 46.12, 52, P0",
+          "2026/12/13 13:06:34.582, 1065, 5000, 66.60, 45.97, 52, P0",
+          "2026/12/13 13:06:34.701, 1095, 5000, 68.67, 46.06, 99, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 4,
+        "layout": "TN+pad",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2097152,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 26.599166427500432,
+        "ms": 0.32293999195098877,
+        "samples_ms": [
+          0.32347598671913147,
+          0.32180801033973694,
+          0.32232800126075745,
+          0.32293999195098877,
+          0.323172003030777
+        ],
+        "spread_pct": 0.5164973124937938,
+        "warmup_s": 0.357563227,
+        "warmup_launches": 1184,
+        "warm_started_unix": 1797167194.8943152,
+        "measurement_start_unix": 1797167195.2518783,
+        "measurement_end_unix": 1797167195.2655299,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:34.927, 1110, 5000, 32.48, 46.25, 84, P0",
+          "2026/12/13 13:06:35.067, 1080, 5000, 68.48, 46.25, 79, P0",
+          "2026/12/13 13:06:35.192, 1095, 5000, 68.71, 46.34, 79, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 5,
+        "layout": "TN+copy",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2097152,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 24.726921661555664,
+        "ms": 0.3473919928073883,
+        "samples_ms": [
+          0.3465920090675354,
+          0.34717199206352234,
+          0.3473919928073883,
+          0.3476479947566986,
+          0.34790000319480896
+        ],
+        "spread_pct": 0.3765182141082848,
+        "warmup_s": 0.3589557679999995,
+        "warmup_launches": 1088,
+        "warm_started_unix": 1797167195.3636234,
+        "measurement_start_unix": 1797167195.7225795,
+        "measurement_end_unix": 1797167195.737269,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:35.386, 1575, 5000, 86.57, 46.81, 100, P0",
+          "2026/12/13 13:06:35.507, 1155, 5000, 64.04, 46.53, 53, P0",
+          "2026/12/13 13:06:35.638, 1140, 5000, 68.91, 46.69, 53, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 6,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 28.444997904027073,
+        "ms": 0.3019840121269226,
+        "samples_ms": [
+          0.3038800060749054,
+          0.3007439970970154,
+          0.3019840121269226,
+          0.3022559881210327,
+          0.2987839877605438
+        ],
+        "spread_pct": 1.687512619780592,
+        "warmup_s": 0.3558431879999997,
+        "warmup_launches": 1216,
+        "warm_started_unix": 1797167195.793854,
+        "measurement_start_unix": 1797167196.1496973,
+        "measurement_end_unix": 1797167196.1624875,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:35.835, 1230, 5000, 31.89, 46.84, 100, P0",
+          "2026/12/13 13:06:35.956, 1080, 5000, 66.41, 46.75, 74, P0",
+          "2026/12/13 13:06:36.072, 1095, 5000, 69.30, 46.88, 100, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          256,
+          4096,
+          4096
+        ],
+        "phase": 7,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 256,
+        "ldb": 4096,
+        "ldc": 256,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 1048576,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 16.37562986703002,
+        "ms": 0.5245559811592102,
+        "samples_ms": [
+          0.5243719816207886,
+          0.5249239802360535,
+          0.5247480273246765,
+          0.5240479707717896,
+          0.5245559811592102
+        ],
+        "spread_pct": 0.16700018601027727,
+        "warmup_s": 0.35749429799999977,
+        "warmup_launches": 704,
+        "warm_started_unix": 1797167196.2513785,
+        "measurement_start_unix": 1797167196.6088731,
+        "measurement_end_unix": 1797167196.6310499,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:36.301, 975, 5000, 108.26, 47.00, 58, P0",
+          "2026/12/13 13:06:36.445, 1095, 5000, 66.37, 47.06, 58, P0",
+          "2026/12/13 13:06:36.560, 1095, 5000, 68.13, 47.19, 100, P0"
+        ]
+      }
+    ]
+  },
+  {
+    "track": "chain_m2048",
+    "started_unix": 1797167192.166464,
+    "measured_start_unix": 1797167192.7523222,
+    "measured_end_unix": 1797167196.9015148,
+    "task_id": "ta-01M9QR638FYFT2BC7TSMJFP1MR",
+    "telemetry_before": "GPU-c6057902-219a-72ec-0758-91bdd48a4fcf, Tesla T4, 620.70.10, 585, 5000, 41.69, 27.20, 70.00",
+    "telemetry_after": "GPU-c6057902-219a-72ec-0758-91bdd48a4fcf, Tesla T4, 620.70.10, 1575, 5000, 44.56, 33.14, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 0,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 18.641351431327166,
+        "ms": 0.9215999841690063,
+        "samples_ms": [
+          0.9219599962234497,
+          0.9209079742431641,
+          0.9215999841690063,
+          0.9215999841690063,
+          0.9208440184593201
+        ],
+        "spread_pct": 0.12109133933372405,
+        "warmup_s": 0.35204791800000024,
+        "warmup_launches": 256,
+        "warm_started_unix": 1797167193.052696,
+        "measurement_start_unix": 1797167193.404744,
+        "measurement_end_unix": 1797167193.4435856,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:33.139, 630, 5000, 28.61, 42.38, 43, P0",
+          "2026/12/13 13:06:33.257, 630, 5000, 52.70, 42.66, 43, P0",
+          "2026/12/13 13:06:33.373, 1095, 5000, 66.33, 43.16, 100, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 1,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 47.78397819736976,
+        "ms": 0.3595319986343384,
+        "samples_ms": [
+          0.3591479957103729,
+          0.3604680001735687,
+          0.35903200507164,
+          0.3595319986343384,
+          0.35953599214553833
+        ],
+        "spread_pct": 0.3994067586148815,
+        "warmup_s": 0.35901927199999983,
+        "warmup_launches": 1024,
+        "warm_started_unix": 1797167193.555886,
+        "measurement_start_unix": 1797167193.914905,
+        "measurement_end_unix": 1797167193.9301264,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:33.592, 1005, 5000, 46.79, 43.53, 56, P0",
+          "2026/12/13 13:06:33.712, 960, 5000, 67.79, 43.53, 56, P0",
+          "2026/12/13 13:06:33.828, 975, 5000, 69.39, 43.81, 90, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 2,
+        "layout": "TN+copy",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8388608,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 32.713092058095114,
+        "ms": 0.5251680016517639,
+        "samples_ms": [
+          0.5248240232467651,
+          0.5258679986000061,
+          0.5254520177841187,
+          0.5251680016517639,
+          0.5245760083198547
+        ],
+        "spread_pct": 0.24601466122988944,
+        "warmup_s": 0.36309527600000013,
+        "warmup_launches": 704,
+        "warm_started_unix": 1797167194.0157804,
+        "measurement_start_unix": 1797167194.3788757,
+        "measurement_end_unix": 1797167194.401228,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:34.062, 1185, 5000, 80.25, 43.78, 95, P0",
+          "2026/12/13 13:06:34.194, 1185, 5000, 69.68, 44.00, 64, P0",
+          "2026/12/13 13:06:34.322, 1170, 5000, 70.27, 44.16, 64, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 3,
+        "layout": "TN+pad",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8388608,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 43.379564546634136,
+        "ms": 0.3960359990596771,
+        "samples_ms": [
+          0.3946720063686371,
+          0.3935520052909851,
+          0.3960359990596771,
+          0.39860400557518005,
+          0.39860400557518005
+        ],
+        "spread_pct": 1.2756416831273159,
+        "warmup_s": 0.3506803629999995,
+        "warmup_launches": 896,
+        "warm_started_unix": 1797167194.548452,
+        "measurement_start_unix": 1797167194.8991325,
+        "measurement_end_unix": 1797167194.9158938,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:34.569, 1470, 5000, 96.40, 44.53, 31, P0",
+          "2026/12/13 13:06:34.687, 990, 5000, 67.88, 44.31, 31, P0",
+          "2026/12/13 13:06:34.807, 1005, 5000, 68.82, 44.47, 98, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 4,
+        "layout": "TN+pad",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8388608,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 43.155524631610774,
+        "ms": 0.39809200167655945,
+        "samples_ms": [
+          0.3990960121154785,
+          0.39885199069976807,
+          0.3975119888782501,
+          0.39728400111198425,
+          0.39809200167655945
+        ],
+        "spread_pct": 0.45517392860519706,
+        "warmup_s": 0.3519797019999995,
+        "warmup_launches": 896,
+        "warm_started_unix": 1797167194.9957418,
+        "measurement_start_unix": 1797167195.3477218,
+        "measurement_end_unix": 1797167195.364567,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:35.023, 1515, 5000, 32.49, 44.97, 82, P0",
+          "2026/12/13 13:06:35.145, 975, 5000, 67.84, 44.59, 81, P0",
+          "2026/12/13 13:06:35.272, 975, 5000, 69.96, 44.75, 81, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 5,
+        "layout": "TN+copy",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8388608,
+        "includes_dynamic_transpose": true,
+        "tera_ops": 32.874594716953766,
+        "ms": 0.5225880146026611,
+        "samples_ms": [
+          0.5225880146026611,
+          0.5239080190658569,
+          0.5213840007781982,
+          0.5226960182189941,
+          0.5217959880828857
+        ],
+        "spread_pct": 0.4829843427576072,
+        "warmup_s": 0.3608767789999998,
+        "warmup_launches": 704,
+        "warm_started_unix": 1797167195.4737973,
+        "measurement_start_unix": 1797167195.834674,
+        "measurement_end_unix": 1797167195.8567317,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:35.527, 1185, 5000, 60.02, 44.78, 100, P0",
+          "2026/12/13 13:06:35.647, 1170, 5000, 67.30, 44.81, 49, P0",
+          "2026/12/13 13:06:35.762, 1185, 5000, 69.06, 45.06, 100, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 6,
+        "layout": "TN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 46.995518474810765,
+        "ms": 0.3655639886856079,
+        "samples_ms": [
+          0.36505600810050964,
+          0.3655639886856079,
+          0.365884006023407,
+          0.3655959963798523,
+          0.36480000615119934
+        ],
+        "spread_pct": 0.2965280787380571,
+        "warmup_s": 0.36139905200000033,
+        "warmup_launches": 1024,
+        "warm_started_unix": 1797167195.9223661,
+        "measurement_start_unix": 1797167196.2837656,
+        "measurement_end_unix": 1797167196.2992392,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:35.945, 1335, 5000, 33.46, 45.31, 100, P0",
+          "2026/12/13 13:06:36.063, 960, 5000, 74.49, 45.16, 69, P0",
+          "2026/12/13 13:06:36.182, 975, 5000, 70.20, 45.34, 100, P0"
+        ]
+      },
+      {
+        "name": "cublas_gemmex_layout",
+        "dtype": "int8",
+        "shape": [
+          2048,
+          2048,
+          2048
+        ],
+        "phase": 7,
+        "layout": "NN",
+        "algorithm": 99,
+        "lda": 2048,
+        "ldb": 2048,
+        "ldc": 2048,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 4194304,
+        "includes_dynamic_transpose": false,
+        "tera_ops": 18.62962679791123,
+        "ms": 0.9221799969673157,
+        "samples_ms": [
+          0.9223679900169373,
+          0.9221799969673157,
+          0.9219560027122498,
+          0.9223719835281372,
+          0.9214839935302734
+        ],
+        "spread_pct": 0.09629248094558725,
+        "warmup_s": 0.37441821200000014,
+        "warmup_launches": 416,
+        "warm_started_unix": 1797167196.3617287,
+        "measurement_start_unix": 1797167196.7361467,
+        "measurement_end_unix": 1797167196.7750037,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:36.383, 1245, 5000, 94.54, 45.56, 71, P0",
+          "2026/12/13 13:06:36.503, 1065, 5000, 68.37, 45.47, 71, P0",
+          "2026/12/13 13:06:36.621, 1065, 5000, 69.05, 45.56, 100, P0",
+          "2026/12/13 13:06:36.737, 1065, 5000, 69.08, 45.62, 100, P0"
+        ]
+      }
+    ]
+  },
+  {
+    "track": "ldmatrix_mma",
+    "started_unix": 1797167192.7287734,
+    "measured_start_unix": 1797167193.2667663,
+    "measured_end_unix": 1797167197.5641906,
+    "task_id": "ta-01M9QR639G73YMQPXYX3Y3EW7R",
+    "telemetry_before": "GPU-5419aeb0-2b1d-8b80-929a-da6544a28775, Tesla T4, 620.70.10, 615, 5000, 36.44, 27.00, 70.00",
+    "telemetry_after": "GPU-5419aeb0-2b1d-8b80-929a-da6544a28775, Tesla T4, 620.70.10, 1560, 5000, 40.94, 32.97, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "ldsm_mma",
+        "phase": 0,
+        "mode": "scalar",
+        "layout": "compact",
+        "logical_ops": 335544320,
+        "tera_ops": 13.49518697505939,
+        "loaded_cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24",
+        "blocks": 320,
+        "threads": 128,
+        "loops": 128,
+        "shared_bytes": 5120,
+        "registers_per_thread": 20,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "ms": 0.02486399933695793,
+        "samples_ms": [
+          0.02513599954545498,
+          0.025647999718785286,
+          0.02486399933695793,
+          0.024755999445915222,
+          0.024623999372124672
+        ],
+        "spread_pct": 4.118405622455662,
+        "warmup_s": 0.3505343499999998,
+        "warmup_launches": 11040,
+        "warm_started_unix": 1797167193.2748601,
+        "measurement_start_unix": 1797167193.6253943,
+        "measurement_end_unix": 1797167193.627342,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:33.324, 615, 5000, 27.00, 36.81, 2, P0",
+          "2026/12/13 13:06:33.442, 1245, 5000, 37.81, 37.38, 81, P0",
+          "2026/12/13 13:06:33.565, 1245, 5000, 53.90, 38.12, 81, P0"
+        ]
+      },
+      {
+        "name": "ldsm_mma",
+        "phase": 1,
+        "mode": "ldsm",
+        "layout": "compact",
+        "logical_ops": 335544320,
+        "tera_ops": 15.369380398750396,
+        "loaded_cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24",
+        "blocks": 320,
+        "threads": 128,
+        "loops": 128,
+        "shared_bytes": 5120,
+        "registers_per_thread": 22,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "ms": 0.021832000464200974,
+        "samples_ms": [
+          0.022223999723792076,
+          0.021900000050663948,
+          0.021800000220537186,
+          0.021771999076008797,
+          0.021832000464200974
+        ],
+        "spread_pct": 2.0703583646603874,
+        "warmup_s": 0.35034540999999964,
+        "warmup_launches": 16864,
+        "warm_started_unix": 1797167193.748649,
+        "measurement_start_unix": 1797167194.098994,
+        "measurement_end_unix": 1797167194.1000237,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:33.771, 1575, 5000, 51.87, 38.66, 92, P0",
+          "2026/12/13 13:06:33.882, 1455, 5000, 68.00, 39.16, 45, P0",
+          "2026/12/13 13:06:33.992, 1470, 5000, 70.14, 39.62, 45, P0"
+        ]
+      },
+      {
+        "name": "ldsm_mma",
+        "phase": 2,
+        "mode": "ldsm",
+        "layout": "conflict",
+        "logical_ops": 335544320,
+        "tera_ops": 5.066808304690866,
+        "loaded_cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24",
+        "blocks": 320,
+        "threads": 128,
+        "loops": 128,
+        "shared_bytes": 5120,
+        "registers_per_thread": 22,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "ms": 0.06622400134801865,
+        "samples_ms": [
+          0.06645199656486511,
+          0.0660799965262413,
+          0.0664760023355484,
+          0.06604799628257751,
+          0.06622400134801865
+        ],
+        "spread_pct": 0.646300501719369,
+        "warmup_s": 0.3505262739999999,
+        "warmup_launches": 5344,
+        "warm_started_unix": 1797167194.136896,
+        "measurement_start_unix": 1797167194.4874222,
+        "measurement_end_unix": 1797167194.490312,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:34.172, 1575, 5000, 48.71, 39.12, 98, P0",
+          "2026/12/13 13:06:34.300, 1590, 5000, 54.00, 39.25, 81, P0",
+          "2026/12/13 13:06:34.425, 1590, 5000, 54.22, 39.31, 81, P0"
+        ]
+      },
+      {
+        "name": "ldsm_mma",
+        "phase": 3,
+        "mode": "ldsm",
+        "layout": "pad",
+        "logical_ops": 335544320,
+        "tera_ops": 15.29093731056577,
+        "loaded_cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24",
+        "blocks": 320,
+        "threads": 128,
+        "loops": 128,
+        "shared_bytes": 5120,
+        "registers_per_thread": 22,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "ms": 0.02194399945437908,
+        "samples_ms": [
+          0.022043999284505844,
+          0.02178799919784069,
+          0.02528800070285797,
+          0.021676000207662582,
+          0.02194399945437908
+        ],
+        "spread_pct": 16.460082870055796,
+        "warmup_s": 0.35024298,
+        "warmup_launches": 16704,
+        "warm_started_unix": 1797167194.6104293,
+        "measurement_start_unix": 1797167194.9606721,
+        "measurement_end_unix": 1797167194.9617226,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:34.632, 1560, 5000, 34.51, 39.59, 40, P0",
+          "2026/12/13 13:06:34.747, 1470, 5000, 75.66, 40.06, 40, P0",
+          "2026/12/13 13:06:34.867, 1455, 5000, 69.92, 40.34, 97, P0"
+        ]
+      },
+      {
+        "name": "ldsm_mma",
+        "phase": 4,
+        "mode": "ldsm",
+        "layout": "swizzle",
+        "logical_ops": 335544320,
+        "tera_ops": 15.316063460427024,
+        "loaded_cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24",
+        "blocks": 320,
+        "threads": 128,
+        "loops": 128,
+        "shared_bytes": 5120,
+        "registers_per_thread": 22,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "ms": 0.021908000111579895,
+        "samples_ms": [
+          0.02367600053548813,
+          0.02199600078165531,
+          0.021908000111579895,
+          0.02178799919784069,
+          0.021808000281453133
+        ],
+        "spread_pct": 8.617862552636645,
+        "warmup_s": 0.35045716600000043,
+        "warmup_launches": 16672,
+        "warm_started_unix": 1797167194.998105,
+        "measurement_start_unix": 1797167195.348562,
+        "measurement_end_unix": 1797167195.3501916,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:35.020, 1575, 5000, 66.62, 40.47, 97, P0",
+          "2026/12/13 13:06:35.131, 1455, 5000, 77.11, 40.56, 78, P0",
+          "2026/12/13 13:06:35.256, 1455, 5000, 68.28, 40.75, 98, P0"
+        ]
+      },
+      {
+        "name": "ldsm_mma",
+        "phase": 5,
+        "mode": "ldsm",
+        "layout": "swizzle",
+        "logical_ops": 335544320,
+        "tera_ops": 15.423069838301915,
+        "loaded_cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24",
+        "blocks": 320,
+        "threads": 128,
+        "loops": 128,
+        "shared_bytes": 5120,
+        "registers_per_thread": 22,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "ms": 0.021756000816822052,
+        "samples_ms": [
+          0.021980000659823418,
+          0.02175999991595745,
+          0.021703999489545822,
+          0.021692000329494476,
+          0.021756000816822052
+        ],
+        "spread_pct": 1.323774220978404,
+        "warmup_s": 0.3501569069999997,
+        "warmup_launches": 16832,
+        "warm_started_unix": 1797167195.4225814,
+        "measurement_start_unix": 1797167195.7727385,
+        "measurement_end_unix": 1797167195.7737586,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:35.480, 1455, 5000, 78.06, 40.69, 63, P0",
+          "2026/12/13 13:06:35.596, 1455, 5000, 68.28, 41.00, 63, P0",
+          "2026/12/13 13:06:35.733, 1455, 5000, 69.63, 41.06, 98, P0"
+        ]
+      },
+      {
+        "name": "ldsm_mma",
+        "phase": 6,
+        "mode": "ldsm",
+        "layout": "pad",
+        "logical_ops": 335544320,
+        "tera_ops": 15.27145052129138,
+        "loaded_cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24",
+        "blocks": 320,
+        "threads": 128,
+        "loops": 128,
+        "shared_bytes": 5120,
+        "registers_per_thread": 22,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "ms": 0.02197200059890747,
+        "samples_ms": [
+          0.022260000929236412,
+          0.02197200059890747,
+          0.02181199938058853,
+          0.02199600078165531,
+          0.021959999576210976
+        ],
+        "spread_pct": 2.0389656673783128,
+        "warmup_s": 0.3502806200000004,
+        "warmup_launches": 16800,
+        "warm_started_unix": 1797167195.8943143,
+        "measurement_start_unix": 1797167196.2445946,
+        "measurement_end_unix": 1797167196.2456226,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:35.915, 1575, 5000, 32.64, 40.75, 59, P0",
+          "2026/12/13 13:06:36.033, 1455, 5000, 70.45, 41.06, 59, P0",
+          "2026/12/13 13:06:36.146, 1470, 5000, 68.72, 41.28, 79, P0"
+        ]
+      },
+      {
+        "name": "ldsm_mma",
+        "phase": 7,
+        "mode": "ldsm",
+        "layout": "conflict",
+        "logical_ops": 335544320,
+        "tera_ops": 5.080310363457788,
+        "loaded_cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24",
+        "blocks": 320,
+        "threads": 128,
+        "loops": 128,
+        "shared_bytes": 5120,
+        "registers_per_thread": 22,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "ms": 0.06604799628257751,
+        "samples_ms": [
+          0.06639199703931808,
+          0.06624399870634079,
+          0.06600400060415268,
+          0.06604799628257751,
+          0.06604000180959702
+        ],
+        "spread_pct": 0.5874461861120123,
+        "warmup_s": 0.3501801210000002,
+        "warmup_launches": 5344,
+        "warm_started_unix": 1797167196.3166697,
+        "measurement_start_unix": 1797167196.6668499,
+        "measurement_end_unix": 1797167196.6697364,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:36.340, 1575, 5000, 36.32, 40.44, 93, P0",
+          "2026/12/13 13:06:36.456, 1590, 5000, 53.32, 40.62, 70, P0",
+          "2026/12/13 13:06:36.572, 1590, 5000, 54.42, 40.72, 70, P0"
+        ]
+      },
+      {
+        "name": "ldsm_mma",
+        "phase": 8,
+        "mode": "ldsm",
+        "layout": "compact",
+        "logical_ops": 335544320,
+        "tera_ops": 15.431582191729598,
+        "loaded_cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24",
+        "blocks": 320,
+        "threads": 128,
+        "loops": 128,
+        "shared_bytes": 5120,
+        "registers_per_thread": 22,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "ms": 0.021743999794125557,
+        "samples_ms": [
+          0.0221560001373291,
+          0.02173200063407421,
+          0.021624000743031502,
+          0.022339999675750732,
+          0.021743999794125557
+        ],
+        "spread_pct": 3.2928575216077203,
+        "warmup_s": 0.3505197839999994,
+        "warmup_launches": 16672,
+        "warm_started_unix": 1797167196.70629,
+        "measurement_start_unix": 1797167197.0568097,
+        "measurement_end_unix": 1797167197.0578327,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:36.763, 1500, 5000, 48.66, 41.38, 99, P0",
+          "2026/12/13 13:06:36.882, 1470, 5000, 69.82, 41.62, 79, P0",
+          "2026/12/13 13:06:36.995, 1455, 5000, 68.60, 41.75, 79, P0"
+        ]
+      },
+      {
+        "name": "ldsm_mma",
+        "phase": 9,
+        "mode": "scalar",
+        "layout": "compact",
+        "logical_ops": 335544320,
+        "tera_ops": 15.580624018540986,
+        "loaded_cubin_sha256": "b653f621d9c0971f54dc3ec0df63164837648e3f00d597f0b8d857b89d975f24",
+        "blocks": 320,
+        "threads": 128,
+        "loops": 128,
+        "shared_bytes": 5120,
+        "registers_per_thread": 20,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 327680,
+        "ms": 0.021536000072956085,
+        "samples_ms": [
+          0.02181199938058853,
+          0.021648000925779343,
+          0.021536000072956085,
+          0.02146800048649311,
+          0.02144799940288067
+        ],
+        "spread_pct": 1.6901930556963418,
+        "warmup_s": 0.35031169600000034,
+        "warmup_launches": 17120,
+        "warm_started_unix": 1797167197.177882,
+        "measurement_start_unix": 1797167197.5281937,
+        "measurement_end_unix": 1797167197.5291984,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:06:37.198, 1590, 5000, 32.95, 41.34, 96, P0",
+          "2026/12/13 13:06:37.310, 1470, 5000, 69.13, 41.78, 41, P0",
+          "2026/12/13 13:06:37.425, 1470, 5000, 70.18, 42.00, 41, P0"
+        ]
+      }
+    ]
+  }
+]
