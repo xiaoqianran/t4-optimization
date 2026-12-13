@@ -5,23 +5,28 @@ import modal
 from lab_config import RATE
 
 from sm75_lab import M08_TRACKS, HOT_TRACKS
-SUITES={"m07":("memory","compute"),"m08":M08_TRACKS,"m08h":HOT_TRACKS}
+from memory_lab import TRACKS as M09_TRACKS
+SUITES={"m07":("memory","compute"),"m08":M08_TRACKS,"m08h":HOT_TRACKS,"m09":M09_TRACKS}
 TIMEOUT,STARTUP,TAIL=45,25,5
 app=modal.App("t4-optimization-native")
 image_id=os.getenv("T4_LAB_NATIVE_IMAGE_ID","im-QufbPbkJiY57ZDfoZ6eG0O")
-image=modal.Image.from_id(image_id).add_local_python_source("native_lab","lab_config","sm75_lab")
+image=modal.Image.from_id(image_id).add_local_python_source("native_lab","lab_config","sm75_lab","memory_lab")
 
-@app.function(image=image,cpu=1,memory=512,max_containers=1,min_containers=0,scaledown_window=5,retries=0,timeout=10,startup_timeout=20,single_use_containers=True)
-def preflight():
-    import native_lab,sm75_lab
-    return {"python_import":True,"ptx_sm75":".target sm_75" in native_lab.PTX,
+@app.function(image=image,cpu=1,memory=512,max_containers=1,min_containers=0,scaledown_window=5,retries=0,timeout=30,startup_timeout=20,single_use_containers=True)
+def preflight(suite):
+    import native_lab,sm75_lab,memory_lab
+    result={"python_import":True,"ptx_sm75":".target sm_75" in native_lab.PTX,
             "mma_generation":all(sm75_lab.mma_ptx(k,c).count("mma.sync.aligned")==8 for k in sm75_lab.MMA for c in (1,4))}
+    if suite=="m09":result["memory_ptx"]=memory_lab.cpu_preflight()
+    return result
 
 @app.function(image=image,gpu="T4",cpu=1,memory=2048,max_containers=5,min_containers=0,buffer_containers=0,scaledown_window=TAIL,retries=0,timeout=TIMEOUT,startup_timeout=STARTUP,single_use_containers=True)
 def probe(track):
     from native_lab import run as legacy_run
     from sm75_lab import run as sm75_run
-    try:return (sm75_run if track in M08_TRACKS+HOT_TRACKS else legacy_run)(track)
+    from memory_lab import run as memory_run
+    runner=memory_run if track in M09_TRACKS else sm75_run if track in M08_TRACKS+HOT_TRACKS else legacy_run
+    try:return runner(track)
     except Exception as e:return {"track":track,"fatal":f"{type(e).__name__}: {e}"}
 
 def atomic(path,data):
@@ -31,16 +36,16 @@ def atomic(path,data):
 def main(run_id:str,budget:float=.25,suite:str="m07"):
     tracks=SUITES[suite]
     if not re.fullmatch(r"[a-zA-Z0-9_-]+",run_id):raise ValueError("invalid run id")
-    estimate=len(tracks)*(TIMEOUT+STARTUP+TAIL)*RATE+40*(.0000131+.5*.00000222)
+    estimate=len(tracks)*(TIMEOUT+STARTUP+TAIL)*RATE+60*(.0000131+.5*.00000222)
     if estimate>budget:raise ValueError("insufficient budget")
     root=Path("runs")/run_id;root.mkdir(parents=True,exist_ok=False)
     atomic(root/"intent.json",dict(app_id=app.app_id,tracks=tracks,budget_target=budget,estimated_resource_cost=estimate,base_image=image_id,suite=suite,started_unix=time.time(),
         git_revision=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
-        source_sha256={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in ("native_lab.py","sm75_lab.py","native_modal.py","lab_config.py","run_modal.sh")},
+        source_sha256={p:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in ("native_lab.py","sm75_lab.py","memory_lab.py","native_modal.py","lab_config.py","run_modal.sh")},
         gpu_timeout_s=TIMEOUT,startup_timeout_s=STARTUP,price_note="estimated only, not hard cap"))
     results=[]
     try:
-        info=preflight.remote()
+        info=preflight.remote(suite)
         if not all(info.values()):raise RuntimeError("CPU preflight failed")
         atomic(root/"preflight.json",info);print("CPU_PREFLIGHT_OK",info,flush=True)
         for r in probe.map(tracks,order_outputs=False,return_exceptions=True):

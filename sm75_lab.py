@@ -100,7 +100,7 @@ def attribute(f, attr):
     bind(C.CDLL("libcuda.so.1"),"cuFuncGetAttribute",[C.POINTER(I),I,P])(C.byref(value),attr,f)
     return value.value
 
-def hot_measure(d,fn,warm_s=2.0):
+def hot_measure(d,fn,warm_s=2.0,inner=128):
     """Sustained, same-card warm-up without clock or power forcing."""
     proc=None
     fields="timestamp,clocks.sm,clocks.mem,power.draw,temperature.gpu,utilization.gpu,pstate"
@@ -120,7 +120,7 @@ def hot_measure(d,fn,warm_s=2.0):
                 d.sync();launches+=32
             warm_elapsed=time.monotonic()-start
             measurement_start=time.time()
-            r=d.measure(fn,inner=128)
+            r=d.measure(fn,inner=inner)
             measurement_end=time.time()
         finally:
             if proc is not None:
