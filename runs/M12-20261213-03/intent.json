@@ -6,7 +6,7 @@
   ],
   "backend": "Modal",
   "app_id": "ap-ootmuoN0h8GtscX9eVuUe8",
-  "volume_name": "t4-m12-m12-20261213-03",
+  "volume_name": "t4-m12-run",
   "profile": "weizhiqianran",
   "gpu": "T4",
   "gpu_count": 1,
