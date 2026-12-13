@@ -1,0 +1,32 @@
+{
+  "description": "t4-optimization-native",
+  "app_id": "ap-Rn1iu15aDGm2Qc5Wz3fmBz",
+  "lifecycle": {
+    "state": "stopped",
+    "created_at": "2026-12-13 21:52:54+08:00",
+    "created_by": "weizhiqianran",
+    "deployed_at": null,
+    "deployed_by": null,
+    "version": null,
+    "stopped_at": "2026-12-13 21:53:20+08:00",
+    "stopped_by": null
+  },
+  "functions": {
+    "preflight": {
+      "id": "fu-89DAcFipazFwehGIuSHLVt",
+      "summary": {}
+    },
+    "probe": {
+      "id": "fu-1N3dHD7NNi9RhouN0dx5R2",
+      "summary": {
+        "gpu_config": [
+          {
+            "count": 1,
+            "gpu_type": "T4"
+          }
+        ]
+      }
+    }
+  },
+  "servers": {}
+}

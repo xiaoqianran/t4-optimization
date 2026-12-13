@@ -1,0 +1,29 @@
+{
+  "app_id": "ap-Rn1iu15aDGm2Qc5Wz3fmBz",
+  "tracks": [
+    "w4a16"
+  ],
+  "budget_target": 0.1,
+  "estimated_resource_cost": 0.0188195,
+  "base_image": "im-QufbPbkJiY57ZDfoZ6eG0O",
+  "suite": "m11d",
+  "started_unix": 1797169979.079296,
+  "git_revision": "8de0ac084c1a33e8439e0568f4e602f65b6253ad",
+  "source_sha256": {
+    "native_lab.py": "f4351294dd384067eb37ecc37a4d06a2be17e8016d0d9d02e610b940eea4d5ad",
+    "sm75_lab.py": "3781c3e1e246f6e30f4461433c25c6c221e8f6cea1e32d025dba5ffbea2dd43d",
+    "memory_lab.py": "7cd54d4b9403aaba462c25ca68767d99bb3006cbc6abe08a2e6a4603ce035736",
+    "attention_lab.py": "8ad3f1a38c2ff71bab2c8b73cf7dcdce1049fa241c7b82383ab2d7f4f0a1ef66",
+    "kernels/attention.cu": "d758c0572063d7dc53baa1c6f95ea7302952bc9fbb3d473e4d1ecaf58b632748",
+    "kernels/attention_ref.cpp": "f470cec447b38a3e13706781a9f982b20f7f61297594a1a0d548cd9a21566c04",
+    "int4_lab.py": "eceaebfec633343db5e554853fa1a5c2465dad404a0975aea35ac1367331b94d",
+    "kernels/int4.cu": "8173c5b763b46b61e51132844a866a38e1efead5db23408b142fc6f65ee28fdd",
+    "kernels/int4_ref.cpp": "48058341b1bd8f3925021d9ff4674754cc3db99061473a0e882b7ed4610c65e1",
+    "native_modal.py": "4e0bc4a303200b784b7568797a6ba6de9c1eeba3181f22b878b3f00be167213d",
+    "lab_config.py": "b76d019180890c5c21317fcddbd3af508f796d99f63d003dffa17ca74e03563d",
+    "run_modal.sh": "945b7dcf97d745196d236e18bd2f838490c7b5f158fabbadc6be2c325da31f67"
+  },
+  "gpu_timeout_s": 75,
+  "startup_timeout_s": 25,
+  "price_note": "estimated only, not hard cap"
+}

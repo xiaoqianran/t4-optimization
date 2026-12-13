@@ -40,3 +40,10 @@ M09-01 closed, 4 T4 lanes, 72 full-output rows; see [modal-m09](modal-m09.md). N
 M09-02 closed with 34 complete rows; M09 total 106/106, exact loaded LDSM/HMMA CUBIN and dynamic transpose chain validated. Next M10 naive vs tiled online softmax; retain bounded runner, no blind sweeps.
 
 M10-01/02/03 closed: 142 full-output rows across two successful four-T4 runs. Register MMA D64 2048 scoped win; D96/D128 slower than cuBLAS; 16K decode Split32 directionally replicated 2.43–2.62x. See [modal-m10](modal-m10.md). Next M11 low-bit GEMM, actual dispatch and chain costs.
+
+
+## Modal M11 low-bit GEMM (2026-12-13)
+
+M11 source audit, CPU compile and final four-lane T4 microbench are documented in [modal-m11.md](modal-m11.md). The final batch has 84/84 full-output checks across W4A16, W4A4, group64 packing/dequantization and rank-32 low-rank compensation. The App was stopped and account-wide containers were empty. The first seven attempts were inefficient RPC/schema/debug iterations; M11-08 qualified the W4A16 single lane; M11-09 ran four independent lanes concurrently. Its raw results are complete; the original entrypoint exit code 1 was caused by a gate requiring sampled_correct even for byte-exact packing rows. Preserve the original exit code and classify the closeout as results_complete_entrypoint_error.
+
+Decision: no production/model default changes. Keep cuBLAS W4A16 baseline; fused W4A16 is only promising at the smallest tested shape and loses at larger shapes. W4A4 is numerically valid but no stable speedup claim (M256 timing spread 122.93%). The simple fused low-rank path loses at M64/M256. Next research must start with a complete CPU-only preflight and four-lane immutable batch; do not repeat passing shapes.

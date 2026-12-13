@@ -1,0 +1,7 @@
+[
+  {
+    "track": "w4a16",
+    "fatal": "TypeError: 'dict' object cannot be interpreted as an integer",
+    "traceback": "Traceback (most recent call last):\n  File \"/root/native_modal.py\", line 43, in probe\n    return int4_run(track,cubin,records,reference_binary)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/int4_lab.py\", line 247, in run\n    reference_binary=as_bytes(reference_binary)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/int4_lab.py\", line 31, in as_bytes\n    if isinstance(value,list):return bytes(value)\n                                     ^^^^^^^^^^^^\nTypeError: 'dict' object cannot be interpreted as an integer\n"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "track": "w4a16",
+    "fatal": "TypeError: 'dict' object cannot be interpreted as an integer"
+  },
+  {
+    "track": "w4a4",
+    "fatal": "TypeError: 'dict' object cannot be interpreted as an integer"
+  },
+  {
+    "track": "pack",
+    "fatal": "TypeError: 'dict' object cannot be interpreted as an integer"
+  },
+  {
+    "track": "svd_lora",
+    "fatal": "TypeError: 'dict' object cannot be interpreted as an integer"
+  }
+]

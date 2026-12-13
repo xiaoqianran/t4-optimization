@@ -1,0 +1,22 @@
+{
+  "run_id": "M11-20261213-08",
+  "exit_code": 0,
+  "status": "microbench_complete",
+  "app_id": "ap-fOcsYtW7QSM99sJ8Ve8O9W",
+  "release_verified": true,
+  "account_empty": true,
+  "expected_tracks": [
+    "w4a16"
+  ],
+  "returned_tracks": [
+    "w4a16"
+  ],
+  "rows": 24,
+  "correct_rows": 24,
+  "full_correct_rows": 24,
+  "results_file": "results.json",
+  "results_sha256": "787daf1739dc11f637d7eb588a8a02d806cc0824a4d71e0b5a4aac1d5fb869d7",
+  "git_revision": "d3e9f7405766b256cd5e9c9c36d2d02fff1693b4",
+  "estimated_resource_cost": 0.0188195,
+  "actual_billed_cost": null
+}

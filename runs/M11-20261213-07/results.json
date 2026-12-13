@@ -1,0 +1,7 @@
+[
+  {
+    "track": "w4a16",
+    "fatal": "TypeError: dict() got multiple values for keyword argument 'full_correct'",
+    "traceback": "Traceback (most recent call last):\n  File \"/root/native_modal.py\", line 36, in probe_m11\n    return int4_run(payload[\"track\"],payload[\"cubin\"],payload[\"reference_binary\"],payload[\"records\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/int4_lab.py\", line 264, in run\n    rows.extend(run_track(d,fs,track,record,fixture,SHA(cubin)))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/int4_lab.py\", line 204, in run_track\n    rows.append(dict(name=variant,phase=phase,shape=[m,n,k],dequantized_weight_bytes=n*k*2,\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: dict() got multiple values for keyword argument 'full_correct'\n"
+  }
+]

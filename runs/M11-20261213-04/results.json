@@ -1,0 +1,7 @@
+[
+  {
+    "track": "w4a16",
+    "fatal": "TypeError: expected binary artifact, got NoneType",
+    "traceback": "Traceback (most recent call last):\n  File \"/root/native_modal.py\", line 43, in probe\n    return int4_run(track,cubin,records,reference_binary)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/int4_lab.py\", line 246, in run\n    cubin=as_bytes(cubin)\n          ^^^^^^^^^^^^^^^\n  File \"/root/int4_lab.py\", line 32, in as_bytes\n    raise TypeError(f\"expected binary artifact, got {type(value).__name__}\")\nTypeError: expected binary artifact, got NoneType\n"
+  }
+]

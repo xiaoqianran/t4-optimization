@@ -1,0 +1,18 @@
+[
+  {
+    "track": "w4a4",
+    "fatal": "TypeError: memoryview: a bytes-like object is required, not 'list'"
+  },
+  {
+    "track": "pack",
+    "fatal": "TypeError: memoryview: a bytes-like object is required, not 'list'"
+  },
+  {
+    "track": "w4a16",
+    "fatal": "TypeError: memoryview: a bytes-like object is required, not 'list'"
+  },
+  {
+    "track": "svd_lora",
+    "fatal": "TypeError: memoryview: a bytes-like object is required, not 'list'"
+  }
+]

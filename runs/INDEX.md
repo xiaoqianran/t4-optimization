@@ -22,3 +22,20 @@
 | [M10-20261213-03](M10-20261213-03/SUMMARY.md) | 寄存器 MMA 与 Decode 分片复测 | 82/82；D64 2048 prefill 1.32× cuBLAS；16K Split32 2.43×，Split64 无明显增益 | 已停止，容器 0 |
 
 历史 M01–M06 尚无本仓原始档案；仅按已记录的历史状态引用，不补造实验。
+
+
+## M11 — INT4 / W4A16 / W4A4 / low-rank compensation
+
+| Run ID | Experiment | Result | Resource |
+|---|---|---|---|
+| [M11-20261213-01](M11-20261213-01/) | Four-lane first attempt | RPC binary list serialization failed before kernels | App stopped; account containers empty |
+| [M11-20261213-02](M11-20261213-02/) | Four-lane retry | Nested RPC list/dict serialization failed before kernels | App stopped; account containers empty |
+| [M11-20261213-03](M11-20261213-03/) | Single-lane dispatch debug | M11 CPU artifacts not routed; no valid result | App stopped; account containers empty |
+| [M11-20261213-04](M11-20261213-04/) | Single-lane dispatch debug | M11 CPU artifacts not routed; no valid result | App stopped; account containers empty |
+| [M11-20261213-05](M11-20261213-05/) | Binary transport debug | Worker received dictionary where executable bytes were expected | App stopped; account containers empty |
+| [M11-20261213-06](M11-20261213-06/) | Binary transport debug | Same RPC serialization defect retained | App stopped; account containers empty |
+| [M11-20261213-07](M11-20261213-07/) | Explicit payload dispatch | Result assembly duplicate full_correct field | App stopped; account containers empty |
+| [M11-20261213-08](M11-20261213-08/) | Single-lane W4A16 | 24/24 full-output checks; microbench complete | App stopped; account containers empty |
+| [M11-20261213-09](M11-20261213-09/) | Four-lane parallel low-bit batch | 84/84 full-output checks; result-complete, entrypoint gate error preserved in closeout | App stopped; owned and account-wide containers empty |
+
+See the immutable source hashes, SASS evidence, timing tables, conclusions and lessons in [Modal M11 Skill reference](../skills/t4-optimization/references/modal-m11.md).

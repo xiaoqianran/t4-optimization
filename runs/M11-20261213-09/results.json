@@ -1,0 +1,4650 @@
+[
+  {
+    "track": "w4a4",
+    "started_unix": 1797170396.0202124,
+    "measured_start_unix": 1797170396.5398195,
+    "measured_end_unix": 1797170403.279816,
+    "task_id": "ta-01M9QV7WBA7A0CV2HHDSPRHHCR",
+    "telemetry_before": "GPU-e1ecdeb6-ee7c-0e3d-70d2-1c9082792c21, Tesla T4, 620.70.10, 690, 5000, 39.31, 27.08, 70.00",
+    "telemetry_after": "GPU-e1ecdeb6-ee7c-0e3d-70d2-1c9082792c21, Tesla T4, 620.70.10, 1590, 5000, 41.00, 33.77, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "w4a4_gemm",
+        "phase": 0,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 5.7220458984375e-06,
+        "rmse": 9.257889151642462e-07,
+        "normalized_rmse": 8.532272723300351e-08,
+        "max_tolerance_ratio": 0.0005604944758298065,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.014844000339508057,
+        "samples_ms": [
+          0.015615999698638916,
+          0.015104000456631184,
+          0.01470400020480156,
+          0.014696000143885612,
+          0.014844000339508057
+        ],
+        "spread_pct": 6.1977872117442505,
+        "warmup_s": 0.20004189100000014,
+        "warmup_launches": 11908,
+        "warm_started_unix": 1797170396.7466052,
+        "measurement_start_unix": 1797170396.946647,
+        "measurement_end_unix": 1797170396.9473805,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:56.768, 600, 5000, 27.08, 39.25, 0, P0",
+          "2026/12/13 13:59:56.885, 600, 5000, 28.85, 39.28, 0, P0"
+        ],
+        "fixture_sha256": "60ec859b6762d88290ef7c90e9a0eb4e58f2d4080b162e83a92bb0ad07ec2f9b",
+        "a_sha256": "935a78b199c3b724db555a1c3735048f08a6524e85ce9e42774b21e1423aa277",
+        "w_sha256": "68463746deb9ad401ef8781593607fdb41b26c80828967e247c4f485156d268e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "w4a4_gemm",
+        "phase": 1,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 5.7220458984375e-06,
+        "rmse": 9.257889151642462e-07,
+        "normalized_rmse": 8.532272723300351e-08,
+        "max_tolerance_ratio": 0.0005604944758298065,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.014588000252842903,
+        "samples_ms": [
+          0.014840000309050083,
+          0.014712000265717506,
+          0.014588000252842903,
+          0.014431999996304512,
+          0.014448000118136406
+        ],
+        "spread_pct": 2.796821398916964,
+        "warmup_s": 0.2000624160000002,
+        "warmup_launches": 12472,
+        "warm_started_unix": 1797170397.066703,
+        "measurement_start_unix": 1797170397.266765,
+        "measurement_end_unix": 1797170397.2674756,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.088, 1035, 5000, 29.53, 39.31, 68, P0",
+          "2026/12/13 13:59:57.203, 1035, 5000, 30.12, 39.31, 19, P0"
+        ],
+        "fixture_sha256": "60ec859b6762d88290ef7c90e9a0eb4e58f2d4080b162e83a92bb0ad07ec2f9b",
+        "a_sha256": "935a78b199c3b724db555a1c3735048f08a6524e85ce9e42774b21e1423aa277",
+        "w_sha256": "68463746deb9ad401ef8781593607fdb41b26c80828967e247c4f485156d268e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quant_a_plus_gemm",
+        "phase": 2,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 5.7220458984375e-06,
+        "rmse": 9.257889151642462e-07,
+        "normalized_rmse": 8.532272723300351e-08,
+        "max_tolerance_ratio": 0.0005604944758298065,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.025307999923825264,
+        "samples_ms": [
+          0.025604000315070152,
+          0.025831999257206917,
+          0.025307999923825264,
+          0.025283999741077423,
+          0.02510800026357174
+        ],
+        "spread_pct": 2.8607515244758477,
+        "warmup_s": 0.20005782200000022,
+        "warmup_launches": 7428,
+        "warm_started_unix": 1797170397.3372831,
+        "measurement_start_unix": 1797170397.5373406,
+        "measurement_end_unix": 1797170397.5385036,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.371, 1035, 5000, 30.22, 39.38, 30, P0",
+          "2026/12/13 13:59:57.502, 1035, 5000, 30.22, 39.38, 30, P0"
+        ],
+        "fixture_sha256": "60ec859b6762d88290ef7c90e9a0eb4e58f2d4080b162e83a92bb0ad07ec2f9b",
+        "a_sha256": "935a78b199c3b724db555a1c3735048f08a6524e85ce9e42774b21e1423aa277",
+        "w_sha256": "68463746deb9ad401ef8781593607fdb41b26c80828967e247c4f485156d268e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quant_a_plus_gemm",
+        "phase": 3,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 5.7220458984375e-06,
+        "rmse": 9.257889151642462e-07,
+        "normalized_rmse": 8.532272723300351e-08,
+        "max_tolerance_ratio": 0.0005604944758298065,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.02534399926662445,
+        "samples_ms": [
+          0.02539999969303608,
+          0.02534399926662445,
+          0.025599999353289604,
+          0.025148000568151474,
+          0.025092000141739845
+        ],
+        "spread_pct": 2.0044161389269917,
+        "warmup_s": 0.20005663400000007,
+        "warmup_launches": 7476,
+        "warm_started_unix": 1797170397.658039,
+        "measurement_start_unix": 1797170397.8580954,
+        "measurement_end_unix": 1797170397.8592527,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.679, 1095, 5000, 28.00, 39.34, 42, P0",
+          "2026/12/13 13:59:57.795, 1095, 5000, 30.76, 39.34, 19, P0"
+        ],
+        "fixture_sha256": "60ec859b6762d88290ef7c90e9a0eb4e58f2d4080b162e83a92bb0ad07ec2f9b",
+        "a_sha256": "935a78b199c3b724db555a1c3735048f08a6524e85ce9e42774b21e1423aa277",
+        "w_sha256": "68463746deb9ad401ef8781593607fdb41b26c80828967e247c4f485156d268e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "w4a4_gemm",
+        "phase": 0,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 2.6702880859375e-05,
+        "rmse": 3.209431757496939e-06,
+        "normalized_rmse": 1.5487869444137243e-07,
+        "max_tolerance_ratio": 0.0033526876769163724,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.02552800066769123,
+        "samples_ms": [
+          0.025971999391913414,
+          0.025599999353289604,
+          0.02552800066769123,
+          0.02534399926662445,
+          0.025515999644994736
+        ],
+        "spread_pct": 2.460044299841207,
+        "warmup_s": 0.2000793999999999,
+        "warmup_launches": 7168,
+        "warm_started_unix": 1797170398.5056334,
+        "measurement_start_unix": 1797170398.705712,
+        "measurement_end_unix": 1797170398.7068949,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:58.527, 1095, 5000, 28.06, 39.44, 0, P0",
+          "2026/12/13 13:59:58.640, 1095, 5000, 39.29, 39.69, 20, P0"
+        ],
+        "fixture_sha256": "1c5dcd98a3b29f2994529678f0924b1c7decdfdb6229c4b9336df1add5eac18f",
+        "a_sha256": "5ebe1d3f88d7ff63ff63667c4022e9b74428f3a408e3b1a29b4d51951187c347",
+        "w_sha256": "1ae0a0f87989f645341621ec68bdf360c3ef57d73f6529a87c5bbb534eb40a0c",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "w4a4_gemm",
+        "phase": 1,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 2.6702880859375e-05,
+        "rmse": 3.209431757496939e-06,
+        "normalized_rmse": 1.5487869444137243e-07,
+        "max_tolerance_ratio": 0.0033526876769163724,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.018112000077962875,
+        "samples_ms": [
+          0.018343999981880188,
+          0.01815200038254261,
+          0.018112000077962875,
+          0.018015999346971512,
+          0.0180440004914999
+        ],
+        "spread_pct": 1.8109575612676765,
+        "warmup_s": 0.20007763899999986,
+        "warmup_launches": 9816,
+        "warm_started_unix": 1797170398.7777984,
+        "measurement_start_unix": 1797170398.9778762,
+        "measurement_end_unix": 1797170398.9787292,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:58.798, 1590, 5000, 50.71, 40.12, 66, P0",
+          "2026/12/13 13:59:58.909, 1590, 5000, 60.66, 41.00, 66, P0"
+        ],
+        "fixture_sha256": "1c5dcd98a3b29f2994529678f0924b1c7decdfdb6229c4b9336df1add5eac18f",
+        "a_sha256": "5ebe1d3f88d7ff63ff63667c4022e9b74428f3a408e3b1a29b4d51951187c347",
+        "w_sha256": "1ae0a0f87989f645341621ec68bdf360c3ef57d73f6529a87c5bbb534eb40a0c",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quant_a_plus_gemm",
+        "phase": 2,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 2.6702880859375e-05,
+        "rmse": 3.209431757496939e-06,
+        "normalized_rmse": 1.5487869444137243e-07,
+        "max_tolerance_ratio": 0.0033526876769163724,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.029392000287771225,
+        "samples_ms": [
+          0.029543999582529068,
+          0.029284000396728516,
+          0.029287999495863914,
+          0.029440000653266907,
+          0.029392000287771225
+        ],
+        "spread_pct": 0.8845916686681821,
+        "warmup_s": 0.2000519909999996,
+        "warmup_launches": 6360,
+        "warm_started_unix": 1797170399.1021514,
+        "measurement_start_unix": 1797170399.3022034,
+        "measurement_end_unix": 1797170399.3035266,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:59.123, 1590, 5000, 34.04, 40.69, 71, P0",
+          "2026/12/13 13:59:59.235, 1590, 5000, 66.90, 41.38, 33, P0"
+        ],
+        "fixture_sha256": "1c5dcd98a3b29f2994529678f0924b1c7decdfdb6229c4b9336df1add5eac18f",
+        "a_sha256": "5ebe1d3f88d7ff63ff63667c4022e9b74428f3a408e3b1a29b4d51951187c347",
+        "w_sha256": "1ae0a0f87989f645341621ec68bdf360c3ef57d73f6529a87c5bbb534eb40a0c",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quant_a_plus_gemm",
+        "phase": 3,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 2.6702880859375e-05,
+        "rmse": 3.209431757496939e-06,
+        "normalized_rmse": 1.5487869444137243e-07,
+        "max_tolerance_ratio": 0.0033526876769163724,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.029559999704360962,
+        "samples_ms": [
+          0.029952000826597214,
+          0.02966799959540367,
+          0.029419999569654465,
+          0.02951199933886528,
+          0.029559999704360962
+        ],
+        "spread_pct": 1.7997336341795136,
+        "warmup_s": 0.20010181700000018,
+        "warmup_launches": 6308,
+        "warm_started_unix": 1797170399.3755054,
+        "measurement_start_unix": 1797170399.575607,
+        "measurement_end_unix": 1797170399.5769513,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:59.416, 1590, 5000, 60.46, 41.38, 66, P0",
+          "2026/12/13 13:59:59.529, 1590, 5000, 66.80, 41.75, 66, P0"
+        ],
+        "fixture_sha256": "1c5dcd98a3b29f2994529678f0924b1c7decdfdb6229c4b9336df1add5eac18f",
+        "a_sha256": "5ebe1d3f88d7ff63ff63667c4022e9b74428f3a408e3b1a29b4d51951187c347",
+        "w_sha256": "1ae0a0f87989f645341621ec68bdf360c3ef57d73f6529a87c5bbb534eb40a0c",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "w4a4_gemm",
+        "phase": 0,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 3.0517578125e-05,
+        "rmse": 3.131777136678377e-06,
+        "normalized_rmse": 1.494812376200622e-07,
+        "max_tolerance_ratio": 0.004485815079362961,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.12355200201272964,
+        "samples_ms": [
+          0.274944007396698,
+          0.1242000013589859,
+          0.12336800247430801,
+          0.12355200201272964,
+          0.12306399643421173
+        ],
+        "spread_pct": 122.9280047982047,
+        "warmup_s": 0.2003904160000003,
+        "warmup_launches": 676,
+        "warm_started_unix": 1797170401.9688945,
+        "measurement_start_unix": 1797170402.1692848,
+        "measurement_end_unix": 1797170402.1761212,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:01.989, 585, 5000, 27.05, 39.72, 0, P0",
+          "2026/12/13 14:00:02.106, 585, 5000, 35.24, 39.97, 0, P0"
+        ],
+        "fixture_sha256": "d833fdc48311b048138acfae896a65226035f1935e22f9513b087d8eebf1daf0",
+        "a_sha256": "719a3195a1978189397d4b748f3ccc3c6255300c5cc54d5bf2ab3a478040eaf0",
+        "w_sha256": "e3f169a9cc85daf9338fb016a9f6ccfe55dc27e70677a2d05fcc4eff8b5cc814",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "w4a4_gemm",
+        "phase": 1,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 3.0517578125e-05,
+        "rmse": 3.131777136678377e-06,
+        "normalized_rmse": 1.494812376200622e-07,
+        "max_tolerance_ratio": 0.004485815079362961,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.12218400090932846,
+        "samples_ms": [
+          0.1228799968957901,
+          0.1220719963312149,
+          0.12218400090932846,
+          0.12258400022983551,
+          0.12212000042200089
+        ],
+        "spread_pct": 0.6612981720698478,
+        "warmup_s": 0.2004894729999993,
+        "warmup_launches": 1580,
+        "warm_started_unix": 1797170402.3290787,
+        "measurement_start_unix": 1797170402.529568,
+        "measurement_end_unix": 1797170402.534899,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:02.360, 1440, 5000, 31.38, 40.56, 23, P0",
+          "2026/12/13 14:00:02.472, 1440, 5000, 58.76, 41.19, 23, P0"
+        ],
+        "fixture_sha256": "d833fdc48311b048138acfae896a65226035f1935e22f9513b087d8eebf1daf0",
+        "a_sha256": "719a3195a1978189397d4b748f3ccc3c6255300c5cc54d5bf2ab3a478040eaf0",
+        "w_sha256": "e3f169a9cc85daf9338fb016a9f6ccfe55dc27e70677a2d05fcc4eff8b5cc814",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quant_a_plus_gemm",
+        "phase": 2,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 3.0517578125e-05,
+        "rmse": 3.131777136678377e-06,
+        "normalized_rmse": 1.494812376200622e-07,
+        "max_tolerance_ratio": 0.004485815079362961,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.15564799308776855,
+        "samples_ms": [
+          0.15462400019168854,
+          0.15686799585819244,
+          0.15564799308776855,
+          0.15563200414180756,
+          0.15564799308776855
+        ],
+        "spread_pct": 1.4417119180191014,
+        "warmup_s": 0.20038184200000053,
+        "warmup_launches": 1292,
+        "warm_started_unix": 1797170402.6422274,
+        "measurement_start_unix": 1797170402.8426092,
+        "measurement_end_unix": 1797170402.8492308,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:02.662, 1590, 5000, 33.87, 41.22, 77, P0",
+          "2026/12/13 14:00:02.773, 1560, 5000, 70.93, 41.91, 64, P0"
+        ],
+        "fixture_sha256": "d833fdc48311b048138acfae896a65226035f1935e22f9513b087d8eebf1daf0",
+        "a_sha256": "719a3195a1978189397d4b748f3ccc3c6255300c5cc54d5bf2ab3a478040eaf0",
+        "w_sha256": "e3f169a9cc85daf9338fb016a9f6ccfe55dc27e70677a2d05fcc4eff8b5cc814",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quant_a_plus_gemm",
+        "phase": 3,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 3.0517578125e-05,
+        "rmse": 3.131777136678377e-06,
+        "normalized_rmse": 1.494812376200622e-07,
+        "max_tolerance_ratio": 0.004485815079362961,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.1557839959859848,
+        "samples_ms": [
+          0.1557839959859848,
+          0.15616799890995026,
+          0.15553200244903564,
+          0.15561600029468536,
+          0.15636000037193298
+        ],
+        "spread_pct": 0.5315038413649565,
+        "warmup_s": 0.20059244299999968,
+        "warmup_launches": 1292,
+        "warm_started_unix": 1797170402.9525182,
+        "measurement_start_unix": 1797170403.1531103,
+        "measurement_end_unix": 1797170403.1597443,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:03.022, 1560, 5000, 71.12, 42.06, 48, P0",
+          "2026/12/13 14:00:03.133, 1560, 5000, 70.68, 42.34, 48, P0"
+        ],
+        "fixture_sha256": "d833fdc48311b048138acfae896a65226035f1935e22f9513b087d8eebf1daf0",
+        "a_sha256": "719a3195a1978189397d4b748f3ccc3c6255300c5cc54d5bf2ab3a478040eaf0",
+        "w_sha256": "e3f169a9cc85daf9338fb016a9f6ccfe55dc27e70677a2d05fcc4eff8b5cc814",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      }
+    ]
+  },
+  {
+    "track": "w4a16",
+    "started_unix": 1797170395.5096796,
+    "measured_start_unix": 1797170395.8020518,
+    "measured_end_unix": 1797170405.9414203,
+    "task_id": "ta-01M9QV7TZM9AVMVWED5EE4065R",
+    "telemetry_before": "GPU-50ad40bb-a896-b27a-b363-c06772ca4a90, Tesla T4, 620.70.10, 750, 5000, 35.09, 26.57, 70.00",
+    "telemetry_after": "GPU-50ad40bb-a896-b27a-b363-c06772ca4a90, Tesla T4, 620.70.10, 1560, 5000, 38.41, 33.14, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "baseline_gemm",
+        "phase": 0,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "dequantized_weight_bytes": 262144,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.01727999933063984,
+        "samples_ms": [
+          0.017403999343514442,
+          0.01874000020325184,
+          0.01727999933063984,
+          0.016871999949216843,
+          0.017007999122142792
+        ],
+        "spread_pct": 10.810187074039824,
+        "warmup_s": 0.20004099500000017,
+        "warmup_launches": 10580,
+        "warm_started_unix": 1797170396.136762,
+        "measurement_start_unix": 1797170396.336803,
+        "measurement_end_unix": 1797170396.3384519,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:56.158, 660, 5000, 26.37, 35.25, 3, P0",
+          "2026/12/13 13:59:56.274, 660, 5000, 28.82, 35.22, 3, P0"
+        ],
+        "fixture_sha256": "49a464b1a96f2fb192f5443a6bec42eb2b6c93ccb7e07d17655a4dfa2bcf0105",
+        "a_sha256": "494fd69e962c747764635c2308944cfa2756fe9d30131d183076a55204af0f84",
+        "w_sha256": "034f73eeef63e84a488338b286d8e6d84f12cd6886fcf4cc65666d7dcc6a86f4",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16",
+        "phase": 1,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "dequantized_weight_bytes": 262144,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.01484800036996603,
+        "samples_ms": [
+          0.016364000737667084,
+          0.01484800036996603,
+          0.014844000339508057,
+          0.014820000156760216,
+          0.01484800036996603
+        ],
+        "spread_pct": 10.398710549805841,
+        "warmup_s": 0.20002338900000005,
+        "warmup_launches": 9828,
+        "warm_started_unix": 1797170396.407477,
+        "measurement_start_unix": 1797170396.6075003,
+        "measurement_end_unix": 1797170396.6082225,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:56.429, 1080, 5000, 27.45, 35.31, 65, P0",
+          "2026/12/13 13:59:56.543, 1080, 5000, 31.34, 35.47, 57, P0"
+        ],
+        "fixture_sha256": "49a464b1a96f2fb192f5443a6bec42eb2b6c93ccb7e07d17655a4dfa2bcf0105",
+        "a_sha256": "494fd69e962c747764635c2308944cfa2756fe9d30131d183076a55204af0f84",
+        "w_sha256": "034f73eeef63e84a488338b286d8e6d84f12cd6886fcf4cc65666d7dcc6a86f4",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16",
+        "phase": 2,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "dequantized_weight_bytes": 262144,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.014928000047802925,
+        "samples_ms": [
+          0.015104000456631184,
+          0.014928000047802925,
+          0.01587199978530407,
+          0.014651999808847904,
+          0.01464799977838993
+        ],
+        "spread_pct": 8.199356933243612,
+        "warmup_s": 0.20005998300000005,
+        "warmup_launches": 11800,
+        "warm_started_unix": 1797170396.6761446,
+        "measurement_start_unix": 1797170396.8762045,
+        "measurement_end_unix": 1797170396.8769224,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:56.699, 1545, 5000, 35.10, 35.78, 57, P0",
+          "2026/12/13 13:59:56.811, 1590, 5000, 41.60, 35.91, 50, P0"
+        ],
+        "fixture_sha256": "49a464b1a96f2fb192f5443a6bec42eb2b6c93ccb7e07d17655a4dfa2bcf0105",
+        "a_sha256": "494fd69e962c747764635c2308944cfa2756fe9d30131d183076a55204af0f84",
+        "w_sha256": "034f73eeef63e84a488338b286d8e6d84f12cd6886fcf4cc65666d7dcc6a86f4",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "baseline_gemm",
+        "phase": 3,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "dequantized_weight_bytes": 262144,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.016184000298380852,
+        "samples_ms": [
+          0.016383999958634377,
+          0.016915999352931976,
+          0.016184000298380852,
+          0.01597600057721138,
+          0.015931999310851097
+        ],
+        "spread_pct": 6.080079238377947,
+        "warmup_s": 0.20002403699999993,
+        "warmup_launches": 11756,
+        "warm_started_unix": 1797170396.9447024,
+        "measurement_start_unix": 1797170397.1447265,
+        "measurement_end_unix": 1797170397.1454897,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:56.967, 1590, 5000, 40.13, 35.97, 48, P0",
+          "2026/12/13 13:59:57.078, 1590, 5000, 40.99, 36.09, 48, P0"
+        ],
+        "fixture_sha256": "49a464b1a96f2fb192f5443a6bec42eb2b6c93ccb7e07d17655a4dfa2bcf0105",
+        "a_sha256": "494fd69e962c747764635c2308944cfa2756fe9d30131d183076a55204af0f84",
+        "w_sha256": "034f73eeef63e84a488338b286d8e6d84f12cd6886fcf4cc65666d7dcc6a86f4",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequant_plus_gemm_full_chain",
+        "phase": 0,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.028828000649809837,
+        "samples_ms": [
+          0.029039999470114708,
+          0.028828000649809837,
+          0.03046399913728237,
+          0.028720000758767128,
+          0.028748000040650368
+        ],
+        "spread_pct": 6.049668167073348,
+        "warmup_s": 0.20010864099999992,
+        "warmup_launches": 6636,
+        "warm_started_unix": 1797170397.2137115,
+        "measurement_start_unix": 1797170397.4138203,
+        "measurement_end_unix": 1797170397.4151204,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.235, 1590, 5000, 34.69, 36.09, 34, P0",
+          "2026/12/13 13:59:57.347, 1590, 5000, 43.07, 36.12, 21, P0"
+        ],
+        "fixture_sha256": "49a464b1a96f2fb192f5443a6bec42eb2b6c93ccb7e07d17655a4dfa2bcf0105",
+        "a_sha256": "494fd69e962c747764635c2308944cfa2756fe9d30131d183076a55204af0f84",
+        "w_sha256": "034f73eeef63e84a488338b286d8e6d84f12cd6886fcf4cc65666d7dcc6a86f4",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16_full_chain",
+        "phase": 1,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.014844000339508057,
+        "samples_ms": [
+          0.015092000365257263,
+          0.014844000339508057,
+          0.016127999871969223,
+          0.014659999869763851,
+          0.014812000095844269
+        ],
+        "spread_pct": 9.889517438895604,
+        "warmup_s": 0.2000651290000004,
+        "warmup_launches": 11836,
+        "warm_started_unix": 1797170397.4831233,
+        "measurement_start_unix": 1797170397.6831882,
+        "measurement_end_unix": 1797170397.6839051,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.504, 1590, 5000, 34.69, 36.19, 21, P0",
+          "2026/12/13 13:59:57.615, 1590, 5000, 42.58, 36.31, 35, P0"
+        ],
+        "fixture_sha256": "49a464b1a96f2fb192f5443a6bec42eb2b6c93ccb7e07d17655a4dfa2bcf0105",
+        "a_sha256": "494fd69e962c747764635c2308944cfa2756fe9d30131d183076a55204af0f84",
+        "w_sha256": "034f73eeef63e84a488338b286d8e6d84f12cd6886fcf4cc65666d7dcc6a86f4",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16_full_chain",
+        "phase": 2,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.01460800040513277,
+        "samples_ms": [
+          0.014940000139176846,
+          0.014812000095844269,
+          0.01460800040513277,
+          0.01458400022238493,
+          0.014588000252842903
+        ],
+        "spread_pct": 2.4370201733211156,
+        "warmup_s": 0.20005003200000004,
+        "warmup_launches": 11712,
+        "warm_started_unix": 1797170397.7515302,
+        "measurement_start_unix": 1797170397.95158,
+        "measurement_end_unix": 1797170397.9522772,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.792, 1590, 5000, 42.09, 36.28, 49, P0",
+          "2026/12/13 13:59:57.903, 1590, 5000, 42.58, 36.41, 49, P0"
+        ],
+        "fixture_sha256": "49a464b1a96f2fb192f5443a6bec42eb2b6c93ccb7e07d17655a4dfa2bcf0105",
+        "a_sha256": "494fd69e962c747764635c2308944cfa2756fe9d30131d183076a55204af0f84",
+        "w_sha256": "034f73eeef63e84a488338b286d8e6d84f12cd6886fcf4cc65666d7dcc6a86f4",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequant_plus_gemm_full_chain",
+        "phase": 3,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.02932400070130825,
+        "samples_ms": [
+          0.030751999467611313,
+          0.02932400070130825,
+          0.028891999274492264,
+          0.029055999591946602,
+          0.030691999942064285
+        ],
+        "spread_pct": 6.342927801921883,
+        "warmup_s": 0.20004617800000002,
+        "warmup_launches": 6656,
+        "warm_started_unix": 1797170398.070383,
+        "measurement_start_unix": 1797170398.2704294,
+        "measurement_end_unix": 1797170398.2717516,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:58.094, 1590, 5000, 40.94, 36.38, 72, P0",
+          "2026/12/13 13:59:58.205, 1590, 5000, 43.29, 36.50, 13, P0"
+        ],
+        "fixture_sha256": "49a464b1a96f2fb192f5443a6bec42eb2b6c93ccb7e07d17655a4dfa2bcf0105",
+        "a_sha256": "494fd69e962c747764635c2308944cfa2756fe9d30131d183076a55204af0f84",
+        "w_sha256": "034f73eeef63e84a488338b286d8e6d84f12cd6886fcf4cc65666d7dcc6a86f4",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "baseline_gemm",
+        "phase": 0,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "dequantized_weight_bytes": 1048576,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 7.62939453125e-06,
+        "rmse": 1.6593230851978128e-07,
+        "normalized_rmse": 8.019162716403398e-09,
+        "max_tolerance_ratio": 1.347830853589636e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.016896000131964684,
+        "samples_ms": [
+          0.016896000131964684,
+          0.019432000815868378,
+          0.01669600047171116,
+          0.016899999231100082,
+          0.01661599986255169
+        ],
+        "spread_pct": 16.666672178755725,
+        "warmup_s": 0.20004983200000037,
+        "warmup_launches": 10960,
+        "warm_started_unix": 1797170398.9005685,
+        "measurement_start_unix": 1797170399.1006188,
+        "measurement_end_unix": 1797170399.1014273,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:58.922, 1590, 5000, 34.36, 36.56, 0, P0",
+          "2026/12/13 13:59:59.033, 1590, 5000, 55.92, 36.91, 15, P0"
+        ],
+        "fixture_sha256": "8239e80468bef759a8995f4c2adf7e49a43747fd99b3274bcfbf9ab793ae7971",
+        "a_sha256": "95db2eeeacf54d4528c729973e42f320a518f45d58ed696d697ce1da4cad5039",
+        "w_sha256": "cb8be39dd088ba34f816dc6abc9faf87202a9105649dbdf808169ab00bcf6884",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16",
+        "phase": 1,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "dequantized_weight_bytes": 1048576,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 6.103515625e-05,
+        "rmse": 1.2465424763181434e-06,
+        "normalized_rmse": 6.024280045083529e-08,
+        "max_tolerance_ratio": 6.909763764297787e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.05023600161075592,
+        "samples_ms": [
+          0.05042000114917755,
+          0.05020799860358238,
+          0.05023600161075592,
+          0.05024399980902672,
+          0.04992000013589859
+        ],
+        "spread_pct": 0.9953041588642418,
+        "warmup_s": 0.20011535200000008,
+        "warmup_launches": 3832,
+        "warm_started_unix": 1797170399.1726036,
+        "measurement_start_unix": 1797170399.372719,
+        "measurement_end_unix": 1797170399.3749113,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:59.194, 1590, 5000, 51.69, 36.97, 38, P0",
+          "2026/12/13 13:59:59.305, 1590, 5000, 56.93, 37.25, 38, P0"
+        ],
+        "fixture_sha256": "8239e80468bef759a8995f4c2adf7e49a43747fd99b3274bcfbf9ab793ae7971",
+        "a_sha256": "95db2eeeacf54d4528c729973e42f320a518f45d58ed696d697ce1da4cad5039",
+        "w_sha256": "cb8be39dd088ba34f816dc6abc9faf87202a9105649dbdf808169ab00bcf6884",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16",
+        "phase": 2,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "dequantized_weight_bytes": 1048576,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 6.103515625e-05,
+        "rmse": 1.2465424763181434e-06,
+        "normalized_rmse": 6.024280045083529e-08,
+        "max_tolerance_ratio": 6.909763764297787e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.050175998359918594,
+        "samples_ms": [
+          0.049991998821496964,
+          0.050175998359918594,
+          0.05020799860358238,
+          0.050175998359918594,
+          0.050436001271009445
+        ],
+        "spread_pct": 0.88489011484654,
+        "warmup_s": 0.2001101200000006,
+        "warmup_launches": 3832,
+        "warm_started_unix": 1797170399.4460032,
+        "measurement_start_unix": 1797170399.6461136,
+        "measurement_end_unix": 1797170399.6483068,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:59.470, 1590, 5000, 40.54, 37.16, 86, P0",
+          "2026/12/13 13:59:59.580, 1590, 5000, 56.35, 37.38, 60, P0"
+        ],
+        "fixture_sha256": "8239e80468bef759a8995f4c2adf7e49a43747fd99b3274bcfbf9ab793ae7971",
+        "a_sha256": "95db2eeeacf54d4528c729973e42f320a518f45d58ed696d697ce1da4cad5039",
+        "w_sha256": "cb8be39dd088ba34f816dc6abc9faf87202a9105649dbdf808169ab00bcf6884",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "baseline_gemm",
+        "phase": 3,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "dequantized_weight_bytes": 1048576,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 7.62939453125e-06,
+        "rmse": 1.6593230851978128e-07,
+        "normalized_rmse": 8.019162716403398e-09,
+        "max_tolerance_ratio": 1.347830853589636e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.016683999449014664,
+        "samples_ms": [
+          0.016896000131964684,
+          0.016896000131964684,
+          0.01664000004529953,
+          0.016383999958634377,
+          0.016683999449014664
+        ],
+        "spread_pct": 3.0688095794713366,
+        "warmup_s": 0.20003837899999954,
+        "warmup_launches": 11116,
+        "warm_started_unix": 1797170399.71974,
+        "measurement_start_unix": 1797170399.9197783,
+        "measurement_end_unix": 1797170399.9205616,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:59.741, 1590, 5000, 34.98, 37.31, 60, P0",
+          "2026/12/13 13:59:59.853, 1590, 5000, 56.31, 37.41, 52, P0"
+        ],
+        "fixture_sha256": "8239e80468bef759a8995f4c2adf7e49a43747fd99b3274bcfbf9ab793ae7971",
+        "a_sha256": "95db2eeeacf54d4528c729973e42f320a518f45d58ed696d697ce1da4cad5039",
+        "w_sha256": "cb8be39dd088ba34f816dc6abc9faf87202a9105649dbdf808169ab00bcf6884",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequant_plus_gemm_full_chain",
+        "phase": 0,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 7.62939453125e-06,
+        "rmse": 1.6593230851978128e-07,
+        "normalized_rmse": 8.019162716403398e-09,
+        "max_tolerance_ratio": 1.347830853589636e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.029279999434947968,
+        "samples_ms": [
+          0.029664000496268272,
+          0.02927199937403202,
+          0.03073200024664402,
+          0.029279999434947968,
+          0.02926800027489662
+        ],
+        "spread_pct": 5.0,
+        "warmup_s": 0.2000641829999994,
+        "warmup_launches": 6504,
+        "warm_started_unix": 1797170399.9918032,
+        "measurement_start_unix": 1797170400.1918674,
+        "measurement_end_unix": 1797170400.1931884,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:00.013, 1590, 5000, 39.08, 37.44, 43, P0",
+          "2026/12/13 14:00:00.123, 1590, 5000, 62.66, 37.75, 43, P0"
+        ],
+        "fixture_sha256": "8239e80468bef759a8995f4c2adf7e49a43747fd99b3274bcfbf9ab793ae7971",
+        "a_sha256": "95db2eeeacf54d4528c729973e42f320a518f45d58ed696d697ce1da4cad5039",
+        "w_sha256": "cb8be39dd088ba34f816dc6abc9faf87202a9105649dbdf808169ab00bcf6884",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16_full_chain",
+        "phase": 1,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 6.103515625e-05,
+        "rmse": 1.2465424763181434e-06,
+        "normalized_rmse": 6.024280045083529e-08,
+        "max_tolerance_ratio": 6.909763764297787e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.05016399919986725,
+        "samples_ms": [
+          0.050227999687194824,
+          0.04992799833416939,
+          0.0501680001616478,
+          0.05016399919986725,
+          0.04992400109767914
+        ],
+        "spread_pct": 0.6060094776424654,
+        "warmup_s": 0.20013332199999923,
+        "warmup_launches": 3832,
+        "warm_started_unix": 1797170400.2642505,
+        "measurement_start_unix": 1797170400.4643838,
+        "measurement_end_unix": 1797170400.4665818,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:00.288, 1590, 5000, 58.08, 37.50, 51, P0",
+          "2026/12/13 14:00:00.399, 1590, 5000, 57.13, 37.84, 55, P0"
+        ],
+        "fixture_sha256": "8239e80468bef759a8995f4c2adf7e49a43747fd99b3274bcfbf9ab793ae7971",
+        "a_sha256": "95db2eeeacf54d4528c729973e42f320a518f45d58ed696d697ce1da4cad5039",
+        "w_sha256": "cb8be39dd088ba34f816dc6abc9faf87202a9105649dbdf808169ab00bcf6884",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16_full_chain",
+        "phase": 2,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 6.103515625e-05,
+        "rmse": 1.2465424763181434e-06,
+        "normalized_rmse": 6.024280045083529e-08,
+        "max_tolerance_ratio": 6.909763764297787e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.049931999295949936,
+        "samples_ms": [
+          0.049931999295949936,
+          0.049800001084804535,
+          0.0501599982380867,
+          0.049991998821496964,
+          0.04991599917411804
+        ],
+        "spread_pct": 0.7209748425021817,
+        "warmup_s": 0.20014856099999978,
+        "warmup_launches": 3832,
+        "warm_started_unix": 1797170400.5381997,
+        "measurement_start_unix": 1797170400.738348,
+        "measurement_end_unix": 1797170400.7405276,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:00.560, 1590, 5000, 36.64, 37.62, 59, P0",
+          "2026/12/13 14:00:00.672, 1590, 5000, 57.03, 37.94, 59, P0"
+        ],
+        "fixture_sha256": "8239e80468bef759a8995f4c2adf7e49a43747fd99b3274bcfbf9ab793ae7971",
+        "a_sha256": "95db2eeeacf54d4528c729973e42f320a518f45d58ed696d697ce1da4cad5039",
+        "w_sha256": "cb8be39dd088ba34f816dc6abc9faf87202a9105649dbdf808169ab00bcf6884",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequant_plus_gemm_full_chain",
+        "phase": 3,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 7.62939453125e-06,
+        "rmse": 1.6593230851978128e-07,
+        "normalized_rmse": 8.019162716403398e-09,
+        "max_tolerance_ratio": 1.347830853589636e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.02993199974298477,
+        "samples_ms": [
+          0.03164000064134598,
+          0.02993199974298477,
+          0.029656000435352325,
+          0.029596000909805298,
+          0.03097599931061268
+        ],
+        "spread_pct": 6.828811135546453,
+        "warmup_s": 0.2000455289999996,
+        "warmup_launches": 6472,
+        "warm_started_unix": 1797170400.8623393,
+        "measurement_start_unix": 1797170401.0623848,
+        "measurement_end_unix": 1797170401.063734,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:00.884, 1590, 5000, 34.65, 37.84, 81, P0",
+          "2026/12/13 14:00:00.994, 1590, 5000, 63.12, 38.06, 31, P0"
+        ],
+        "fixture_sha256": "8239e80468bef759a8995f4c2adf7e49a43747fd99b3274bcfbf9ab793ae7971",
+        "a_sha256": "95db2eeeacf54d4528c729973e42f320a518f45d58ed696d697ce1da4cad5039",
+        "w_sha256": "cb8be39dd088ba34f816dc6abc9faf87202a9105649dbdf808169ab00bcf6884",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "baseline_gemm",
+        "phase": 0,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "dequantized_weight_bytes": 2097152,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 7.62939453125e-06,
+        "rmse": 2.187478282437205e-07,
+        "normalized_rmse": 1.0494272955746326e-08,
+        "max_tolerance_ratio": 8.855210751359319e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.05117600038647652,
+        "samples_ms": [
+          0.051311999559402466,
+          0.05117600038647652,
+          0.051311999559402466,
+          0.05106800049543381,
+          0.05097600072622299
+        ],
+        "spread_pct": 0.6565554764773354,
+        "warmup_s": 0.20017647800000127,
+        "warmup_launches": 2920,
+        "warm_started_unix": 1797170403.398222,
+        "measurement_start_unix": 1797170403.5983987,
+        "measurement_end_unix": 1797170403.6006393,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:03.423, 585, 5000, 41.60, 37.00, 0, P0",
+          "2026/12/13 14:00:03.544, 585, 5000, 50.42, 37.31, 0, P0"
+        ],
+        "fixture_sha256": "91a44322b299972fc81a1141b14f6d2dcd03180dec3d58e187fe24aa601f0a37",
+        "a_sha256": "ebeba130b0362af2f6bbaabff7e9ac5852198d0f718aa4947de85f2e75346587",
+        "w_sha256": "2dd7502cb86ef09e9b49c174a033e49cb819b3ff1549c40c133df59dafc3129a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16",
+        "phase": 1,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "dequantized_weight_bytes": 2097152,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 6.103515625e-05,
+        "rmse": 8.911467497075745e-07,
+        "normalized_rmse": 4.275213751899684e-08,
+        "max_tolerance_ratio": 8.855210751359319e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.2978479862213135,
+        "samples_ms": [
+          0.2978479862213135,
+          0.29716798663139343,
+          0.29833200573921204,
+          0.2979719936847687,
+          0.2977840006351471
+        ],
+        "spread_pct": 0.39080979616014216,
+        "warmup_s": 0.20062666900000004,
+        "warmup_launches": 668,
+        "warm_started_unix": 1797170403.7550225,
+        "measurement_start_unix": 1797170403.9556494,
+        "measurement_end_unix": 1797170403.9682572,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:03.777, 1245, 5000, 30.20, 37.12, 23, P0",
+          "2026/12/13 14:00:03.890, 1245, 5000, 47.74, 37.53, 23, P0"
+        ],
+        "fixture_sha256": "91a44322b299972fc81a1141b14f6d2dcd03180dec3d58e187fe24aa601f0a37",
+        "a_sha256": "ebeba130b0362af2f6bbaabff7e9ac5852198d0f718aa4947de85f2e75346587",
+        "w_sha256": "2dd7502cb86ef09e9b49c174a033e49cb819b3ff1549c40c133df59dafc3129a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16",
+        "phase": 2,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "dequantized_weight_bytes": 2097152,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 6.103515625e-05,
+        "rmse": 8.911467497075745e-07,
+        "normalized_rmse": 4.275213751899684e-08,
+        "max_tolerance_ratio": 8.855210751359319e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.23958399891853333,
+        "samples_ms": [
+          0.2393520027399063,
+          0.23958399891853333,
+          0.23920799791812897,
+          0.24089600145816803,
+          0.23980799317359924
+        ],
+        "spread_pct": 0.7045560419972123,
+        "warmup_s": 0.2000378119999997,
+        "warmup_launches": 840,
+        "warm_started_unix": 1797170404.0712388,
+        "measurement_start_unix": 1797170404.2712765,
+        "measurement_end_unix": 1797170404.281441,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:04.094, 1590, 5000, 38.17, 37.81, 93, P0",
+          "2026/12/13 14:00:04.204, 1590, 5000, 69.94, 38.34, 54, P0"
+        ],
+        "fixture_sha256": "91a44322b299972fc81a1141b14f6d2dcd03180dec3d58e187fe24aa601f0a37",
+        "a_sha256": "ebeba130b0362af2f6bbaabff7e9ac5852198d0f718aa4947de85f2e75346587",
+        "w_sha256": "2dd7502cb86ef09e9b49c174a033e49cb819b3ff1549c40c133df59dafc3129a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "baseline_gemm",
+        "phase": 3,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "dequantized_weight_bytes": 2097152,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 7.62939453125e-06,
+        "rmse": 2.187478282437205e-07,
+        "normalized_rmse": 1.0494272955746326e-08,
+        "max_tolerance_ratio": 8.855210751359319e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.04930400103330612,
+        "samples_ms": [
+          0.04930400103330612,
+          0.04971199855208397,
+          0.04925600066781044,
+          0.048980001360177994,
+          0.04975999891757965
+        ],
+        "spread_pct": 1.5820167553435445,
+        "warmup_s": 0.20011289300000001,
+        "warmup_launches": 3940,
+        "warm_started_unix": 1797170404.383976,
+        "measurement_start_unix": 1797170404.5840886,
+        "measurement_end_unix": 1797170404.5862484,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:04.406, 1590, 5000, 35.67, 38.62, 49, P0",
+          "2026/12/13 14:00:04.532, 1275, 5000, 68.37, 38.53, 49, P0"
+        ],
+        "fixture_sha256": "91a44322b299972fc81a1141b14f6d2dcd03180dec3d58e187fe24aa601f0a37",
+        "a_sha256": "ebeba130b0362af2f6bbaabff7e9ac5852198d0f718aa4947de85f2e75346587",
+        "w_sha256": "2dd7502cb86ef09e9b49c174a033e49cb819b3ff1549c40c133df59dafc3129a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequant_plus_gemm_full_chain",
+        "phase": 0,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 7.62939453125e-06,
+        "rmse": 2.187478282437205e-07,
+        "normalized_rmse": 1.0494272955746326e-08,
+        "max_tolerance_ratio": 8.855210751359319e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.06911200284957886,
+        "samples_ms": [
+          0.06886400282382965,
+          0.06909199804067612,
+          0.06911200284957886,
+          0.06956399977207184,
+          0.0693880021572113
+        ],
+        "spread_pct": 1.0128442519105103,
+        "warmup_s": 0.20008555500000114,
+        "warmup_launches": 2852,
+        "warm_started_unix": 1797170404.739072,
+        "measurement_start_unix": 1797170404.9391572,
+        "measurement_end_unix": 1797170404.9421575,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:04.760, 1485, 5000, 33.81, 38.56, 93, P0",
+          "2026/12/13 14:00:04.878, 1290, 5000, 69.40, 38.66, 23, P0"
+        ],
+        "fixture_sha256": "91a44322b299972fc81a1141b14f6d2dcd03180dec3d58e187fe24aa601f0a37",
+        "a_sha256": "ebeba130b0362af2f6bbaabff7e9ac5852198d0f718aa4947de85f2e75346587",
+        "w_sha256": "2dd7502cb86ef09e9b49c174a033e49cb819b3ff1549c40c133df59dafc3129a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16_full_chain",
+        "phase": 1,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 6.103515625e-05,
+        "rmse": 8.911467497075745e-07,
+        "normalized_rmse": 4.275213751899684e-08,
+        "max_tolerance_ratio": 8.855210751359319e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.23420800268650055,
+        "samples_ms": [
+          0.2347079962491989,
+          0.23423999547958374,
+          0.2339639961719513,
+          0.23398399353027344,
+          0.23420800268650055
+        ],
+        "spread_pct": 0.3176663772003991,
+        "warmup_s": 0.2005352019999993,
+        "warmup_launches": 832,
+        "warm_started_unix": 1797170405.0450149,
+        "measurement_start_unix": 1797170405.24555,
+        "measurement_end_unix": 1797170405.2554774,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:05.066, 1575, 5000, 33.02, 38.38, 73, P0",
+          "2026/12/13 14:00:05.178, 1590, 5000, 68.19, 38.88, 73, P0"
+        ],
+        "fixture_sha256": "91a44322b299972fc81a1141b14f6d2dcd03180dec3d58e187fe24aa601f0a37",
+        "a_sha256": "ebeba130b0362af2f6bbaabff7e9ac5852198d0f718aa4947de85f2e75346587",
+        "w_sha256": "2dd7502cb86ef09e9b49c174a033e49cb819b3ff1549c40c133df59dafc3129a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_w4a16_full_chain",
+        "phase": 2,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 6.103515625e-05,
+        "rmse": 8.911467497075745e-07,
+        "normalized_rmse": 4.275213751899684e-08,
+        "max_tolerance_ratio": 8.855210751359319e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.23396000266075134,
+        "samples_ms": [
+          0.23357200622558594,
+          0.23396000266075134,
+          0.23401199281215668,
+          0.23419199883937836,
+          0.23372399806976318
+        ],
+        "spread_pct": 0.26499940448856396,
+        "warmup_s": 0.20060557000000045,
+        "warmup_launches": 848,
+        "warm_started_unix": 1797170405.358289,
+        "measurement_start_unix": 1797170405.5588942,
+        "measurement_end_unix": 1797170405.5688095,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:05.387, 1590, 5000, 36.94, 38.81, 48, P0",
+          "2026/12/13 14:00:05.500, 1590, 5000, 71.65, 39.16, 48, P0"
+        ],
+        "fixture_sha256": "91a44322b299972fc81a1141b14f6d2dcd03180dec3d58e187fe24aa601f0a37",
+        "a_sha256": "ebeba130b0362af2f6bbaabff7e9ac5852198d0f718aa4947de85f2e75346587",
+        "w_sha256": "2dd7502cb86ef09e9b49c174a033e49cb819b3ff1549c40c133df59dafc3129a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequant_plus_gemm_full_chain",
+        "phase": 3,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 7.62939453125e-06,
+        "rmse": 2.187478282437205e-07,
+        "normalized_rmse": 1.0494272955746326e-08,
+        "max_tolerance_ratio": 8.855210751359319e-05,
+        "atol": 0.002,
+        "rtol": 0.01,
+        "ms": 0.06911999732255936,
+        "samples_ms": [
+          0.06934399902820587,
+          0.06891199946403503,
+          0.0704760029911995,
+          0.0688759982585907,
+          0.06911999732255936
+        ],
+        "spread_pct": 2.314821751427624,
+        "warmup_s": 0.20018193800000006,
+        "warmup_launches": 2852,
+        "warm_started_unix": 1797170405.6720922,
+        "measurement_start_unix": 1797170405.8722742,
+        "measurement_end_unix": 1797170405.8752701,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:05.694, 1590, 5000, 35.32, 39.34, 87, P0",
+          "2026/12/13 14:00:05.811, 1305, 5000, 77.45, 39.19, 57, P0"
+        ],
+        "fixture_sha256": "91a44322b299972fc81a1141b14f6d2dcd03180dec3d58e187fe24aa601f0a37",
+        "a_sha256": "ebeba130b0362af2f6bbaabff7e9ac5852198d0f718aa4947de85f2e75346587",
+        "w_sha256": "2dd7502cb86ef09e9b49c174a033e49cb819b3ff1549c40c133df59dafc3129a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      }
+    ]
+  },
+  {
+    "track": "svd_lora",
+    "started_unix": 1797170396.4248984,
+    "measured_start_unix": 1797170397.2520254,
+    "measured_end_unix": 1797170407.421624,
+    "task_id": "ta-01M9QV7WC9J839WJEB0Y0VJVBR",
+    "telemetry_before": "GPU-08c05328-1594-e38b-319c-152730cc745f, Tesla T4, 620.70.10, 675, 5000, 41.28, 27.39, 70.00",
+    "telemetry_after": "GPU-08c05328-1594-e38b-319c-152730cc745f, Tesla T4, 620.70.10, 1575, 5000, 43.66, 34.76, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "separate_quant_down",
+        "phase": 0,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 512,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.029704000800848007,
+        "samples_ms": [
+          0.030208000913262367,
+          0.02975199930369854,
+          0.029479999095201492,
+          0.0291920006275177,
+          0.029704000800848007
+        ],
+        "spread_pct": 3.4204156287110714,
+        "warmup_s": 0.200098922,
+        "warmup_launches": 6612,
+        "warm_started_unix": 1797170397.5537481,
+        "measurement_start_unix": 1797170397.7538471,
+        "measurement_end_unix": 1797170397.7546036,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.574, 615, 5000, 26.60, 41.28, 0, P0",
+          "2026/12/13 13:59:57.691, 585, 5000, 28.27, 41.34, 18, P0"
+        ],
+        "fixture_sha256": "84e0f9086670741d8756e58a510b0e295a7d6e3132d3f70949550deee6be478c",
+        "a_sha256": "98b44e6ef8ffef5e8d3fde7cbaeacae498d7f53322534041f48d47cc63566754",
+        "w_sha256": "0c53b41dbaad9a9605e5127e80ded32bdc0dba3dc035535e870b191c52b881d6",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_quant_down",
+        "phase": 1,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 512,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.027224000543355942,
+        "samples_ms": [
+          0.028968000784516335,
+          0.027224000543355942,
+          0.02704799920320511,
+          0.02792000025510788,
+          0.026655999943614006
+        ],
+        "spread_pct": 8.492509531140808,
+        "warmup_s": 0.20004046299999967,
+        "warmup_launches": 6280,
+        "warm_started_unix": 1797170397.8726985,
+        "measurement_start_unix": 1797170398.0727394,
+        "measurement_end_unix": 1797170398.0736728,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.893, 780, 5000, 30.11, 41.34, 52, P0",
+          "2026/12/13 13:59:58.010, 1170, 5000, 30.60, 41.53, 59, P0"
+        ],
+        "fixture_sha256": "84e0f9086670741d8756e58a510b0e295a7d6e3132d3f70949550deee6be478c",
+        "a_sha256": "98b44e6ef8ffef5e8d3fde7cbaeacae498d7f53322534041f48d47cc63566754",
+        "w_sha256": "0c53b41dbaad9a9605e5127e80ded32bdc0dba3dc035535e870b191c52b881d6",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_quant_down",
+        "phase": 2,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 512,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.025976000353693962,
+        "samples_ms": [
+          0.02754399925470352,
+          0.02611199952661991,
+          0.025976000353693962,
+          0.025631999596953392,
+          0.025599999353289604
+        ],
+        "spread_pct": 7.483830747397829,
+        "warmup_s": 0.20001942300000009,
+        "warmup_launches": 7520,
+        "warm_started_unix": 1797170398.1413634,
+        "measurement_start_unix": 1797170398.3413825,
+        "measurement_end_unix": 1797170398.3420477,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:58.165, 1170, 5000, 28.85, 41.56, 59, P0",
+          "2026/12/13 13:59:58.281, 1425, 5000, 34.57, 41.72, 49, P0"
+        ],
+        "fixture_sha256": "84e0f9086670741d8756e58a510b0e295a7d6e3132d3f70949550deee6be478c",
+        "a_sha256": "98b44e6ef8ffef5e8d3fde7cbaeacae498d7f53322534041f48d47cc63566754",
+        "w_sha256": "0c53b41dbaad9a9605e5127e80ded32bdc0dba3dc035535e870b191c52b881d6",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "separate_quant_down",
+        "phase": 3,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 512,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.02797600068151951,
+        "samples_ms": [
+          0.0284000001847744,
+          0.029231999069452286,
+          0.027855999767780304,
+          0.027904000133275986,
+          0.02797600068151951
+        ],
+        "spread_pct": 4.918498956789576,
+        "warmup_s": 0.200046591,
+        "warmup_launches": 7100,
+        "warm_started_unix": 1797170398.4601903,
+        "measurement_start_unix": 1797170398.6602368,
+        "measurement_end_unix": 1797170398.6609418,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:58.490, 1530, 5000, 31.17, 41.72, 43, P0",
+          "2026/12/13 13:59:58.603, 1530, 5000, 37.18, 41.84, 25, P0"
+        ],
+        "fixture_sha256": "84e0f9086670741d8756e58a510b0e295a7d6e3132d3f70949550deee6be478c",
+        "a_sha256": "98b44e6ef8ffef5e8d3fde7cbaeacae498d7f53322534041f48d47cc63566754",
+        "w_sha256": "0c53b41dbaad9a9605e5127e80ded32bdc0dba3dc035535e870b191c52b881d6",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_separate",
+        "phase": 0,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 3.814697265625e-06,
+        "rmse": 9.204483975391816e-07,
+        "normalized_rmse": 8.739649244337821e-08,
+        "max_tolerance_ratio": 0.000326961795010333,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.07062400132417679,
+        "samples_ms": [
+          0.07526399940252304,
+          0.07024800032377243,
+          0.07062400132417679,
+          0.07017599791288376,
+          0.07124800235033035
+        ],
+        "spread_pct": 7.204351770277707,
+        "warmup_s": 0.20005905000000013,
+        "warmup_launches": 2796,
+        "warm_started_unix": 1797170398.7349415,
+        "measurement_start_unix": 1797170398.9350004,
+        "measurement_end_unix": 1797170398.936653,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:58.766, 1530, 5000, 32.93, 41.84, 25, P0",
+          "2026/12/13 13:59:58.882, 1530, 5000, 37.67, 41.91, 20, P0"
+        ],
+        "fixture_sha256": "84e0f9086670741d8756e58a510b0e295a7d6e3132d3f70949550deee6be478c",
+        "a_sha256": "98b44e6ef8ffef5e8d3fde7cbaeacae498d7f53322534041f48d47cc63566754",
+        "w_sha256": "0c53b41dbaad9a9605e5127e80ded32bdc0dba3dc035535e870b191c52b881d6",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_fused",
+        "phase": 1,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 3.814697265625e-06,
+        "rmse": 9.204483975391816e-07,
+        "normalized_rmse": 8.739649244337821e-08,
+        "max_tolerance_ratio": 0.000326961795010333,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.06571199744939804,
+        "samples_ms": [
+          0.06761600077152252,
+          0.06561599671840668,
+          0.06571199744939804,
+          0.06544800102710724,
+          0.06659200042486191
+        ],
+        "spread_pct": 3.2992449302500138,
+        "warmup_s": 0.20016743199999976,
+        "warmup_launches": 3028,
+        "warm_started_unix": 1797170399.0568907,
+        "measurement_start_unix": 1797170399.2570581,
+        "measurement_end_unix": 1797170399.2585995,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:59.077, 1530, 5000, 32.73, 41.81, 19, P0",
+          "2026/12/13 13:59:59.188, 1530, 5000, 39.33, 42.03, 19, P0"
+        ],
+        "fixture_sha256": "84e0f9086670741d8756e58a510b0e295a7d6e3132d3f70949550deee6be478c",
+        "a_sha256": "98b44e6ef8ffef5e8d3fde7cbaeacae498d7f53322534041f48d47cc63566754",
+        "w_sha256": "0c53b41dbaad9a9605e5127e80ded32bdc0dba3dc035535e870b191c52b881d6",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_fused",
+        "phase": 2,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 3.814697265625e-06,
+        "rmse": 9.204483975391816e-07,
+        "normalized_rmse": 8.739649244337821e-08,
+        "max_tolerance_ratio": 0.000326961795010333,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.06558399647474289,
+        "samples_ms": [
+          0.0695279985666275,
+          0.06597600132226944,
+          0.0655359998345375,
+          0.06558399647474289,
+          0.06534399837255478
+        ],
+        "spread_pct": 6.379605420483985,
+        "warmup_s": 0.2001796770000004,
+        "warmup_launches": 3044,
+        "warm_started_unix": 1797170399.3272867,
+        "measurement_start_unix": 1797170399.5274665,
+        "measurement_end_unix": 1797170399.529007,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:59.360, 1530, 5000, 32.93, 41.97, 33, P0",
+          "2026/12/13 13:59:59.474, 1530, 5000, 39.31, 42.00, 28, P0"
+        ],
+        "fixture_sha256": "84e0f9086670741d8756e58a510b0e295a7d6e3132d3f70949550deee6be478c",
+        "a_sha256": "98b44e6ef8ffef5e8d3fde7cbaeacae498d7f53322534041f48d47cc63566754",
+        "w_sha256": "0c53b41dbaad9a9605e5127e80ded32bdc0dba3dc035535e870b191c52b881d6",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_separate",
+        "phase": 3,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 3.814697265625e-06,
+        "rmse": 9.204483975391816e-07,
+        "normalized_rmse": 8.739649244337821e-08,
+        "max_tolerance_ratio": 0.000326961795010333,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.06946399807929993,
+        "samples_ms": [
+          0.070872001349926,
+          0.0692799985408783,
+          0.06946399807929993,
+          0.06907200068235397,
+          0.07056000083684921
+        ],
+        "spread_pct": 2.5912713309665034,
+        "warmup_s": 0.20009918700000018,
+        "warmup_launches": 2876,
+        "warm_started_unix": 1797170399.5980315,
+        "measurement_start_unix": 1797170399.7981308,
+        "measurement_end_unix": 1797170399.7997425,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:59.618, 1530, 5000, 34.47, 42.03, 27, P0",
+          "2026/12/13 13:59:59.730, 1530, 5000, 36.89, 42.00, 27, P0"
+        ],
+        "fixture_sha256": "84e0f9086670741d8756e58a510b0e295a7d6e3132d3f70949550deee6be478c",
+        "a_sha256": "98b44e6ef8ffef5e8d3fde7cbaeacae498d7f53322534041f48d47cc63566754",
+        "w_sha256": "0c53b41dbaad9a9605e5127e80ded32bdc0dba3dc035535e870b191c52b881d6",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "separate_quant_down",
+        "phase": 0,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.03331200033426285,
+        "samples_ms": [
+          0.0334319993853569,
+          0.03328000009059906,
+          0.03328000009059906,
+          0.03331200033426285,
+          0.03359999880194664
+        ],
+        "spread_pct": 0.9606109153956969,
+        "warmup_s": 0.20012582499999976,
+        "warmup_launches": 5864,
+        "warm_started_unix": 1797170400.4002914,
+        "measurement_start_unix": 1797170400.6004171,
+        "measurement_end_unix": 1797170400.6012394,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:00.456, 975, 5000, 33.40, 41.72, 9, P0",
+          "2026/12/13 14:00:00.575, 975, 5000, 36.33, 41.88, 9, P0"
+        ],
+        "fixture_sha256": "7f4333188bb94e59d3e89bcd867c3c90dcec09a62804138d9381ef85328c75c3",
+        "a_sha256": "9213fa836865885ef9373418e04fd5868023692f85f0a957395238312c454a52",
+        "w_sha256": "31db5283f0903c5dc1eb15acfa85beb0684c22f47d1041325367401234c7d86a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_quant_down",
+        "phase": 1,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.08250399678945541,
+        "samples_ms": [
+          0.08327999711036682,
+          0.0825359970331192,
+          0.08250399678945541,
+          0.08243200182914734,
+          0.08241599798202515
+        ],
+        "spread_pct": 1.0472209371220425,
+        "warmup_s": 0.2002660409999999,
+        "warmup_launches": 2444,
+        "warm_started_unix": 1797170400.7201834,
+        "measurement_start_unix": 1797170400.9204493,
+        "measurement_end_unix": 1797170400.9223526,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:00.742, 1590, 5000, 34.18, 42.53, 81, P0",
+          "2026/12/13 14:00:00.854, 1575, 5000, 70.58, 43.09, 48, P0"
+        ],
+        "fixture_sha256": "7f4333188bb94e59d3e89bcd867c3c90dcec09a62804138d9381ef85328c75c3",
+        "a_sha256": "9213fa836865885ef9373418e04fd5868023692f85f0a957395238312c454a52",
+        "w_sha256": "31db5283f0903c5dc1eb15acfa85beb0684c22f47d1041325367401234c7d86a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_quant_down",
+        "phase": 2,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.0828159973025322,
+        "samples_ms": [
+          0.08316799998283386,
+          0.08294399827718735,
+          0.08247199654579163,
+          0.08243999630212784,
+          0.0828159973025322
+        ],
+        "spread_pct": 0.8790616600879413,
+        "warmup_s": 0.2003007339999998,
+        "warmup_launches": 2440,
+        "warm_started_unix": 1797170400.9902754,
+        "measurement_start_unix": 1797170401.1905758,
+        "measurement_end_unix": 1797170401.192491,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:01.011, 1575, 5000, 64.11, 43.06, 63, P0",
+          "2026/12/13 14:00:01.130, 1575, 5000, 70.48, 43.31, 63, P0"
+        ],
+        "fixture_sha256": "7f4333188bb94e59d3e89bcd867c3c90dcec09a62804138d9381ef85328c75c3",
+        "a_sha256": "9213fa836865885ef9373418e04fd5868023692f85f0a957395238312c454a52",
+        "w_sha256": "31db5283f0903c5dc1eb15acfa85beb0684c22f47d1041325367401234c7d86a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "separate_quant_down",
+        "phase": 3,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 2048,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.02783999964594841,
+        "samples_ms": [
+          0.028008000925183296,
+          0.02783999964594841,
+          0.027904000133275986,
+          0.02739199995994568,
+          0.027559999376535416
+        ],
+        "spread_pct": 2.2126471733891164,
+        "warmup_s": 0.2000989879999997,
+        "warmup_launches": 7032,
+        "warm_started_unix": 1797170401.2616434,
+        "measurement_start_unix": 1797170401.4617424,
+        "measurement_end_unix": 1797170401.4624314,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:01.293, 1590, 5000, 39.80, 42.97, 80, P0",
+          "2026/12/13 14:00:01.410, 1590, 5000, 56.62, 43.12, 80, P0"
+        ],
+        "fixture_sha256": "7f4333188bb94e59d3e89bcd867c3c90dcec09a62804138d9381ef85328c75c3",
+        "a_sha256": "9213fa836865885ef9373418e04fd5868023692f85f0a957395238312c454a52",
+        "w_sha256": "31db5283f0903c5dc1eb15acfa85beb0684c22f47d1041325367401234c7d86a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_separate",
+        "phase": 0,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 2.288818359375e-05,
+        "rmse": 3.1320883627931654e-06,
+        "normalized_rmse": 1.5004478581231212e-07,
+        "max_tolerance_ratio": 0.0011980233633550087,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.07004799693822861,
+        "samples_ms": [
+          0.07056000083684921,
+          0.06963200122117996,
+          0.07004799693822861,
+          0.07096000015735626,
+          0.06918399780988693
+        ],
+        "spread_pct": 2.535407756249599,
+        "warmup_s": 0.20008026999999995,
+        "warmup_launches": 2860,
+        "warm_started_unix": 1797170401.5912285,
+        "measurement_start_unix": 1797170401.7913089,
+        "measurement_end_unix": 1797170401.7929254,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:01.611, 1590, 5000, 35.06, 42.78, 55, P0",
+          "2026/12/13 14:00:01.722, 1590, 5000, 53.35, 43.12, 23, P0"
+        ],
+        "fixture_sha256": "7f4333188bb94e59d3e89bcd867c3c90dcec09a62804138d9381ef85328c75c3",
+        "a_sha256": "9213fa836865885ef9373418e04fd5868023692f85f0a957395238312c454a52",
+        "w_sha256": "31db5283f0903c5dc1eb15acfa85beb0684c22f47d1041325367401234c7d86a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_fused",
+        "phase": 1,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 2.288818359375e-05,
+        "rmse": 3.1320883627931654e-06,
+        "normalized_rmse": 1.5004478581231212e-07,
+        "max_tolerance_ratio": 0.0011980233633550087,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.10419200360774994,
+        "samples_ms": [
+          0.1045679971575737,
+          0.104312002658844,
+          0.10419200360774994,
+          0.10407999902963638,
+          0.10397599637508392
+        ],
+        "spread_pct": 0.568182549515482,
+        "warmup_s": 0.20038576300000077,
+        "warmup_launches": 1916,
+        "warm_started_unix": 1797170401.865065,
+        "measurement_start_unix": 1797170402.0654511,
+        "measurement_end_unix": 1797170402.0678368,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:01.887, 1590, 5000, 36.99, 43.25, 52, P0",
+          "2026/12/13 14:00:01.998, 1590, 5000, 71.06, 43.72, 52, P0"
+        ],
+        "fixture_sha256": "7f4333188bb94e59d3e89bcd867c3c90dcec09a62804138d9381ef85328c75c3",
+        "a_sha256": "9213fa836865885ef9373418e04fd5868023692f85f0a957395238312c454a52",
+        "w_sha256": "31db5283f0903c5dc1eb15acfa85beb0684c22f47d1041325367401234c7d86a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_fused",
+        "phase": 2,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 2.288818359375e-05,
+        "rmse": 3.1320883627931654e-06,
+        "normalized_rmse": 1.5004478581231212e-07,
+        "max_tolerance_ratio": 0.0011980233633550087,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.10424000024795532,
+        "samples_ms": [
+          0.10496000200510025,
+          0.10342399775981903,
+          0.1042879968881607,
+          0.10424000024795532,
+          0.10391999781131744
+        ],
+        "spread_pct": 1.4735267091591822,
+        "warmup_s": 0.20035459700000047,
+        "warmup_launches": 1916,
+        "warm_started_unix": 1797170402.1390216,
+        "measurement_start_unix": 1797170402.3393762,
+        "measurement_end_unix": 1797170402.3417594,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:02.171, 1590, 5000, 35.15, 43.56, 78, P0",
+          "2026/12/13 14:00:02.283, 1590, 5000, 71.60, 44.03, 62, P0"
+        ],
+        "fixture_sha256": "7f4333188bb94e59d3e89bcd867c3c90dcec09a62804138d9381ef85328c75c3",
+        "a_sha256": "9213fa836865885ef9373418e04fd5868023692f85f0a957395238312c454a52",
+        "w_sha256": "31db5283f0903c5dc1eb15acfa85beb0684c22f47d1041325367401234c7d86a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_separate",
+        "phase": 3,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 2.288818359375e-05,
+        "rmse": 3.1320883627931654e-06,
+        "normalized_rmse": 1.5004478581231212e-07,
+        "max_tolerance_ratio": 0.0011980233633550087,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.07073599845170975,
+        "samples_ms": [
+          0.07168000191450119,
+          0.07073599845170975,
+          0.07257600128650665,
+          0.07066400349140167,
+          0.07004799693822861
+        ],
+        "spread_pct": 3.5738582950855933,
+        "warmup_s": 0.20013255100000027,
+        "warmup_launches": 2820,
+        "warm_started_unix": 1797170402.4633064,
+        "measurement_start_unix": 1797170402.6634388,
+        "measurement_end_unix": 1797170402.6650937,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:02.487, 1590, 5000, 34.76, 43.34, 54, P0",
+          "2026/12/13 14:00:02.599, 1590, 5000, 53.09, 43.47, 54, P0"
+        ],
+        "fixture_sha256": "7f4333188bb94e59d3e89bcd867c3c90dcec09a62804138d9381ef85328c75c3",
+        "a_sha256": "9213fa836865885ef9373418e04fd5868023692f85f0a957395238312c454a52",
+        "w_sha256": "31db5283f0903c5dc1eb15acfa85beb0684c22f47d1041325367401234c7d86a",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "separate_quant_down",
+        "phase": 0,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.13607999682426453,
+        "samples_ms": [
+          0.13623200356960297,
+          0.13631199300289154,
+          0.13576799631118774,
+          0.13568000495433807,
+          0.13607999682426453
+        ],
+        "spread_pct": 0.46442391483123296,
+        "warmup_s": 0.20023297999999912,
+        "warmup_launches": 1464,
+        "warm_started_unix": 1797170404.9957633,
+        "measurement_start_unix": 1797170405.1959956,
+        "measurement_end_unix": 1797170405.1990852,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:05.020, 585, 5000, 26.60, 42.16, 0, P0",
+          "2026/12/13 14:00:05.136, 585, 5000, 35.35, 42.28, 22, P0"
+        ],
+        "fixture_sha256": "7ed7d290d6a1efa355348c30aa2280face3c6af5b3837d025866d754a124e7b0",
+        "a_sha256": "0cbd6831a14f1d4585d39f4577ae3d7b35d06041dddf5dba1601fc0597f1be0a",
+        "w_sha256": "3f31d1b0f42edd00dfba0363be0b620603b339e1d090863aed2aeb7aaefe462d",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_quant_down",
+        "phase": 1,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.3176479935646057,
+        "samples_ms": [
+          0.31808799505233765,
+          0.3176479935646057,
+          0.31704801321029663,
+          0.3179520070552826,
+          0.3171359896659851
+        ],
+        "spread_pct": 0.32740072756968197,
+        "warmup_s": 0.20011283999999918,
+        "warmup_launches": 500,
+        "warm_started_unix": 1797170405.2708292,
+        "measurement_start_unix": 1797170405.4709423,
+        "measurement_end_unix": 1797170405.47803,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:05.312, 1125, 5000, 27.19, 42.66, 76, P0",
+          "2026/12/13 14:00:05.445, 1470, 5000, 49.26, 43.03, 86, P0"
+        ],
+        "fixture_sha256": "7ed7d290d6a1efa355348c30aa2280face3c6af5b3837d025866d754a124e7b0",
+        "a_sha256": "0cbd6831a14f1d4585d39f4577ae3d7b35d06041dddf5dba1601fc0597f1be0a",
+        "w_sha256": "3f31d1b0f42edd00dfba0363be0b620603b339e1d090863aed2aeb7aaefe462d",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "fused_quant_down",
+        "phase": 2,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.317440003156662,
+        "samples_ms": [
+          0.3177359998226166,
+          0.317440003156662,
+          0.3166399896144867,
+          0.3169519901275635,
+          0.317440003156662
+        ],
+        "spread_pct": 0.3452653091075555,
+        "warmup_s": 0.20011188700000027,
+        "warmup_launches": 632,
+        "warm_started_unix": 1797170405.6011865,
+        "measurement_start_unix": 1797170405.8012984,
+        "measurement_end_unix": 1797170405.8083653,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:05.621, 1590, 5000, 33.61, 43.31, 86, P0",
+          "2026/12/13 14:00:05.733, 1500, 5000, 75.80, 43.75, 39, P0"
+        ],
+        "fixture_sha256": "7ed7d290d6a1efa355348c30aa2280face3c6af5b3837d025866d754a124e7b0",
+        "a_sha256": "0cbd6831a14f1d4585d39f4577ae3d7b35d06041dddf5dba1601fc0597f1be0a",
+        "w_sha256": "3f31d1b0f42edd00dfba0363be0b620603b339e1d090863aed2aeb7aaefe462d",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "separate_quant_down",
+        "phase": 3,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 8192,
+        "bad_elements": 0,
+        "max_abs_error": 0.0,
+        "rmse": 0.0,
+        "normalized_rmse": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "atol": 0.001,
+        "rtol": 0.01,
+        "ms": 0.05640000104904175,
+        "samples_ms": [
+          0.0567919984459877,
+          0.056407999247312546,
+          0.05640000104904175,
+          0.05629599839448929,
+          0.056007999926805496
+        ],
+        "spread_pct": 1.3900682705670366,
+        "warmup_s": 0.20007011200000058,
+        "warmup_launches": 3580,
+        "warm_started_unix": 1797170405.8818054,
+        "measurement_start_unix": 1797170406.0818756,
+        "measurement_end_unix": 1797170406.0831974,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:05.901, 1575, 5000, 36.31, 43.59, 79, P0",
+          "2026/12/13 14:00:06.014, 1530, 5000, 71.89, 43.91, 79, P0"
+        ],
+        "fixture_sha256": "7ed7d290d6a1efa355348c30aa2280face3c6af5b3837d025866d754a124e7b0",
+        "a_sha256": "0cbd6831a14f1d4585d39f4577ae3d7b35d06041dddf5dba1601fc0597f1be0a",
+        "w_sha256": "3f31d1b0f42edd00dfba0363be0b620603b339e1d090863aed2aeb7aaefe462d",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_separate",
+        "phase": 0,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 3.0517578125e-05,
+        "rmse": 3.2208825288343796e-06,
+        "normalized_rmse": 1.5342732979913357e-07,
+        "max_tolerance_ratio": 0.002181582345306698,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.17510400712490082,
+        "samples_ms": [
+          0.17738400399684906,
+          0.17484000325202942,
+          0.17802399396896362,
+          0.17510400712490082,
+          0.17428800463676453
+        ],
+        "spread_pct": 2.1335830022063598,
+        "warmup_s": 0.2006163730000008,
+        "warmup_launches": 1128,
+        "warm_started_unix": 1797170406.1861246,
+        "measurement_start_unix": 1797170406.3867412,
+        "measurement_end_unix": 1797170406.390696,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:06.222, 1575, 5000, 34.00, 43.78, 78, P0",
+          "2026/12/13 14:00:06.336, 1545, 5000, 72.12, 44.12, 47, P0"
+        ],
+        "fixture_sha256": "7ed7d290d6a1efa355348c30aa2280face3c6af5b3837d025866d754a124e7b0",
+        "a_sha256": "0cbd6831a14f1d4585d39f4577ae3d7b35d06041dddf5dba1601fc0597f1be0a",
+        "w_sha256": "3f31d1b0f42edd00dfba0363be0b620603b339e1d090863aed2aeb7aaefe462d",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_fused",
+        "phase": 1,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 3.0517578125e-05,
+        "rmse": 3.2208825288343796e-06,
+        "normalized_rmse": 1.5342732979913357e-07,
+        "max_tolerance_ratio": 0.002181582345306698,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.4530479907989502,
+        "samples_ms": [
+          0.4530479907989502,
+          0.45056799054145813,
+          0.45100000500679016,
+          0.4556559920310974,
+          0.4580399990081787
+        ],
+        "spread_pct": 1.649275268508242,
+        "warmup_s": 0.2015707769999988,
+        "warmup_launches": 448,
+        "warm_started_unix": 1797170406.544839,
+        "measurement_start_unix": 1797170406.7464097,
+        "measurement_end_unix": 1797170406.756476,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:06.583, 1590, 5000, 34.10, 44.06, 68, P0",
+          "2026/12/13 14:00:06.701, 1515, 5000, 70.09, 44.22, 54, P0"
+        ],
+        "fixture_sha256": "7ed7d290d6a1efa355348c30aa2280face3c6af5b3837d025866d754a124e7b0",
+        "a_sha256": "0cbd6831a14f1d4585d39f4577ae3d7b35d06041dddf5dba1601fc0597f1be0a",
+        "w_sha256": "3f31d1b0f42edd00dfba0363be0b620603b339e1d090863aed2aeb7aaefe462d",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_fused",
+        "phase": 2,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 3.0517578125e-05,
+        "rmse": 3.2208825288343796e-06,
+        "normalized_rmse": 1.5342732979913357e-07,
+        "max_tolerance_ratio": 0.002181582345306698,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.4578239917755127,
+        "samples_ms": [
+          0.4574640095233917,
+          0.4582720100879669,
+          0.45772799849510193,
+          0.4578239917755127,
+          0.4578799903392792
+        ],
+        "spread_pct": 0.17648716080641458,
+        "warmup_s": 0.20025892600000006,
+        "warmup_launches": 444,
+        "warm_started_unix": 1797170406.8596258,
+        "measurement_start_unix": 1797170407.0598845,
+        "measurement_end_unix": 1797170407.0700467,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:06.957, 1515, 5000, 70.15, 44.31, 50, P0",
+          "2026/12/13 14:00:07.069, 1500, 5000, 71.45, 44.22, 97, P0"
+        ],
+        "fixture_sha256": "7ed7d290d6a1efa355348c30aa2280face3c6af5b3837d025866d754a124e7b0",
+        "a_sha256": "0cbd6831a14f1d4585d39f4577ae3d7b35d06041dddf5dba1601fc0597f1be0a",
+        "w_sha256": "3f31d1b0f42edd00dfba0363be0b620603b339e1d090863aed2aeb7aaefe462d",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "svd_separate",
+        "phase": 3,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "rank": 32,
+        "full_correct": true,
+        "sampled_correct": true,
+        "checked_elements": 65536,
+        "bad_elements": 0,
+        "max_abs_error": 3.0517578125e-05,
+        "rmse": 3.2208825288343796e-06,
+        "normalized_rmse": 1.5342732979913357e-07,
+        "max_tolerance_ratio": 0.002181582345306698,
+        "atol": 0.003,
+        "rtol": 0.015,
+        "ms": 0.18015199899673462,
+        "samples_ms": [
+          0.1804720014333725,
+          0.1802240014076233,
+          0.17978399991989136,
+          0.18015199899673462,
+          0.18007999658584595
+        ],
+        "spread_pct": 0.38190057135786243,
+        "warmup_s": 0.20055794399999982,
+        "warmup_launches": 1128,
+        "warm_started_unix": 1797170407.1395185,
+        "measurement_start_unix": 1797170407.3400764,
+        "measurement_end_unix": 1797170407.3441236,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:07.160, 1575, 5000, 54.23, 44.19, 97, P0",
+          "2026/12/13 14:00:07.272, 1545, 5000, 70.00, 44.50, 64, P0"
+        ],
+        "fixture_sha256": "7ed7d290d6a1efa355348c30aa2280face3c6af5b3837d025866d754a124e7b0",
+        "a_sha256": "0cbd6831a14f1d4585d39f4577ae3d7b35d06041dddf5dba1601fc0597f1be0a",
+        "w_sha256": "3f31d1b0f42edd00dfba0363be0b620603b339e1d090863aed2aeb7aaefe462d",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      }
+    ]
+  },
+  {
+    "track": "pack",
+    "started_unix": 1797170396.234724,
+    "measured_start_unix": 1797170396.7100227,
+    "measured_end_unix": 1797170408.1573238,
+    "task_id": "ta-01M9QV7WBA8KRZZ0HR57Y927DR",
+    "telemetry_before": "GPU-00fcb30c-55fb-2139-1a70-ab2bb70d4e6e, Tesla T4, 620.70.10, 600, 5000, 35.69, 26.90, 70.00",
+    "telemetry_after": "GPU-00fcb30c-55fb-2139-1a70-ab2bb70d4e6e, Tesla T4, 620.70.10, 1590, 5000, 38.69, 33.96, 70.00",
+    "sm": [
+      7,
+      5
+    ],
+    "multiprocessors": 40,
+    "memory_bus_bits": 256,
+    "memory_clock_khz": 5001000,
+    "gpu": "Tesla T4",
+    "rows": [
+      {
+        "name": "quantize_a",
+        "phase": 0,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "checked_elements": 16384,
+        "output_sha256": "bc24e444f738f1a5ae163fda4ab996942e52fccf242b0d408b43cd7338aa4b34",
+        "ms": 0.011800000444054604,
+        "samples_ms": [
+          0.01233999989926815,
+          0.012803999707102776,
+          0.011780000291764736,
+          0.011800000444054604,
+          0.011780000291764736
+        ],
+        "spread_pct": 8.677960820365719,
+        "warmup_s": 0.2000401890000001,
+        "warmup_launches": 15040,
+        "warm_started_unix": 1797170396.9465861,
+        "measurement_start_unix": 1797170397.1466258,
+        "measurement_end_unix": 1797170397.1472378,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:56.978, 600, 5000, 27.98, 35.62, 0, P0",
+          "2026/12/13 13:59:57.093, 585, 5000, 28.56, 35.78, 29, P0"
+        ],
+        "fixture_sha256": "b00b92669a47bd91976e551a7a4bfbf46e37ab062df5db96379742d39500ff71",
+        "a_sha256": "e62cdb57447d25d4d6a45a43c261de5a87ab6ea684f504da73da01184901da48",
+        "w_sha256": "cf4d5fb263d46273a7cc15ca76dd0f57f761d38fb1a11e96de2fb33c40f33f5e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_w",
+        "phase": 1,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "checked_elements": 131072,
+        "output_sha256": "a758fb15b8a275416dfad05da7ea903b057a7d4e9460b38ce39fc4e778d6ab61",
+        "ms": 0.01894799992442131,
+        "samples_ms": [
+          0.01913600042462349,
+          0.019015999510884285,
+          0.01894799992442131,
+          0.01894400082528591,
+          0.018883999437093735
+        ],
+        "spread_pct": 1.3299608852381342,
+        "warmup_s": 0.20000881300000017,
+        "warmup_launches": 9608,
+        "warm_started_unix": 1797170397.265638,
+        "measurement_start_unix": 1797170397.4656463,
+        "measurement_end_unix": 1797170397.4665444,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.288, 585, 5000, 26.72, 35.81, 21, P0",
+          "2026/12/13 13:59:57.404, 585, 5000, 32.68, 35.94, 21, P0"
+        ],
+        "fixture_sha256": "b00b92669a47bd91976e551a7a4bfbf46e37ab062df5db96379742d39500ff71",
+        "a_sha256": "e62cdb57447d25d4d6a45a43c261de5a87ab6ea684f504da73da01184901da48",
+        "w_sha256": "cf4d5fb263d46273a7cc15ca76dd0f57f761d38fb1a11e96de2fb33c40f33f5e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_w",
+        "phase": 2,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "checked_elements": 131072,
+        "output_sha256": "1a9c6dbefe9f32469565e4387b494f5efc7d8bfbe05c2d08d5a42c4a0034abb6",
+        "ms": 0.011508000083267689,
+        "samples_ms": [
+          0.011668000370264053,
+          0.011528000235557556,
+          0.011367999948561192,
+          0.011508000083267689,
+          0.01131999958306551
+        ],
+        "spread_pct": 3.023990134519785,
+        "warmup_s": 0.2000140290000001,
+        "warmup_launches": 15840,
+        "warm_started_unix": 1797170397.584853,
+        "measurement_start_unix": 1797170397.7848608,
+        "measurement_end_unix": 1797170397.7854335,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.606, 1245, 5000, 28.45, 36.00, 85, P0",
+          "2026/12/13 13:59:57.720, 1245, 5000, 35.74, 36.06, 15, P0"
+        ],
+        "fixture_sha256": "b00b92669a47bd91976e551a7a4bfbf46e37ab062df5db96379742d39500ff71",
+        "a_sha256": "e62cdb57447d25d4d6a45a43c261de5a87ab6ea684f504da73da01184901da48",
+        "w_sha256": "cf4d5fb263d46273a7cc15ca76dd0f57f761d38fb1a11e96de2fb33c40f33f5e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_a",
+        "phase": 3,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "checked_elements": 16384,
+        "output_sha256": "330a0ac021d39214d7b5416b0e65be794dbfea3acb0f92b41dcae3cff6ce06e8",
+        "ms": 0.01126800011843443,
+        "samples_ms": [
+          0.01153200026601553,
+          0.01126800011843443,
+          0.011119999922811985,
+          0.011859999969601631,
+          0.011264000087976456
+        ],
+        "spread_pct": 6.567270491761953,
+        "warmup_s": 0.20003286399999975,
+        "warmup_launches": 16552,
+        "warm_started_unix": 1797170397.9114575,
+        "measurement_start_unix": 1797170398.1114902,
+        "measurement_end_unix": 1797170398.1120558,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:57.932, 1245, 5000, 28.85, 36.00, 21, P0",
+          "2026/12/13 13:59:58.044, 1245, 5000, 30.82, 35.94, 21, P0"
+        ],
+        "fixture_sha256": "b00b92669a47bd91976e551a7a4bfbf46e37ab062df5db96379742d39500ff71",
+        "a_sha256": "e62cdb57447d25d4d6a45a43c261de5a87ab6ea684f504da73da01184901da48",
+        "w_sha256": "cf4d5fb263d46273a7cc15ca76dd0f57f761d38fb1a11e96de2fb33c40f33f5e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_a",
+        "phase": 4,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "checked_elements": 16384,
+        "output_sha256": "bc24e444f738f1a5ae163fda4ab996942e52fccf242b0d408b43cd7338aa4b34",
+        "ms": 0.011132000014185905,
+        "samples_ms": [
+          0.011552000418305397,
+          0.011363999918103218,
+          0.011132000014185905,
+          0.011099999770522118,
+          0.011087999679148197
+        ],
+        "spread_pct": 4.168170486578397,
+        "warmup_s": 0.2000069739999999,
+        "warmup_launches": 16332,
+        "warm_started_unix": 1797170398.1796932,
+        "measurement_start_unix": 1797170398.3797,
+        "measurement_end_unix": 1797170398.3802764,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:58.200, 1245, 5000, 28.95, 35.91, 16, P0",
+          "2026/12/13 13:59:58.312, 1245, 5000, 31.56, 36.00, 18, P0"
+        ],
+        "fixture_sha256": "b00b92669a47bd91976e551a7a4bfbf46e37ab062df5db96379742d39500ff71",
+        "a_sha256": "e62cdb57447d25d4d6a45a43c261de5a87ab6ea684f504da73da01184901da48",
+        "w_sha256": "cf4d5fb263d46273a7cc15ca76dd0f57f761d38fb1a11e96de2fb33c40f33f5e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_w",
+        "phase": 5,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "checked_elements": 131072,
+        "output_sha256": "a758fb15b8a275416dfad05da7ea903b057a7d4e9460b38ce39fc4e778d6ab61",
+        "ms": 0.011739999987185001,
+        "samples_ms": [
+          0.012004000134766102,
+          0.011739999987185001,
+          0.011624000035226345,
+          0.011752000078558922,
+          0.011711999773979187
+        ],
+        "spread_pct": 3.2367981256776184,
+        "warmup_s": 0.20001426599999972,
+        "warmup_launches": 14584,
+        "warm_started_unix": 1797170398.4980063,
+        "measurement_start_unix": 1797170398.6980197,
+        "measurement_end_unix": 1797170398.6986003,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:58.519, 1245, 5000, 28.90, 36.03, 16, P0",
+          "2026/12/13 13:59:58.630, 1245, 5000, 40.14, 36.34, 16, P0"
+        ],
+        "fixture_sha256": "b00b92669a47bd91976e551a7a4bfbf46e37ab062df5db96379742d39500ff71",
+        "a_sha256": "e62cdb57447d25d4d6a45a43c261de5a87ab6ea684f504da73da01184901da48",
+        "w_sha256": "cf4d5fb263d46273a7cc15ca76dd0f57f761d38fb1a11e96de2fb33c40f33f5e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_w",
+        "phase": 6,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "checked_elements": 131072,
+        "output_sha256": "1a9c6dbefe9f32469565e4387b494f5efc7d8bfbe05c2d08d5a42c4a0034abb6",
+        "ms": 0.011367999948561192,
+        "samples_ms": [
+          0.01170399971306324,
+          0.011359999887645245,
+          0.011367999948561192,
+          0.011288000270724297,
+          0.011467999778687954
+        ],
+        "spread_pct": 3.6593899034244375,
+        "warmup_s": 0.20003303500000014,
+        "warmup_launches": 16208,
+        "warm_started_unix": 1797170398.816096,
+        "measurement_start_unix": 1797170399.0161293,
+        "measurement_end_unix": 1797170399.0166945,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:58.836, 1590, 5000, 34.65, 36.53, 57, P0",
+          "2026/12/13 13:59:58.947, 1590, 5000, 45.11, 36.72, 16, P0"
+        ],
+        "fixture_sha256": "b00b92669a47bd91976e551a7a4bfbf46e37ab062df5db96379742d39500ff71",
+        "a_sha256": "e62cdb57447d25d4d6a45a43c261de5a87ab6ea684f504da73da01184901da48",
+        "w_sha256": "cf4d5fb263d46273a7cc15ca76dd0f57f761d38fb1a11e96de2fb33c40f33f5e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_a",
+        "phase": 7,
+        "shape": [
+          16,
+          128,
+          1024
+        ],
+        "full_correct": true,
+        "checked_elements": 16384,
+        "output_sha256": "330a0ac021d39214d7b5416b0e65be794dbfea3acb0f92b41dcae3cff6ce06e8",
+        "ms": 0.011235999874770641,
+        "samples_ms": [
+          0.011672000400722027,
+          0.011235999874770641,
+          0.011776000261306763,
+          0.0111480001360178,
+          0.0112119996920228
+        ],
+        "spread_pct": 5.589178820650197,
+        "warmup_s": 0.20001483000000064,
+        "warmup_launches": 17608,
+        "warm_started_unix": 1797170399.091501,
+        "measurement_start_unix": 1797170399.2915154,
+        "measurement_end_unix": 1797170399.2920792,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:59.113, 1590, 5000, 33.67, 36.59, 21, P0",
+          "2026/12/13 13:59:59.225, 1590, 5000, 36.79, 36.56, 21, P0"
+        ],
+        "fixture_sha256": "b00b92669a47bd91976e551a7a4bfbf46e37ab062df5db96379742d39500ff71",
+        "a_sha256": "e62cdb57447d25d4d6a45a43c261de5a87ab6ea684f504da73da01184901da48",
+        "w_sha256": "cf4d5fb263d46273a7cc15ca76dd0f57f761d38fb1a11e96de2fb33c40f33f5e",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          16,
+          128,
+          1024
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_a",
+        "phase": 0,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 262144,
+        "output_sha256": "8d2e17e69dae615fd6d9d1717e61d461aa6813a1305b98805e4f17d2a54d69bf",
+        "ms": 0.012811999768018723,
+        "samples_ms": [
+          0.013075999915599823,
+          0.01297600008547306,
+          0.012811999768018723,
+          0.012787999585270882,
+          0.012807999737560749
+        ],
+        "spread_pct": 2.24789521966623,
+        "warmup_s": 0.2000241279999999,
+        "warmup_launches": 13648,
+        "warm_started_unix": 1797170399.8931043,
+        "measurement_start_unix": 1797170400.0931284,
+        "measurement_end_unix": 1797170400.093763,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 13:59:59.915, 1590, 5000, 33.49, 37.03, 0, P0",
+          "2026/12/13 14:00:00.026, 1590, 5000, 63.43, 37.59, 0, P0"
+        ],
+        "fixture_sha256": "cf80dd312e77dd86422100077421e3367a9ae32d3de8a34765f74ba20a0b4370",
+        "a_sha256": "bb2c075cc041f4df925a65366e7b9f8467188c98e61beaeddc29e9c38f48924c",
+        "w_sha256": "460b0a761e47dd3abd7cb6f8a29140ee7c19245b585fcef7ac436ed96a5dc108",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_w",
+        "phase": 1,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 524288,
+        "output_sha256": "e54a3ceef6a8b2e3656ae6934f2ef1f5cf3aefa40538fd32ccb63fdf89a3ad82",
+        "ms": 0.022067999467253685,
+        "samples_ms": [
+          0.022336000576615334,
+          0.022067999467253685,
+          0.022112000733613968,
+          0.022016000002622604,
+          0.022016000002622604
+        ],
+        "spread_pct": 1.450066076300085,
+        "warmup_s": 0.20001762899999953,
+        "warmup_launches": 8332,
+        "warm_started_unix": 1797170400.1617653,
+        "measurement_start_unix": 1797170400.361783,
+        "measurement_end_unix": 1797170400.3628101,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:00.198, 1590, 5000, 58.29, 37.84, 73, P0",
+          "2026/12/13 14:00:00.311, 1590, 5000, 70.36, 38.31, 57, P0"
+        ],
+        "fixture_sha256": "cf80dd312e77dd86422100077421e3367a9ae32d3de8a34765f74ba20a0b4370",
+        "a_sha256": "bb2c075cc041f4df925a65366e7b9f8467188c98e61beaeddc29e9c38f48924c",
+        "w_sha256": "460b0a761e47dd3abd7cb6f8a29140ee7c19245b585fcef7ac436ed96a5dc108",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_w",
+        "phase": 2,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 524288,
+        "output_sha256": "bff50b4b4355aaf1d3974b61a3c95f731bbb2ea14f133f5524e268bba674c0c3",
+        "ms": 0.012032000347971916,
+        "samples_ms": [
+          0.012543999589979649,
+          0.012264000251889229,
+          0.012032000347971916,
+          0.011888000182807446,
+          0.012008000165224075
+        ],
+        "spread_pct": 5.452122574803421,
+        "warmup_s": 0.20000191200000028,
+        "warmup_launches": 14380,
+        "warm_started_unix": 1797170400.4817638,
+        "measurement_start_unix": 1797170400.6817656,
+        "measurement_end_unix": 1797170400.6826382,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:00.516, 1590, 5000, 33.90, 37.91, 36, P0",
+          "2026/12/13 14:00:00.628, 1590, 5000, 64.80, 38.34, 36, P0"
+        ],
+        "fixture_sha256": "cf80dd312e77dd86422100077421e3367a9ae32d3de8a34765f74ba20a0b4370",
+        "a_sha256": "bb2c075cc041f4df925a65366e7b9f8467188c98e61beaeddc29e9c38f48924c",
+        "w_sha256": "460b0a761e47dd3abd7cb6f8a29140ee7c19245b585fcef7ac436ed96a5dc108",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_a",
+        "phase": 3,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 262144,
+        "output_sha256": "e6e9b1917075c966d3b487ad85b7a84d76d5e04bb29b61bf95599abcf1602b16",
+        "ms": 0.011064000427722931,
+        "samples_ms": [
+          0.011247999966144562,
+          0.01104000024497509,
+          0.011168000288307667,
+          0.011064000427722931,
+          0.011012000031769276
+        ],
+        "spread_pct": 2.1330434314151323,
+        "warmup_s": 0.20003202100000017,
+        "warmup_launches": 16384,
+        "warm_started_unix": 1797170400.931963,
+        "measurement_start_unix": 1797170401.1319952,
+        "measurement_end_unix": 1797170401.1325505,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:00.953, 1590, 5000, 33.79, 37.50, 0, P0",
+          "2026/12/13 14:00:01.064, 1590, 5000, 53.55, 37.91, 0, P0"
+        ],
+        "fixture_sha256": "cf80dd312e77dd86422100077421e3367a9ae32d3de8a34765f74ba20a0b4370",
+        "a_sha256": "bb2c075cc041f4df925a65366e7b9f8467188c98e61beaeddc29e9c38f48924c",
+        "w_sha256": "460b0a761e47dd3abd7cb6f8a29140ee7c19245b585fcef7ac436ed96a5dc108",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_a",
+        "phase": 4,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 262144,
+        "output_sha256": "8d2e17e69dae615fd6d9d1717e61d461aa6813a1305b98805e4f17d2a54d69bf",
+        "ms": 0.013043999671936035,
+        "samples_ms": [
+          0.013140000402927399,
+          0.013043999671936035,
+          0.012799999676644802,
+          0.01278000045567751,
+          0.013939999975264072
+        ],
+        "spread_pct": 8.892974154869723,
+        "warmup_s": 0.20002535300000002,
+        "warmup_launches": 13516,
+        "warm_started_unix": 1797170401.201236,
+        "measurement_start_unix": 1797170401.4012609,
+        "measurement_end_unix": 1797170401.4019053,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:01.238, 1590, 5000, 34.16, 38.06, 33, P0",
+          "2026/12/13 14:00:01.350, 1590, 5000, 64.08, 38.47, 43, P0"
+        ],
+        "fixture_sha256": "cf80dd312e77dd86422100077421e3367a9ae32d3de8a34765f74ba20a0b4370",
+        "a_sha256": "bb2c075cc041f4df925a65366e7b9f8467188c98e61beaeddc29e9c38f48924c",
+        "w_sha256": "460b0a761e47dd3abd7cb6f8a29140ee7c19245b585fcef7ac436ed96a5dc108",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_w",
+        "phase": 5,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 524288,
+        "output_sha256": "e54a3ceef6a8b2e3656ae6934f2ef1f5cf3aefa40538fd32ccb63fdf89a3ad82",
+        "ms": 0.022067999467253685,
+        "samples_ms": [
+          0.022280000150203705,
+          0.022067999467253685,
+          0.02199999988079071,
+          0.022072000429034233,
+          0.022016000002622604
+        ],
+        "spread_pct": 1.268806761702536,
+        "warmup_s": 0.20006424500000008,
+        "warmup_launches": 8340,
+        "warm_started_unix": 1797170401.5211718,
+        "measurement_start_unix": 1797170401.7212355,
+        "measurement_end_unix": 1797170401.7222543,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:01.543, 1590, 5000, 33.69, 38.19, 46, P0",
+          "2026/12/13 14:00:01.657, 1590, 5000, 70.34, 38.81, 46, P0"
+        ],
+        "fixture_sha256": "cf80dd312e77dd86422100077421e3367a9ae32d3de8a34765f74ba20a0b4370",
+        "a_sha256": "bb2c075cc041f4df925a65366e7b9f8467188c98e61beaeddc29e9c38f48924c",
+        "w_sha256": "460b0a761e47dd3abd7cb6f8a29140ee7c19245b585fcef7ac436ed96a5dc108",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_w",
+        "phase": 6,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 524288,
+        "output_sha256": "bff50b4b4355aaf1d3974b61a3c95f731bbb2ea14f133f5524e268bba674c0c3",
+        "ms": 0.012107999995350838,
+        "samples_ms": [
+          0.012443999759852886,
+          0.012067999690771103,
+          0.012107999995350838,
+          0.012107999995350838,
+          0.012032000347971916
+        ],
+        "spread_pct": 3.4027040967886295,
+        "warmup_s": 0.20003292600000044,
+        "warmup_launches": 14564,
+        "warm_started_unix": 1797170401.790558,
+        "measurement_start_unix": 1797170401.9905908,
+        "measurement_end_unix": 1797170401.9911904,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:01.826, 1590, 5000, 34.26, 38.66, 71, P0",
+          "2026/12/13 14:00:01.940, 1590, 5000, 65.29, 38.94, 47, P0"
+        ],
+        "fixture_sha256": "cf80dd312e77dd86422100077421e3367a9ae32d3de8a34765f74ba20a0b4370",
+        "a_sha256": "bb2c075cc041f4df925a65366e7b9f8467188c98e61beaeddc29e9c38f48924c",
+        "w_sha256": "460b0a761e47dd3abd7cb6f8a29140ee7c19245b585fcef7ac436ed96a5dc108",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_a",
+        "phase": 7,
+        "shape": [
+          64,
+          128,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 262144,
+        "output_sha256": "e6e9b1917075c966d3b487ad85b7a84d76d5e04bb29b61bf95599abcf1602b16",
+        "ms": 0.011552000418305397,
+        "samples_ms": [
+          0.011719999834895134,
+          0.01155600044876337,
+          0.01152000017464161,
+          0.011516000144183636,
+          0.011552000418305397
+        ],
+        "spread_pct": 1.7659252365351255,
+        "warmup_s": 0.2000392670000002,
+        "warmup_launches": 15660,
+        "warm_started_unix": 1797170402.237077,
+        "measurement_start_unix": 1797170402.4371161,
+        "measurement_end_unix": 1797170402.4376888,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:02.266, 1590, 5000, 34.04, 38.09, 34, P0",
+          "2026/12/13 14:00:02.382, 1590, 5000, 53.32, 38.34, 11, P0"
+        ],
+        "fixture_sha256": "cf80dd312e77dd86422100077421e3367a9ae32d3de8a34765f74ba20a0b4370",
+        "a_sha256": "bb2c075cc041f4df925a65366e7b9f8467188c98e61beaeddc29e9c38f48924c",
+        "w_sha256": "460b0a761e47dd3abd7cb6f8a29140ee7c19245b585fcef7ac436ed96a5dc108",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          64,
+          128,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_a",
+        "phase": 0,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 1048576,
+        "output_sha256": "2d8fbf0d3b46ea88cfce00dd0ea31faed8c4925e29b5b943e8314c829f2aa3c2",
+        "ms": 0.04826800152659416,
+        "samples_ms": [
+          0.048500001430511475,
+          0.048236001282930374,
+          0.04817600175738335,
+          0.04826800152659416,
+          0.048344001173973083
+        ],
+        "spread_pct": 0.6712514769222719,
+        "warmup_s": 0.20012541799999894,
+        "warmup_launches": 1896,
+        "warm_started_unix": 1797170404.7107742,
+        "measurement_start_unix": 1797170404.9108994,
+        "measurement_end_unix": 1797170404.913029,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:04.737, 585, 5000, 27.06, 37.09, 0, P0",
+          "2026/12/13 14:00:04.860, 585, 5000, 35.60, 37.25, 0, P0"
+        ],
+        "fixture_sha256": "a6e0674fc1301e241c687acf7ffc9e0cd20796a41c59609f3a8215ded78a6117",
+        "a_sha256": "341da75947f7cecf1c9c96f60e8615d6f6d1b27224fcfe664b91bc61975ed789",
+        "w_sha256": "defe5ff69ebd7427a9e353b1251ba7de8a153c38510aeab2b5e066c1813f3fdd",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_w",
+        "phase": 1,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 1048576,
+        "output_sha256": "adb63900730159a7f929f65f254b9b9bd42b4979a19b106d4d71920b86d4536e",
+        "ms": 0.047168001532554626,
+        "samples_ms": [
+          0.0473640002310276,
+          0.04710400104522705,
+          0.04716400057077408,
+          0.04724400117993355,
+          0.047168001532554626
+        ],
+        "spread_pct": 0.5512194228138009,
+        "warmup_s": 0.2001767739999991,
+        "warmup_launches": 4076,
+        "warm_started_unix": 1797170405.03501,
+        "measurement_start_unix": 1797170405.2351866,
+        "measurement_end_unix": 1797170405.23727,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:05.056, 1350, 5000, 29.77, 37.56, 92, P0",
+          "2026/12/13 14:00:05.168, 1350, 5000, 55.75, 38.12, 37, P0"
+        ],
+        "fixture_sha256": "a6e0674fc1301e241c687acf7ffc9e0cd20796a41c59609f3a8215ded78a6117",
+        "a_sha256": "341da75947f7cecf1c9c96f60e8615d6f6d1b27224fcfe664b91bc61975ed789",
+        "w_sha256": "defe5ff69ebd7427a9e353b1251ba7de8a153c38510aeab2b5e066c1813f3fdd",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_w",
+        "phase": 2,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 1048576,
+        "output_sha256": "dcccf293357a0b98a90d0fdc5127b71c78e97fa1190de06751cce0360c7af3e9",
+        "ms": 0.018160000443458557,
+        "samples_ms": [
+          0.01828400045633316,
+          0.01820399984717369,
+          0.018160000443458557,
+          0.0180479995906353,
+          0.018107999116182327
+        ],
+        "spread_pct": 1.2995642066896038,
+        "warmup_s": 0.20005409899999904,
+        "warmup_launches": 10152,
+        "warm_started_unix": 1797170405.3071787,
+        "measurement_start_unix": 1797170405.5072331,
+        "measurement_end_unix": 1797170405.508089,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:05.329, 1575, 5000, 30.19, 38.59, 62, P0",
+          "2026/12/13 14:00:05.442, 1470, 5000, 69.71, 39.25, 62, P0"
+        ],
+        "fixture_sha256": "a6e0674fc1301e241c687acf7ffc9e0cd20796a41c59609f3a8215ded78a6117",
+        "a_sha256": "341da75947f7cecf1c9c96f60e8615d6f6d1b27224fcfe664b91bc61975ed789",
+        "w_sha256": "defe5ff69ebd7427a9e353b1251ba7de8a153c38510aeab2b5e066c1813f3fdd",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_a",
+        "phase": 3,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 1048576,
+        "output_sha256": "6d41e9ec60082271551a6d5ef8507b87a68c5c66d120aaae73df7dfee38e702e",
+        "ms": 0.0183119997382164,
+        "samples_ms": [
+          0.01844399981200695,
+          0.01841999962925911,
+          0.0183119997382164,
+          0.018200000748038292,
+          0.01817999966442585
+        ],
+        "spread_pct": 1.441678415002065,
+        "warmup_s": 0.20008057299999926,
+        "warmup_launches": 10032,
+        "warm_started_unix": 1797170406.081391,
+        "measurement_start_unix": 1797170406.2814713,
+        "measurement_end_unix": 1797170406.2823365,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:06.120, 1515, 5000, 73.48, 38.97, 11, P0",
+          "2026/12/13 14:00:06.242, 1485, 5000, 68.83, 39.38, 11, P0"
+        ],
+        "fixture_sha256": "a6e0674fc1301e241c687acf7ffc9e0cd20796a41c59609f3a8215ded78a6117",
+        "a_sha256": "341da75947f7cecf1c9c96f60e8615d6f6d1b27224fcfe664b91bc61975ed789",
+        "w_sha256": "defe5ff69ebd7427a9e353b1251ba7de8a153c38510aeab2b5e066c1813f3fdd",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_a",
+        "phase": 4,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 1048576,
+        "output_sha256": "2d8fbf0d3b46ea88cfce00dd0ea31faed8c4925e29b5b943e8314c829f2aa3c2",
+        "ms": 0.04163200035691261,
+        "samples_ms": [
+          0.041728001087903976,
+          0.04170000180602074,
+          0.04150399938225746,
+          0.04163200035691261,
+          0.04162399843335152
+        ],
+        "spread_pct": 0.5380517479970703,
+        "warmup_s": 0.20012775600000055,
+        "warmup_launches": 4576,
+        "warm_started_unix": 1797170406.4067786,
+        "measurement_start_unix": 1797170406.606906,
+        "measurement_end_unix": 1797170406.608752,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:06.438, 1590, 5000, 37.63, 39.00, 72, P0",
+          "2026/12/13 14:00:06.550, 1560, 5000, 69.22, 39.44, 48, P0"
+        ],
+        "fixture_sha256": "a6e0674fc1301e241c687acf7ffc9e0cd20796a41c59609f3a8215ded78a6117",
+        "a_sha256": "341da75947f7cecf1c9c96f60e8615d6f6d1b27224fcfe664b91bc61975ed789",
+        "w_sha256": "defe5ff69ebd7427a9e353b1251ba7de8a153c38510aeab2b5e066c1813f3fdd",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "quantize_w",
+        "phase": 5,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 1048576,
+        "output_sha256": "adb63900730159a7f929f65f254b9b9bd42b4979a19b106d4d71920b86d4536e",
+        "ms": 0.04142000153660774,
+        "samples_ms": [
+          0.04148799926042557,
+          0.041471999138593674,
+          0.04134399816393852,
+          0.04142000153660774,
+          0.04129999876022339
+        ],
+        "spread_pct": 0.45388820190173274,
+        "warmup_s": 0.20015308100000162,
+        "warmup_launches": 4600,
+        "warm_started_unix": 1797170406.6790228,
+        "measurement_start_unix": 1797170406.8791761,
+        "measurement_end_unix": 1797170406.8810074,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:06.710, 1590, 5000, 69.00, 39.31, 60, P0",
+          "2026/12/13 14:00:06.823, 1560, 5000, 69.82, 39.72, 60, P0"
+        ],
+        "fixture_sha256": "a6e0674fc1301e241c687acf7ffc9e0cd20796a41c59609f3a8215ded78a6117",
+        "a_sha256": "341da75947f7cecf1c9c96f60e8615d6f6d1b27224fcfe664b91bc61975ed789",
+        "w_sha256": "defe5ff69ebd7427a9e353b1251ba7de8a153c38510aeab2b5e066c1813f3fdd",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_w",
+        "phase": 6,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 1048576,
+        "output_sha256": "dcccf293357a0b98a90d0fdc5127b71c78e97fa1190de06751cce0360c7af3e9",
+        "ms": 0.018324000760912895,
+        "samples_ms": [
+          0.01860800012946129,
+          0.018216000869870186,
+          0.018376000225543976,
+          0.018324000760912895,
+          0.018147999420762062
+        ],
+        "spread_pct": 2.5103726784407168,
+        "warmup_s": 0.20006651100000106,
+        "warmup_launches": 10072,
+        "warm_started_unix": 1797170407.0017765,
+        "measurement_start_unix": 1797170407.2018428,
+        "measurement_end_unix": 1797170407.202709,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:07.022, 1590, 5000, 59.72, 39.59, 77, P0",
+          "2026/12/13 14:00:07.134, 1470, 5000, 68.96, 40.03, 47, P0"
+        ],
+        "fixture_sha256": "a6e0674fc1301e241c687acf7ffc9e0cd20796a41c59609f3a8215ded78a6117",
+        "a_sha256": "341da75947f7cecf1c9c96f60e8615d6f6d1b27224fcfe664b91bc61975ed789",
+        "w_sha256": "defe5ff69ebd7427a9e353b1251ba7de8a153c38510aeab2b5e066c1813f3fdd",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      },
+      {
+        "name": "dequantize_a",
+        "phase": 7,
+        "shape": [
+          256,
+          256,
+          4096
+        ],
+        "full_correct": true,
+        "checked_elements": 1048576,
+        "output_sha256": "6d41e9ec60082271551a6d5ef8507b87a68c5c66d120aaae73df7dfee38e702e",
+        "ms": 0.018160000443458557,
+        "samples_ms": [
+          0.0184480007737875,
+          0.018187999725341797,
+          0.01815200038254261,
+          0.018147999420762062,
+          0.018160000443458557
+        ],
+        "spread_pct": 1.651989789094418,
+        "warmup_s": 0.20005681900000027,
+        "warmup_launches": 10044,
+        "warm_started_unix": 1797170407.7778537,
+        "measurement_start_unix": 1797170407.9779038,
+        "measurement_end_unix": 1797170407.9787586,
+        "telemetry_fields": [
+          "timestamp",
+          "clocks.sm",
+          "clocks.mem",
+          "power.draw",
+          "temperature.gpu",
+          "utilization.gpu",
+          "pstate"
+        ],
+        "in_window_telemetry": [
+          "2026/12/13 14:00:07.824, 1545, 5000, 75.61, 39.53, 0, P0",
+          "2026/12/13 14:00:07.941, 1470, 5000, 68.81, 39.91, 59, P0"
+        ],
+        "fixture_sha256": "a6e0674fc1301e241c687acf7ffc9e0cd20796a41c59609f3a8215ded78a6117",
+        "a_sha256": "341da75947f7cecf1c9c96f60e8615d6f6d1b27224fcfe664b91bc61975ed789",
+        "w_sha256": "defe5ff69ebd7427a9e353b1251ba7de8a153c38510aeab2b5e066c1813f3fdd",
+        "cubin_sha256": "3808ba687bd3fb8245cbf9504da8e6cff29ba068da4cf33abb26d14eb602c5b3",
+        "gpu_shape": [
+          256,
+          256,
+          4096
+        ],
+        "group_size": 64
+      }
+    ]
+  }
+]

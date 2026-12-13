@@ -1,0 +1,22 @@
+{
+  "run_id": "M11-20261213-07",
+  "exit_code": 1,
+  "status": "incomplete",
+  "app_id": "ap-dJyTFnEBb3mtfzHK8bxkRD",
+  "release_verified": true,
+  "account_empty": true,
+  "expected_tracks": [
+    "w4a16"
+  ],
+  "returned_tracks": [
+    "w4a16"
+  ],
+  "rows": 0,
+  "correct_rows": 0,
+  "full_correct_rows": 0,
+  "results_file": "results.json",
+  "results_sha256": "5c0b497494052955ee1b3e83fa47b28dfe2439fc83c7ba3bd6f9d89d13a2601a",
+  "git_revision": "eaec940449f0b62e2048a0fe0bebd0e0006530dc",
+  "estimated_resource_cost": 0.0188195,
+  "actual_billed_cost": null
+}

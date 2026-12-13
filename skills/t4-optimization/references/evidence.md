@@ -95,3 +95,8 @@
 [M09 native memory and LDSM evidence](modal-m09.md) is scoped to mechanism screening; keep separate from model and Kaggle results.
 
 [M10 Attention and Split-KV](modal-m10.md): 142 full-output rows, two successful native Modal runs and one canceled dispatch attempt; all released.
+
+
+## Modal M11 — SM75 INT4 / W4A16 / W4A4 (2026-12-13)
+
+See [modal-m11.md](modal-m11.md) for fixed upstream commits, CUDA 12.4.1 compile/SASS evidence, all timing tables, full-output checks, run history and decisions. Final four-lane batch M11-09 produced 84/84 full-correct rows across four independent T4 workers. App stopped; owned and account-wide containers empty. The process exit code was 1 solely because the entrypoint incorrectly required sampled_correct for packing rows that return full_correct; the shared result contract has been unified with record_run.valid_row. This is mechanism-level synthetic evidence only; no production model, quality or end-to-end throughput claim.

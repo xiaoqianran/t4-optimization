@@ -9,7 +9,7 @@ SM75/Turing 专项研究：从上游源码与硬件机制出发，单卡同机�
 - native_lab.py / sm75_lab.py / memory_lab.py: 原生 CUDA Driver API、PTX、cuBLAS，机制实验不依赖 PyTorch。
 - attention_lab.py / kernels/attention.cu / kernels/attention_ref.cpp: 原生 SM75 Attention 与独立 CPU 双精度参考。
 - int4_lab.py / kernels/int4.cu / kernels/int4_ref.cpp: SM75 INT4、W4A16、W4A4 与 SVDQuant 低秩分支实验。
-- native_modal.py: 共享 native suite 调度入口；M07–M10 复用。
+- native_modal.py: 共享 native suite 调度入口；M07–M11 复用，M11 四条独立轨道并行。
 - record_run.py: 结果与释放核验，自动生成 closeout.json。
 - run_modal.sh: 运行时限、App ID 捕获及独立停止核验。
 - skills/t4-optimization/: 已有 Skill 快照。
@@ -22,27 +22,27 @@ python -m unittest discover -s skills/t4-optimization/scripts -p "test_*.py"
 python -m py_compile t4lab.py modal_lab.py lab_config.py
 bash -n run_modal.sh
 # 经授权且确认资源状态、价格后：
-bash run_modal.sh M07-001 0.25 160
+bash run_modal.sh M07-001 0 160
 # 已验证原生 CUDA 镜像的两路轻量实验：
-bash run_modal.sh M07-native 0.04 65 native_modal.py m07
+bash run_modal.sh M07-native 0 65 native_modal.py m07
 # M08 五路原生实验：
-bash run_modal.sh M08-NEW 0.25 105 native_modal.py m08
+bash run_modal.sh M08-NEW 0 105 native_modal.py m08
 # 热态 MMA 与动态转置：
-bash run_modal.sh M08-HOT-NEW 0.15 105 native_modal.py m08h
+bash run_modal.sh M08-HOT-NEW 0 105 native_modal.py m08h
 # M09 bank, transpose, ldmatrix:
-bash run_modal.sh M09-NEW 0.15 120 native_modal.py m09
+bash run_modal.sh M09-NEW 0 120 native_modal.py m09
 # M09 完整计算链（CPU 端 ptxas/cuobjdump 门禁）：
-bash run_modal.sh M09-CHAIN-NEW 0.15 120 native_modal.py m09c
+bash run_modal.sh M09-CHAIN-NEW 0 120 native_modal.py m09c
 # M10 Attention baseline / register MMA refinement:
-bash run_modal.sh M10-NEW 0.15 150 native_modal.py m10
-bash run_modal.sh M10-REFINE-NEW 0.14 150 native_modal.py m10r
+bash run_modal.sh M10-NEW 0 150 native_modal.py m10
+bash run_modal.sh M10-REFINE-NEW 0 150 native_modal.py m10r
 # M11 INT4 / W4A16 / W4A4 / SVDQuant:
-bash run_modal.sh M11-20261213-01 0.25 160 native_modal.py m11
+bash run_modal.sh M11-20261213-NEW 0 160 native_modal.py m11
 # Kaggle 单张 T4:
 python t4lab.py --track memory
 ```
 
-微基准不能代替完整模型验收。原生 INT4、生产 paged KV 等尚需独立验证。费用为估算而非硬上限；实验后核实 App 停止与容器为零。
+微基准不能代替完整模型验收。原生 INT4/W4A16/W4A4 已有 M11 机制微基准，但真实模型质量和端到端收益仍需独立验证；生产 paged KV 仍需独立验证。项目执行优先缩短 wall-clock time，而非默认压低 GPU 花费。run_modal.sh 的预算参数为 0 时不启用估算费用门槛；仍记录费用估算、限制单次运行时长和并发数并禁止无界重试。正数才启用单次估算费用门槛。实验后必须核实 App 停止与账户容器为零。
 
 ## 研究边界
 

@@ -13,7 +13,7 @@ Single shared decision ledger across backends. This is a catalog of evidence and
 | AsyncLLM bounded shared admission | Qualified for tested continuous workloads; not an operator, kept as engine acceptance evidence | scheduling.md; hot-baseline.md |
 | FlashInfer SM75 | Prior 0.7.3 build failed; investigate exact incompatibility before retry | research-roadmap.md |
 | FlashAttention-Turing / SageAttention-Turing | Unqualified research candidates | research-roadmap.md |
-| INT4/W4A16, AWQ/GPTQ/Marlin | Unqualified for current model; verify actual SM75 kernels and quality | research-roadmap.md |
+| INT4/W4A16, AWQ/GPTQ/Marlin | Model path remains unqualified; CUTLASS/Nunchaku source audit and T4 W4A16/W4A4 mechanism microbench now have full-output evidence. Marlin inspected kernel is Ampere-specific. | modal-m11.md; research-roadmap.md |
 | KernelBench / KernelAgent / Helion | Research tooling, not installed or qualified by this record | research-roadmap.md |
 
 ## New Modal screening candidates (not engine-qualified)
@@ -52,3 +52,13 @@ For a new candidate follow the narrowest applicable gates in SKILL.md. Use `scri
 - M10-online-WMMA: numeric-pass, all nine prefill shapes slower than cuBLAS.
 - M10-register-MMA: numeric-pass; D64 Q=K2048 1.32x materialized, D96/D128 not qualified; long repeat and actual dispatch open.
 - M10-Split32: 16K H8/G2 decode 2.43–2.62x same-card materialized, Split64 marginal; not production KV/engine-qualified. See [modal-m10](modal-m10.md).
+
+
+## Modal M11 low-bit mechanism candidates (microbench only)
+
+| Candidate | Status and decision | Evidence |
+|---|---|---|
+| SM75 W4A16 fused dequant + MMA | 24/24 full-output checks; faster only at M16 in tested shapes; materially slower at M64/M256; do not promote | modal-m11.md; runs/M11-20261213-08 and -09 |
+| SM75 W4A4 group64 INT4 MMA | 12/12 full-output checks; activation quantization overhead measured; M256 timing noisy; no stable speedup claim | modal-m11.md; runs/M11-20261213-09 |
+| Group64 INT4 pack / dequant | 24/24 byte-exact checks; stage timings archived; correctness candidate, not model qualification | modal-m11.md; runs/M11-20261213-09 |
+| Rank-32 low-rank compensation | 24/24 full-output checks; simple fused Down path loses at M64/M256; retain as rejected prototype | modal-m11.md; runs/M11-20261213-09 |
