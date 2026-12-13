@@ -30,6 +30,7 @@ class Int4Test(unittest.TestCase):
     def test_binary_artifact_normalization(self):
         self.assertEqual(as_bytes([0,1,255]),bytes([0,1,255]))
         self.assertEqual(as_bytes(bytearray([1,2])),bytes([1,2]))
+        self.assertEqual(as_bytes(base64.b64encode(bytes([2,3])).decode()),bytes([2,3]))
         with self.assertRaises(TypeError):as_bytes({"not":"binary"})
 
     def test_full_compare_gate(self):

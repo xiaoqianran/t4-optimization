@@ -29,6 +29,7 @@ def as_bytes(value):
     if isinstance(value,bytes):return value
     if isinstance(value,(bytearray,memoryview)):return bytes(value)
     if isinstance(value,list):return bytes(value)
+    if isinstance(value,str):return base64.b64decode(value,validate=True)
     raise TypeError(f"expected binary artifact, got {type(value).__name__}")
 
 def cpu_preflight(source,ref_source):
@@ -61,8 +62,11 @@ def cpu_preflight(source,ref_source):
                     ref16_sha256=SHA(fixture["ref16"]),ref44_sha256=SHA(fixture["ref44"]),
                     refdown_sha256=SHA(fixture["refdown"]),refsvd_sha256=SHA(fixture["refsvd"]),
                     fixture_bytes=len(raw)))
-        return dict(cubin=binary,cubin_sha256=SHA(binary),source_sha256=SHA(source.encode()),
-                    reference_binary=exe.read_bytes(),reference_binary_sha256=SHA(exe.read_bytes()),
+        reference_binary=exe.read_bytes()
+        return dict(cubin_b64=base64.b64encode(binary).decode("ascii"),cubin_sha256=SHA(binary),
+                    source_sha256=SHA(source.encode()),
+                    reference_binary_b64=base64.b64encode(reference_binary).decode("ascii"),
+                    reference_binary_sha256=SHA(reference_binary),
                     nvcc_version=subprocess.check_output([nvcc,"--version"],text=True).strip(),
                     static_sass_counts=counts,compile_log=r.stderr[-9000:],records=records)
 
