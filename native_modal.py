@@ -23,7 +23,7 @@ def preflight(suite,source=None,ref_source=None):
     if suite in ("m10","m10r"):
         from attention_lab import cpu_preflight
         result["attention_cuda"]=cpu_preflight(source,ref_source)
-    if suite=="m11":
+    if suite in ("m11","m11d"):
         from int4_lab import cpu_preflight
         result["int4_cuda"]=cpu_preflight(source,ref_source)
     return result
@@ -64,7 +64,7 @@ def main(run_id:str,budget:float=.25,suite:str="m07"):
         if suite in ("m10","m10r"):
             source=Path("kernels/attention.cu").read_text()
             ref_source=Path("kernels/attention_ref.cpp").read_text()
-        if suite=="m11":
+        if suite in ("m11","m11d"):
             source=Path("kernels/int4.cu").read_text()
             ref_source=Path("kernels/int4_ref.cpp").read_text()
         info=preflight.remote(suite,source,ref_source)
@@ -78,7 +78,7 @@ def main(run_id:str,budget:float=.25,suite:str="m07"):
             records=info["attention_cuda"].pop("references")
             atomic(root/"references.json",records)
             print("CPU_REFERENCES_READY",sum(map(len,records.values())),"cubin_bytes",len(cubin),"reference_exe_bytes",len(reference_binary),flush=True)
-        if suite=="m11":
+        if suite in ("m11","m11d"):
             cubin=info["int4_cuda"].pop("cubin")
             reference_binary=info["int4_cuda"].pop("reference_binary")
             cubin=bytes(cubin) if isinstance(cubin,list) else cubin
