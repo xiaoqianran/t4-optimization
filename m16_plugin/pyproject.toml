@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "t4-cublas-dispatch"
+version = "0.1.0"
+
+[project.entry-points."vllm.general_plugins"]
+t4_cublas_dispatch = "t4_cublas_dispatch:register"
