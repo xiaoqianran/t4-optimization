@@ -166,3 +166,19 @@ extern "C" __global__ void __launch_bounds__(256) epilogue_scale_tiled(
         *reinterpret_cast<half2*>(out + (i0 + i) * n + j0 + j) = v;
     }
 }
+
+// Row-major int32 C -> fp16 scaled (for CUTLASS candidate output).
+extern "C" __global__ void __launch_bounds__(256) epilogue_scale_rowmajor(
+    const int* __restrict__ c, const float* __restrict__ row_scale,
+    const float* __restrict__ col_scale, half* __restrict__ out,
+    int m, int n) {
+    int i = blockIdx.y;
+    float rs = row_scale[i];
+    for (int j = (blockIdx.x * blockDim.x + threadIdx.x) * 2; j < n;
+         j += gridDim.x * blockDim.x * 2) {
+        half2 v;
+        v.x = __float2half_rn(float(c[i * n + j]) * (rs * col_scale[j]));
+        v.y = __float2half_rn(float(c[i * n + j + 1]) * (rs * col_scale[j + 1]));
+        *reinterpret_cast<half2*>(out + i * n + j) = v;
+    }
+}

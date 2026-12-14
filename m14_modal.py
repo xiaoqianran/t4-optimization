@@ -40,9 +40,9 @@ image = modal.Image.from_id(image_id).add_local_python_source(
 
 
 @app.function(image=image, cpu=2, memory=4096, max_containers=1, min_containers=0,
-              scaledown_window=5, retries=0, timeout=120, startup_timeout=60,
+              scaledown_window=5, retries=0, timeout=900, startup_timeout=60,
               single_use_containers=True)
-def preflight(source):
+def preflight(source, cutlass_source):
     import shutil
     import subprocess
     import tempfile
@@ -73,7 +73,37 @@ def preflight(source):
             match = re.search(r"Used (\d+) registers", line)
             if match:
                 registers[current] = int(match.group(1))
+        # CUTLASS candidate library: pinned tag tarball, hash recorded.
+        cutlass = {"available": False}
+        try:
+            import tarfile
+            import urllib.request
+
+            url = "https://github.com/NVIDIA/cutlass/archive/refs/tags/v3.5.1.tar.gz"
+            tarball = Path(tmp) / "cutlass.tar.gz"
+            urllib.request.urlretrieve(url, tarball)
+            digest = hashlib.sha256(tarball.read_bytes()).hexdigest()
+            with tarfile.open(tarball) as tf:
+                tf.extractall(tmp, filter="data")
+            include = Path(tmp) / "cutlass-3.5.1" / "include"
+            csrc = Path(tmp) / "m14_cutlass.cu"
+            csrc.write_text(cutlass_source)
+            so = Path(tmp) / "m14_cutlass.so"
+            cmd = [nvcc, "-shared", "-arch=sm_75", "-O3", "-std=c++17",
+                   "-Xptxas=-v", f"-I{include}", str(csrc), "-o", str(so)]
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+            if r.returncode:
+                raise RuntimeError("cutlass nvcc: " + r.stderr[-4000:])
+            cutlass = {
+                "available": True,
+                "tarball_sha256": digest,
+                "so_b64": base64.b64encode(so.read_bytes()).decode("ascii"),
+                "compile_log_tail": r.stderr[-3000:],
+            }
+        except Exception as exc:
+            cutlass = {"available": False, "error": f"{type(exc).__name__}: {exc}"[:2000]}
         return {
+            "cutlass": cutlass,
             "python_import": True,
             "gpu_allocated": False,
             "cubin_b64": base64.b64encode(binary).decode("ascii"),
@@ -123,7 +153,7 @@ def main(run_id: str, budget: float = 0.0):
         "gpu_count": LANES,
         "parallel": "track A cuBLAS+epilogue x4 lanes, track B small-tile GEMM x4 lanes, simultaneous",
         "source_sha256": source_hashes([
-            "m14_modal.py", "m14_lab.py", "kernels/m14.cu", "harness.py",
+            "m14_modal.py", "m14_lab.py", "kernels/m14.cu", "kernels/m14_cutlass.cu", "harness.py",
             "lab_config.py", "native_lab.py", "sm75_lab.py",
             "m13_cublas_lab.py", "run_modal.sh", "record_run.py",
         ]),
@@ -133,8 +163,10 @@ def main(run_id: str, budget: float = 0.0):
     set_stage(state, "intent", "pass")
     results = []
     try:
-        info = preflight.remote(Path("kernels/m14.cu").read_text())
+        info = preflight.remote(Path("kernels/m14.cu").read_text(), Path("kernels/m14_cutlass.cu").read_text())
         public = {k: v for k, v in info.items() if k != "cubin_b64"}
+        if isinstance(public.get("cutlass"), dict):
+            public["cutlass"] = {k: v for k, v in public["cutlass"].items() if k != "so_b64"}
         atomic_json(root / "preflight.json", public)
         if not info.get("python_import") or info.get("gpu_allocated"):
             raise RuntimeError(f"CPU preflight failed: {public}")
@@ -143,7 +175,8 @@ def main(run_id: str, budget: float = 0.0):
         payloads = (
             [{"kind": "A", "lane": i, "cubin_b64": info["cubin_b64"]}
              for i in range(LANES_PER_TRACK)]
-            + [{"kind": "B", "lane": i, "cubin_b64": info["cubin_b64"]}
+            + [{"kind": "B", "lane": i, "cubin_b64": info["cubin_b64"],
+                "cutlass_so_b64": info.get("cutlass", {}).get("so_b64")}
                for i in range(LANES_PER_TRACK)]
         )
         for result in probe.map(payloads, order_outputs=False, return_exceptions=True):

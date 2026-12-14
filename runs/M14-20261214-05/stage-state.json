@@ -1,0 +1,51 @@
+{
+  "run_id": "M14-20261214-05",
+  "started_unix": 1797245153.1581442,
+  "stages": {
+    "intent": {
+      "status": "pass",
+      "unix": 1797245153.1635344
+    },
+    "preflight": {
+      "status": "pass",
+      "unix": 1797245160.4017885,
+      "detail": {
+        "python_import": true,
+        "gpu_allocated": false,
+        "cubin_sha256": "97c698d039ab697d67f0b43fb5645e94337050c3d791ca47764b4b47d2cc1a79",
+        "source_sha256": "fb06edd4ab6fa94ad615c3507e003cf53bae7bde729e11db1be7b716cc2a0411",
+        "sass_counts": {
+          "IMMA": 224,
+          "HMMA": 0,
+          "LDSM": 60
+        },
+        "registers_per_thread": {
+          "epilogue_scale_tiled": 34,
+          "gemm_32x64": 69,
+          "gemm_64x128": 80,
+          "gemm_128x64": 80,
+          "gemm_64x64": 79,
+          "epilogue_scale_colmajor": 16
+        },
+        "compile_log_tail": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'epilogue_scale_tiled' for 'sm_75'\nptxas info    : Function properties for epilogue_scale_tiled\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 34 registers, 4160 bytes smem, 392 bytes cmem[0]\nptxas info    : Compiling entry function 'gemm_32x64' for 'sm_75'\nptxas info    : Function properties for gemm_32x64\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 69 registers, 15360 bytes smem, 404 bytes cmem[0]\nptxas info    : Compiling entry function 'gemm_64x128' for 'sm_75'\nptxas info    : Function properties for gemm_64x128\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 80 registers, 32768 bytes smem, 404 bytes cmem[0]\nptxas info    : Compiling entry function 'gemm_128x64' for 'sm_75'\nptxas info    : Function properties for gemm_128x64\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 80 registers, 32768 bytes smem, 404 bytes cmem[0]\nptxas info    : Compiling entry function 'gemm_64x64' for 'sm_75'\nptxas info    : Function properties for gemm_64x64\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 79 registers, 20480 bytes smem, 404 bytes cmem[0]\nptxas info    : Compiling entry function 'epilogue_scale_colmajor' for 'sm_75'\nptxas info    : Function properties for epilogue_scale_colmajor\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 16 registers, 392 bytes cmem[0]\n"
+      }
+    },
+    "execute": {
+      "status": "pass",
+      "unix": 1797245218.924455
+    },
+    "archive": {
+      "status": "pass",
+      "unix": 1797245218.9279253
+    },
+    "analyze": {
+      "status": "pending"
+    },
+    "release": {
+      "status": "pending"
+    },
+    "closeout": {
+      "status": "pending"
+    }
+  }
+}

@@ -68,9 +68,9 @@ def measure(d, fn, target_ms=50.0, samples=7, warm_s=0.3):
     return measure_adaptive(d, fn, target_ms=target_ms, samples=samples, warm_s=warm_s)
 
 
-def launch(d, fn, grid_x, grid_y, threads, args):
+def launch(d, fn, grid_x, grid_y, threads, args, stream=None):
     params = (P * len(args))(*(C.cast(C.byref(x), P) for x in args))
-    d.launch(fn, grid_x, grid_y, 1, threads, 1, 1, 0, None, params, None)
+    d.launch(fn, grid_x, grid_y, 1, threads, 1, 1, 0, stream, params, None)
 
 
 def run_track_a(d, fs, lane):
@@ -121,6 +121,44 @@ def run_track_a(d, fs, lane):
                     gemm_fn()
                     epilogue_tiled_fn()
 
+                # Pipelined: split N into 4 chunks over 2 streams so the
+                # epilogue of chunk i overlaps the GEMM of chunk i+1.
+                cuda = C.CDLL("libcuda.so.1")
+                stream_create = bind(cuda, "cuStreamCreate", [C.POINTER(P), C.c_uint])
+                stream_sync = bind(cuda, "cuStreamSynchronize", [P])
+                stream_destroy = bind(cuda, "cuStreamDestroy_v2", [P])
+                set_stream = bind(lib, "cublasSetStream_v2", [P, P])
+                streams = []
+                for _ in range(2):
+                    st = P()
+                    stream_create(C.byref(st), 0)
+                    streams.append(st)
+                handles = []
+                for _ in range(2):
+                    hh = P()
+                    create(C.byref(hh))
+                    bind(lib, "cublasSetWorkspace_v2", [P, P, C.c_size_t])(
+                        hh, P(workspace), 128 * 1024 * 1024)
+                    handles.append(hh)
+
+                def composite_pipelined_fn():
+                    chunks = 4
+                    cn = n // chunks
+                    for ci in range(chunks):
+                        st = streams[ci % 2]
+                        hh = handles[ci % 2]
+                        set_stream(hh, st)
+                        gemm(hh, 1, 0, m, cn, k, C.byref(alpha), P(a_ptr), 3, k,
+                             P(b_ptr + ci * cn * k), 3, k, C.byref(beta),
+                             P(c_ptr + ci * cn * m * 4), 10, m, 72, 99)
+                        launch(d, fs["epilogue_scale_tiled"],
+                               (m + 63) // 64, (cn + 15) // 16, 256,
+                               [U64(c_ptr + ci * cn * m * 4), U64(rs_ptr),
+                                U64(cs_ptr + ci * cn * 4), U64(out_ptr + ci * cn * 2),
+                                U32(m), U32(n)], stream=st)
+                    for st in streams:
+                        stream_sync(st)
+
                 composite_tiled_fn()
                 d.sync()
                 checked = check_output(d, out_ptr, m, k, n)
@@ -128,7 +166,8 @@ def run_track_a(d, fs, lane):
                                  ("epilogue_only", epilogue_fn),
                                  ("epilogue_tiled_only", epilogue_tiled_fn),
                                  ("cublas_plus_epilogue", composite_fn),
-                                 ("cublas_plus_epilogue_tiled", composite_tiled_fn)):
+                                 ("cublas_plus_epilogue_tiled", composite_tiled_fn),
+                                 ("cublas_plus_epilogue_pipelined", composite_pipelined_fn)):
                     r = measure(d, fn)
                     tops = 2 * m * n * k / (r["ms"] * 1e9)
                     trace = TRACE_TOPS.get((m, k, n))
@@ -149,13 +188,31 @@ def run_track_a(d, fs, lane):
     return rows
 
 
-def run_track_b(d, fs, lane):
+CUTLASS_CANDIDATES = ("cutlass_64x64", "cutlass_128x64", "cutlass_64x128", "cutlass_128x128")
+
+
+def run_track_b(d, fs, lane, cutlass_so_b64=None):
     """Small-tile WMMA INT8 GEMM candidates with fused scaling epilogue."""
     rows = []
     errors = []
+    cutlass_lib = None
+    if cutlass_so_b64:
+        import os
+        import tempfile
+
+        fd, path = tempfile.mkstemp(suffix=".so")
+        with os.fdopen(fd, "wb") as f:
+            f.write(base64.b64decode(cutlass_so_b64, validate=True))
+        cutlass_lib = C.CDLL(path)
+        for name in CUTLASS_CANDIDATES:
+            fn = getattr(cutlass_lib, name)
+            fn.argtypes = [P, P, P, I, I, I, P, C.c_size_t, P]
+            fn.restype = I
     for m, k, n in SHAPES:
         validate_gemm_shape(m, k, n)
         a_ptr, b_ptr, out_ptr = d.mem(m * k), d.mem(k * n), d.mem(m * n * 2)
+        c_ptr = d.mem(m * n * 4)
+        ws_ptr = d.mem(16 * 1024 * 1024)
         rs_ptr, cs_ptr = d.mem(m * 4), d.mem(n * 4)
         try:
             upload(d, a_ptr, a_bytes(m, k, 1))
@@ -190,8 +247,40 @@ def run_track_b(d, fs, lane):
                 except Exception as exc:
                     errors.append({"lane": lane, "shape": [m, k, n], "variant": name,
                                    "error": f"{type(exc).__name__}: {exc}"})
+            if cutlass_lib is not None:
+                for name in CUTLASS_CANDIDATES:
+                    try:
+                        lib_fn = getattr(cutlass_lib, name)
+
+                        def cutlass_fn(lib_fn=lib_fn):
+                            rc = lib_fn(P(a_ptr), P(b_ptr), P(c_ptr), m, n, k,
+                                        P(ws_ptr), 16 * 1024 * 1024, None)
+                            if rc:
+                                raise RuntimeError(f"cutlass status={rc}")
+                            launch(d, fs["epilogue_scale_rowmajor"],
+                                   (n + 511) // 512, m, 256,
+                                   [U64(c_ptr), U64(rs_ptr), U64(cs_ptr),
+                                    U64(out_ptr), U32(m), U32(n)])
+
+                        cutlass_fn()
+                        d.sync()
+                        checked = check_output(d, out_ptr, m, k, n)
+                        r = measure(d, cutlass_fn)
+                        tops = 2 * m * n * k / (r["ms"] * 1e9)
+                        trace = TRACE_TOPS.get((m, k, n))
+                        rows.append({
+                            "lane": lane, "track_kind": "B", "variant": name + "+epilogue",
+                            "shape": [m, k, n], "sampled_correct": True,
+                            "checked_elements": checked, "tops": tops,
+                            "trace_cutlass_tops": trace,
+                            "ratio_vs_trace": tops / trace if trace else None,
+                            "clock_after": sm_clock_mhz(), **r,
+                        })
+                    except Exception as exc:
+                        errors.append({"lane": lane, "shape": [m, k, n], "variant": name,
+                                       "error": f"{type(exc).__name__}: {exc}"})
         finally:
-            for ptr in (a_ptr, b_ptr, out_ptr, rs_ptr, cs_ptr):
+            for ptr in (a_ptr, b_ptr, out_ptr, rs_ptr, cs_ptr, c_ptr, ws_ptr):
                 d.free(ptr)
     return rows, errors
 
@@ -203,12 +292,12 @@ def run_lane(payload):
     d = Driver()
     started = time.time()
     try:
-        names = ["epilogue_scale_colmajor", "epilogue_scale_tiled", *CANDIDATES]
+        names = ["epilogue_scale_colmajor", "epilogue_scale_tiled", "epilogue_scale_rowmajor", *CANDIDATES]
         with module(d, cubin, names) as fs:
             if kind == "A":
                 rows, errors = run_track_a(d, fs, lane), []
             else:
-                rows, errors = run_track_b(d, fs, lane)
+                rows, errors = run_track_b(d, fs, lane, payload.get("cutlass_so_b64"))
     finally:
         d.close()
     return {
