@@ -27,7 +27,7 @@ static int run_gemm(int8_t* a, int8_t* b, int32_t* c, int m, int n, int k,
     typename Gemm::Arguments args(
         split_k > 1 ? cutlass::gemm::GemmUniversalMode::kGemmSplitKParallel
                     : cutlass::gemm::GemmUniversalMode::kGemm,
-        {m, n, k}, split_k, {1.0f, 0.0f},
+        {m, n, k}, split_k, {1.0f, split_k > 1 ? 1.0f : 0.0f},
         a, b, c, c, 0, 0, 0, 0, k, k, n, n);
     Gemm op;
     if (op.get_workspace_size(args) > workspace_bytes) return -1;

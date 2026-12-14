@@ -17,10 +17,9 @@ from m13_cublas_lab import a_bytes, b_bytes, col_value, row_value, sample_positi
 from native_lab import Driver, I, P, U32, U64, bind
 from sm75_lab import module, upload
 
-SHAPES = (
-    (608, 2048, 12288), (608, 6144, 2048), (608, 2048, 3072),
-    (608, 2048, 2048), (542, 2048, 12288), (1024, 2048, 12288),
-)
+SHAPES = tuple(
+    (m, 2048, 12288) for m in (512, 544, 576, 608, 640, 672, 704, 768, 896, 1024)
+) + ((608, 6144, 2048), (542, 2048, 12288))
 TRACE_TOPS = {shape: 32.86 for shape in SHAPES}
 CANDIDATES = {
     "gemm_32x64": (32, 64, 128),
@@ -250,6 +249,7 @@ def run_track_b(d, fs, lane, cutlass_libraries=None):
 
                         def cutlass_fn(lib_fn=lib_fn):
                             if isinstance(lib_fn, tuple):
+                                upload(d, c_ptr, bytes(m * n * 4))
                                 lib, slices = lib_fn
                                 rc = lib.cutlass_candidate_splitk(
                                     P(a_ptr), P(b_ptr), P(c_ptr), m, n, k,
