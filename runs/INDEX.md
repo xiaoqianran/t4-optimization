@@ -77,3 +77,13 @@ See the immutable source hashes, SASS evidence, timing tables, conclusions and l
 |---|---|---|---|
 | [M13-20261214-01](M13-20261214-01/closeout.json) | cuBLAS INT8 exact shapes, 4 parallel T4 lanes | All lanes failed cublasGemmEx status=15 on first shape (missing cuBLAS workspace); no performance rows. | App stopped; account containers empty; release verified |
 | [M13-20261214-02](M13-20261214-02/SUMMARY.md) | cuBLAS INT8 exact shapes, 4 parallel T4 lanes, 15 shapes x 3 variants | TN algo99 aggregate median 48.08 TOPS vs CUTLASS trace 32.86 (1.46x) at M=8192 shapes; cuBLAS cliff to ~16 TOPS at M=4714/692 where CUTLASS is ~2x faster. Occupancy hypothesis survives for large M. | App stopped; account containers empty; release_verified=true; 164/164 sampled-correct rows |
+
+## M14 — parallel composite vs candidate tracks (8 T4 lanes)
+
+| Run ID | Experiment | Result | Resource |
+|---|---|---|---|
+| M14-20261214-01/02/04 | CPU preflight compile failures | Template __global__/launch_bounds/union-lambda errors caught before GPU allocation | No GPU allocated; release verified |
+| [M14-20261214-03](M14-20261214-03/closeout.json) | A cuBLAS+epilogue v1, B WMMA small-tile v1 | A composite only wins K=6144 (stride-n epilogue); B 15-19 TOPS | Release verified; 136/136 rows |
+| [M14-20261214-05](M14-20261214-05/closeout.json) | A tiled epilogue v2, B BK64 double-buffer v2 | A composite 1.09-1.32x CUTLASS at M=8192; B best 23.7 TOPS | Release verified; 184/184 rows |
+| [M14-20261214-06](M14-20261214-06/closeout.json) | A N-chunk pipeline, B CUTLASS sweep attempt | Pipeline no gain; CUTLASS layout combo unsupported, B fell back to WMMA | Release verified; 208/208 rows |
+| [M14-20261214-07](M14-20261214-07/SUMMARY.md) | Replication of v2/v3 matrix | A sequential tiled composite 1.10-1.34x CUTLASS at M=8192 confirmed | Release verified; 208/208 rows |

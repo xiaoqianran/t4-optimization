@@ -35,11 +35,12 @@
 
 ## 下一步（按优先级）
 
-1. **cuBLAS 判别已完成**（M13-20261214-02）：TN 聚合中位 48.08 TOPS
-   vs CUTLASS 32.86，占用率假设对大 M 成立；但 cuBLAS 在 M=4714/692
-   悬崖到约 16 TOPS，CUTLASS 反快 2×。下一步二选一：大 M 小 tile
-   低寄存器 GEMM（带缩放 epilogue 同口径 A/B），或先验证 vLLM 对
-   M=8192 dispatch cuBLAS INT8 + 独立缩放 epilogue 的组合路径。
+1. **M13/M14 已完成**：cuBLAS TN 聚合 48.08 TOPS vs CUTLASS 32.86
+   （大 M），M=4714/692 悬崖约 16 TOPS。A 轨 cuBLAS + tiled 缩放
+   epilogue 组合在大 M 四形状 1.10–1.34× 胜 CUTLASS；B 轨小 tile
+   WMMA 候选最佳 23.7 TOPS 未达标。下一步：把 A 轨分派规则
+   （大 M 走 cuBLAS 组合、其余 CUTLASS）带进真实引擎做同会话 A/B，
+   或先探 CUTLASS 可实例化布局族再扫配置。
 2. trace join 子集选择机制声明与防双计（analysis 修正，纯 CPU）。
 3. 台账传播：operator-registry、状态报告正文与本账本对齐。
 
