@@ -24,7 +24,7 @@ extern "C" __global__ void epilogue_scale_colmajor(
 // fused per-row/per-col scaling epilogue to fp16 row-major.
 // A: row-major MxK. B: row-major NxK (= column-major KxN).
 template <int BM, int BN, int WARPS_M, int WARPS_N>
-__global__ void __launch_bounds__(WARPS_M * WARPS_N * 32)
+__device__ __forceinline__ void __launch_bounds__(WARPS_M * WARPS_N * 32)
 gemm_i8_smalltile(const int8_t* __restrict__ a, const int8_t* __restrict__ b,
                   const float* __restrict__ row_scale,
                   const float* __restrict__ col_scale,

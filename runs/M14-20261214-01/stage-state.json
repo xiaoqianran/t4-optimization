@@ -1,0 +1,30 @@
+{
+  "run_id": "M14-20261214-01",
+  "started_unix": 1797244821.8106306,
+  "stages": {
+    "intent": {
+      "status": "pass",
+      "unix": 1797244821.8160586
+    },
+    "preflight": {
+      "status": "pending"
+    },
+    "execute": {
+      "status": "failed",
+      "unix": 1797244827.1476796,
+      "detail": "RuntimeError: nvcc: /tmp/tmpq2au9yud/m14.cu(109): error: a __global__ function call must be configured\n      gemm_i8_smalltile<64, 64, 2, 2>(a, b, rs, cs, out, m, n, k);\n      ^\n\n/tmp/tmpq2au9yud/m14.cu(113): error: a __global__ function call must be configured\n      gemm_i8_smalltile<128, 64, 4, 2>(a, b, rs, cs, out, m, n, k);\n      ^\n\n/tmp/tmpq2au9yud/m14.cu(117): error: a __global__ function call must be configured\n      gemm_i8_smalltile<64, 128, 2, 4>(a, b, rs, cs, out, m, n, k);\n      ^\n\n/tmp/tmpq2au9yud/m14.cu(121): error: a __global__ function call must be configured\n      gemm_i8_smalltile<32, 64, 2, 2>(a, b, rs, cs, out, m, n, k);\n      ^\n\n4 errors detected in the compilation of \"/tmp/tmpq2au9yud/m14.cu\".\n"
+    },
+    "archive": {
+      "status": "pending"
+    },
+    "analyze": {
+      "status": "pending"
+    },
+    "release": {
+      "status": "pending"
+    },
+    "closeout": {
+      "status": "pending"
+    }
+  }
+}
