@@ -18,8 +18,8 @@ from native_lab import Driver, I, P, U32, U64, bind
 from sm75_lab import module, upload
 
 SHAPES = tuple(
-    (m, 2048, 12288) for m in (512, 544, 576, 608, 640, 672, 704, 768, 896, 1024)
-) + ((608, 6144, 2048), (542, 2048, 12288))
+    (m, 2048, 12288) for m in (542, 555, 574, 603, 611, 621, 608)
+) + ((603, 6144, 2048), (603, 2048, 3072), (603, 2048, 2048))
 TRACE_TOPS = {shape: 32.86 for shape in SHAPES}
 CANDIDATES = {
     "gemm_32x64": (32, 64, 128),
@@ -159,15 +159,35 @@ def run_track_a(d, fs, lane):
                     for st in streams:
                         stream_sync(st)
 
-                composite_tiled_fn()
+                # Padded composite: round M up to 64 so cuBLAS takes
+                # the fast path; epilogue writes padded rows into a
+                # padded output buffer, real rows are the first m.
+                mp = (m + 63) // 64 * 64
+                ap_ptr = d.mem(mp * k)
+                cp_ptr = d.mem(mp * n * 4)
+                outp_ptr = d.mem(mp * n * 2)
+                rsp_ptr = d.mem(mp * 4)
+                upload(d, ap_ptr, a_bytes(m, k, 1) + bytes((mp - m) * k))
+                upload(d, rsp_ptr, scales_bytes(mp, row_scale))
+
+                def composite_padded_fn():
+                    gemm(h, 1, 0, mp, n, k, C.byref(alpha), P(ap_ptr), 3, k,
+                         P(b_ptr), 3, k, C.byref(beta), P(cp_ptr), 10, mp, 72, 99)
+                    launch(d, fs["epilogue_scale_tiled"],
+                           mp // 64, (n + 15) // 16, 256,
+                           [U64(cp_ptr), U64(rsp_ptr), U64(cs_ptr),
+                            U64(outp_ptr), U32(mp), U32(n)])
+
+                composite_padded_fn()
                 d.sync()
-                checked = check_output(d, out_ptr, m, k, n)
+                checked = check_output(d, outp_ptr, m, k, n)
                 for name, fn in (("cublas_gemm_only", gemm_fn),
                                  ("epilogue_only", epilogue_fn),
                                  ("epilogue_tiled_only", epilogue_tiled_fn),
                                  ("cublas_plus_epilogue", composite_fn),
                                  ("cublas_plus_epilogue_tiled", composite_tiled_fn),
-                                 ("cublas_plus_epilogue_pipelined", composite_pipelined_fn)):
+                                 ("cublas_plus_epilogue_pipelined", composite_pipelined_fn),
+                                 ("cublas_plus_epilogue_padded64", composite_padded_fn)):
                     r = measure(d, fn)
                     tops = 2 * m * n * k / (r["ms"] * 1e9)
                     trace = TRACE_TOPS.get((m, k, n))
