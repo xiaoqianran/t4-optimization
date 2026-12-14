@@ -1,0 +1,38 @@
+{
+  "tarball_sha256": "20b7247cda2d257cbf8ba59ba3ca40a9211c4da61a9c9913e32b33a2c5883a36",
+  "results": {
+    "A=RowMajor B=RowMajor C=RowMajor": {
+      "compiles": true,
+      "error_tail": ""
+    },
+    "A=RowMajor B=RowMajor C=ColumnMajor": {
+      "compiles": false,
+      "error_tail": "ass::FloatRoundStyle::round_to_nearest, int32_t>, ThreadblockSwizzle_=cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, Stages=2, AlignmentA=16, AlignmentB=16, Operator_=cutlass::arch::OpMultiplyAddSaturate, TransformA=cutlass::ComplexTransform::kNone, TransformB=cutlass::ComplexTransform::kNone, GatherA=false, GatherB=false, ScatterD=false, PermuteDLayout_=cutlass::layout::NoPermute, PermuteALayout_=cutlass::layout::NoPermute, PermuteBLayout_=cutlass::layout::NoPermute]\" at line 20 of /tmp/tmpnt2mi2te/probe.cu\n\n3 errors detected in the compilation of \"/tmp/tmpnt2mi2te/probe.cu\".\n"
+    },
+    "A=RowMajor B=ColumnMajor C=RowMajor": {
+      "compiles": true,
+      "error_tail": ""
+    },
+    "A=RowMajor B=ColumnMajor C=ColumnMajor": {
+      "compiles": true,
+      "error_tail": ""
+    },
+    "A=ColumnMajor B=RowMajor C=RowMajor": {
+      "compiles": false,
+      "error_tail": "ass::FloatRoundStyle::round_to_nearest, int32_t>, ThreadblockSwizzle_=cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, Stages=2, AlignmentA=16, AlignmentB=16, Operator_=cutlass::arch::OpMultiplyAddSaturate, TransformA=cutlass::ComplexTransform::kNone, TransformB=cutlass::ComplexTransform::kNone, GatherA=false, GatherB=false, ScatterD=false, PermuteDLayout_=cutlass::layout::NoPermute, PermuteALayout_=cutlass::layout::NoPermute, PermuteBLayout_=cutlass::layout::NoPermute]\" at line 20 of /tmp/tmpnt2mi2te/probe.cu\n\n3 errors detected in the compilation of \"/tmp/tmpnt2mi2te/probe.cu\".\n"
+    },
+    "A=ColumnMajor B=RowMajor C=ColumnMajor": {
+      "compiles": false,
+      "error_tail": "ass::FloatRoundStyle::round_to_nearest, int32_t>, ThreadblockSwizzle_=cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, Stages=2, AlignmentA=16, AlignmentB=16, Operator_=cutlass::arch::OpMultiplyAddSaturate, TransformA=cutlass::ComplexTransform::kNone, TransformB=cutlass::ComplexTransform::kNone, GatherA=false, GatherB=false, ScatterD=false, PermuteDLayout_=cutlass::layout::NoPermute, PermuteALayout_=cutlass::layout::NoPermute, PermuteBLayout_=cutlass::layout::NoPermute]\" at line 20 of /tmp/tmpnt2mi2te/probe.cu\n\n3 errors detected in the compilation of \"/tmp/tmpnt2mi2te/probe.cu\".\n"
+    },
+    "A=ColumnMajor B=ColumnMajor C=RowMajor": {
+      "compiles": false,
+      "error_tail": "ass::FloatRoundStyle::round_to_nearest, int32_t>, ThreadblockSwizzle_=cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, Stages=2, AlignmentA=16, AlignmentB=16, Operator_=cutlass::arch::OpMultiplyAddSaturate, TransformA=cutlass::ComplexTransform::kNone, TransformB=cutlass::ComplexTransform::kNone, GatherA=false, GatherB=false, ScatterD=false, PermuteDLayout_=cutlass::layout::NoPermute, PermuteALayout_=cutlass::layout::NoPermute, PermuteBLayout_=cutlass::layout::NoPermute]\" at line 20 of /tmp/tmpnt2mi2te/probe.cu\n\n3 errors detected in the compilation of \"/tmp/tmpnt2mi2te/probe.cu\".\n"
+    },
+    "A=ColumnMajor B=ColumnMajor C=ColumnMajor": {
+      "compiles": true,
+      "error_tail": ""
+    }
+  },
+  "gpu_allocated": false
+}
