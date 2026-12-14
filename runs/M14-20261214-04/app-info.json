@@ -1,0 +1,32 @@
+{
+  "description": "t4-optimization-m14-parallel",
+  "app_id": "ap-b8HPAV6Q4j3yc2Vquz5QGR",
+  "lifecycle": {
+    "state": "stopped",
+    "created_at": "2026-12-14 18:44:36+08:00",
+    "created_by": "weizhiqianran",
+    "deployed_at": null,
+    "deployed_by": null,
+    "version": null,
+    "stopped_at": "2026-12-14 18:44:46+08:00",
+    "stopped_by": null
+  },
+  "functions": {
+    "preflight": {
+      "id": "fu-v9C74uIg8tbmcesEacoRJJ",
+      "summary": {}
+    },
+    "probe": {
+      "id": "fu-4URev4n3qy0ExM83g6dKzT",
+      "summary": {
+        "gpu_config": [
+          {
+            "count": 1,
+            "gpu_type": "T4"
+          }
+        ]
+      }
+    }
+  },
+  "servers": {}
+}

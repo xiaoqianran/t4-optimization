@@ -35,13 +35,16 @@ __device__ __forceinline__ void gemm_i8_smalltile(const int8_t* __restrict__ a, 
     constexpr int THREADS = WARPS * 32;
     constexpr int WM = BM / WARPS_M;  // warp tile rows
     constexpr int WN = BN / WARPS_N;  // warp tile cols
-    __shared__ __align__(16) union {
+    __shared__ __align__(16) union Smem {
         struct {
             int8_t sa[2][BM * SA_STRIDE];
             int8_t sb[2][BN * SB_STRIDE];
         };
         int32_t sc[BM * BN];
-    };
+    } smem;
+    auto& sa = smem.sa;
+    auto& sb = smem.sb;
+    int32_t* sc = smem.sc;
 
     int tid = threadIdx.x;
     int warp = tid / 32;

@@ -1,0 +1,30 @@
+{
+  "run_id": "M14-20261214-04",
+  "started_unix": 1797245079.3994703,
+  "stages": {
+    "intent": {
+      "status": "pass",
+      "unix": 1797245079.4045625
+    },
+    "preflight": {
+      "status": "pending"
+    },
+    "execute": {
+      "status": "failed",
+      "unix": 1797245085.3655283,
+      "detail": "RuntimeError: nvcc: /tmp/tmpma9kapee/m14.cu(38): warning #1866-D: attribute does not apply to any entity\n      __attribute__((shared)) __attribute__((aligned(16))) union {\n                                             ^\n\nRemark: The warnings can be suppressed with \"-diag-suppress <warning-number>\"\n\n/tmp/tmpma9kapee/m14.cu(65): error: a member of an outer-scope anonymous union cannot be referenced inside the body of a lambda\n              *reinterpret_cast<int4*>(sa[buf] + r * SA_STRIDE + c) =\n                                       ^\n\n/tmp/tmpma9kapee/m14.cu(72): error: a member of an outer-scope anonymous union cannot be referenced inside the body of a lambda\n              *reinterpret_cast<int4*>(sb[buf] + r * SB_STRIDE + c) =\n                                       ^\n\n2 errors detected in the compilation of \"/tmp/tmpma9kapee/m14.cu\".\n"
+    },
+    "archive": {
+      "status": "pending"
+    },
+    "analyze": {
+      "status": "pending"
+    },
+    "release": {
+      "status": "pending"
+    },
+    "closeout": {
+      "status": "pending"
+    }
+  }
+}
