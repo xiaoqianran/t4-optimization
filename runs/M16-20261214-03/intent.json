@@ -1,0 +1,66 @@
+{
+  "run_id": "M16-20261214-03",
+  "suite": "m16-engine-ab",
+  "tracks": [
+    "m16_engine"
+  ],
+  "backend": "Modal",
+  "app_id": "ap-BR3Vn7d5uRXwMbmWgzFdXJ",
+  "volume_name": "t4-m16-run",
+  "profile": "weizhiqianran",
+  "gpu": "T4",
+  "gpu_count": 1,
+  "gpu_timeout_s": 1200,
+  "gpu_startup_timeout_s": 300,
+  "cpu_asset_timeout_s": 1800,
+  "cpu_startup_timeout_s": 300,
+  "retries": 0,
+  "single_use_containers": true,
+  "budget_target": null,
+  "budget_limit_enforced": false,
+  "spending_policy": "budget 0 = no fixed cap by explicit policy; positive budget gates the estimate; bounded one-run resource lifetime",
+  "estimated_resource_cost": 0.4946833333333333,
+  "price_basis": {
+    "T4_per_hour": 0.54,
+    "CPU_core_hour": 0.0473,
+    "GiB_hour": 0.008
+  },
+  "git_revision": "6d43e3f3fed712f0a52691f75372136cb9583f77",
+  "source_sha256": {
+    "m12_profile_modal.py": "23dda66d9c1b14c5c955fd0fcd1022455e71d63b0ba48d333b5cc32020271ff1",
+    "run_modal.sh": "d7587f364fc136a3c9869dda6c1ff64741958d0bc3f4a214d3ec8e142439df81",
+    "record_run.py": "22f56c4d2bdaae0f0a634f41f121201b133cda77aa5081f400f66beafd56df65",
+    "analyze_m12.py": "1f90ee1225e6671709dcdc15a087d03019b254d6afa2408a2af60a26ba2979f1",
+    "lab_config.py": "b056dbd6b84eee3b7b6b10e53e7253b1697a6e958e6e196b3b02eb0f3757826e",
+    "harness.py": "d2b86fcbc349ee8c527bef2e2521f2c19a735654828ff82d8dfc854fef8431cf",
+    "sm75_lab.py": "3781c3e1e246f6e30f4461433c25c6c221e8f6cea1e32d025dba5ffbea2dd43d",
+    "native_lab.py": "f4351294dd384067eb37ecc37a4d06a2be17e8016d0d9d02e610b940eea4d5ad",
+    "m12_profile/runner.py": "50a1c6602c775f1c1017b3d649cda5ef429da7239f554e18e219af8711fc4b71",
+    "m12_profile/metrics.py": "8e23f4168a0c0fa78c31c15db1e14061ed4d1ce78258247984c80ca4e7b36f4c",
+    "m12_profile/phase20/prepare19.py": "06c013bc18840614a3e1e40972a37d5787d047455729c147d05542df84bc7b9d",
+    "m12_profile/phase20/hot20.py": "71a3088c0cb1350185be382a4c652de2bdd540ebc08232a73b1cc4a60ac874bc",
+    "m12_profile/phase20/queue19.py": "11525cc750c187b588e0d8678bd5af72ce9b347b0a4d90a6995447ec00ae19e9",
+    "m12_profile/phase20/metrics19.py": "b41a29f68912647297c03ed9e272c9de8cf028cef7810c69cd59a58ece3eee1a",
+    "m12_profile/phase20/phase8/telemetry.py": "ba75311d44182c961a2adb9651e2862ca04c8c67d47e4d999ed924072af556b6",
+    "m12_profile/plugin/pyproject.toml": "8230fae538c2c00681c1de404a649e39a612eab96899e4e4be92ba842601cfe2",
+    "m12_profile/plugin/sm75_phase14_diag/__init__.py": "b5126d36ffa27e47f9ccdf3dc6416ffc9a2bfa8ebc134f179e1a8ab9117b0ff1",
+    "m12_profile/plugin/sm75_phase14_diag/phase_observer.py": "3f3ff945a3bdeab3f5adffd3cd0bacfa923a49e9a1c7342d4ef03094db646082",
+    "m12_profile/m16_runner.py": "fcf18468fc648d64a2c75fa18ccb6ae0f2b972acd65b53dbd6794336a8ae6ebe",
+    "m16_plugin/t4_cublas_dispatch/__init__.py": "30c7c72447613dacc355f017d8477c22551be68c67fe6b52e9b8fd68c13e8046",
+    "m16_engine_modal.py": "7804e207017ed0e4015010361bdc7bd479cfaaf9bf3961d4326d19aa85222d86"
+  },
+  "model": {
+    "repo": "the-dev-kumar/Hy-MT3-1.8B-INT8",
+    "revision": "3d089364038b5a2e44a053af0666fce15fffa059"
+  },
+  "tokenizer": {
+    "repo": "tencent/Hy-MT3-1.8B",
+    "revision": "3e6f986e50bc409f31168973183bf653b236174d"
+  },
+  "dataset": {
+    "repo": "yash9439/flores200",
+    "revision": "3c6628a4571f383d029d6e897a89ac953ae756d3",
+    "split": "dev"
+  },
+  "note": "One ephemeral Modal T4. Kaggle is historical evidence only; no Kaggle runtime dependency."
+}

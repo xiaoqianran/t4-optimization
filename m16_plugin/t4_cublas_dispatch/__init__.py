@@ -138,7 +138,10 @@ void epilogue_tiled(int64_t c, int64_t rs, int64_t cs, int64_t bias,
 
     def patched(a, b, scale_a, scale_b, out_dtype, bias=None):
         if a.dtype == torch.int8 and out_dtype == torch.float16:
-            return dispatch_op(a, b, scale_a, scale_b, bias)
+            target_shape = (*a.shape[:-1], b.shape[1])
+            out = dispatch_op(a.view(-1, a.shape[-1]), b,
+                              scale_a, scale_b, bias)
+            return out.view(*target_shape)
         return original(a, b, scale_a, scale_b, out_dtype, bias)
 
     ops.cutlass_scaled_mm = patched
