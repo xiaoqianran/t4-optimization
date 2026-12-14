@@ -18,3 +18,9 @@ Verify tool versions and source first. Test standalone vs actual original operat
 
 ## Canonical repository roadmap
 From M08 onward use https://github.com/xiaoqianran/t4-optimization/blob/main/ROADMAP.md and pinned source analysis at research/upstreams.md. The preceding directions are historical context. See [M08](modal-m08.md) for latest Modal evidence.
+## M12 current checkpoint — Modal single-T4 NCU
+
+- M12-05 is the qualified Modal single-T4 A/A and real-engine Trace baseline; it remains distinct from historical Kaggle Phase20 and from all synthetic operator microbenchmarks.
+- M12-01 CPU analysis ranked two actual CUTLASS INT8 kernel variants for focused NCU: Mixed GemmShape 128x128x64 and Decode GemmShape 128x128x128. The first NCU attempt passed the fixed 384-request correctness workload but profiled zero kernels because NCU demangles template integer types as (int)128 while Torch Profiler omits the explicit type.
+- NCU metric enumeration works on the T4 and exposes DRAM, tensor-pipe, shared-memory and occupancy-related metric families. No hardware counter values, DRAM throughput, measured occupancy or Roofline have yet been captured.
+- Next: use the shared, unit-tested escaped NCU filter in m12_profile/ncu_filter.py; CPU-preflight the exact filter; retry only the two trace-selected invocation-400 kernels under a new run ID. Keep one T4, no retries, full request correctness, report import/hash verification and independent App/Container/Volume release. Do not start broad sweeps or alter production defaults.

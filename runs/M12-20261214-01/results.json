@@ -1,0 +1,14 @@
+[
+  {
+    "track": "m12_ncu",
+    "rows": [
+      {
+        "status": "error",
+        "ncu_status": "ncu_profile_failed",
+        "profiled_kernels": 0,
+        "workload_valid": 384,
+        "error": null
+      }
+    ]
+  }
+]

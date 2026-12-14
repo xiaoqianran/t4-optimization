@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "path": "hardware.json",
+      "bytes": 17032,
+      "sha256": "36470e4b6a178cc681c934228a3b33180efd4982ab0d0ee144d99a0a54e9470e"
+    },
+    {
+      "path": "ncu-cli-help.txt",
+      "bytes": 34543,
+      "sha256": "ac75d8e8b9801ec2b43d18ffa925b9d9e6917ea5ed0c47634af7d67ae1eae7c9"
+    },
+    {
+      "path": "ncu-command.json",
+      "bytes": 1344,
+      "sha256": "0807f8ef4a9fdbe205120971ace44f6dbd206d6158b1e410e6749f0bbfe7e363"
+    },
+    {
+      "path": "ncu-filter-probe.txt",
+      "bytes": 4590,
+      "sha256": "924e1a44db9c772edd45ca950ff3f6c61690db85e791737c5b6ab11fbc798027"
+    },
+    {
+      "path": "ncu-metrics-meta.json",
+      "bytes": 25255,
+      "sha256": "7236757aeebd19b829cfa5e2824ece6f9c5f2fb8ec54e9d146e350e896c969b8"
+    },
+    {
+      "path": "ncu-metrics-query.txt",
+      "bytes": 448212,
+      "sha256": "93c58566e35c3dfdf4a4712c514764e3517204888eb408bb30a7ae707a60ad02"
+    },
+    {
+      "path": "ncu-sections.txt",
+      "bytes": 4590,
+      "sha256": "f157e6d1b403977f9cbe49f71de062a706712ce5b34f17dbca4afddfbfeab849"
+    },
+    {
+      "path": "ncu-sets.txt",
+      "bytes": 2260,
+      "sha256": "25414cb3164570640be660512642b687dced0ad38cec37fe7d5d5a51feec6ff5"
+    },
+    {
+      "path": "ncu-stderr.txt",
+      "bytes": 10623,
+      "sha256": "db93a74d599b6b068959f79fee9048678c0ec8f4d18b0a2c657482dc7be0e891"
+    },
+    {
+      "path": "ncu-stdout.txt",
+      "bytes": 41327,
+      "sha256": "fff145e58b35b848a4ce7a18026b984f556a93e29893b7718a53dcda1c39224e"
+    },
+    {
+      "path": "ncu-workload.json",
+      "bytes": 442,
+      "sha256": "056d685090a3eb55df71218f4e88844bf1358d33ac1b6d6068db5f3e3d54838e"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 9444,
+      "sha256": "0aa8c9bfc65476dfcc3245440b5cba2f8e192dcc28618ad19493bf60e8413ecc"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1353,
+      "sha256": "7033de8715581c88290811df44fd7f95655fc09294c08c51e57f4744a9c074bd"
+    }
+  ],
+  "file_count": 13,
+  "total_bytes": 601015
+}

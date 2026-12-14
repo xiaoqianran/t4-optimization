@@ -63,3 +63,8 @@ See the immutable source hashes, SASS evidence, timing tables, conclusions and l
 | Run ID | Experiment | Result | Resource |
 |---|---|---|---|
 | [M12-20261213-05](M12-20261213-05/SUMMARY.md) | Hy-MT3 INT8 hot-state A/A + Phase14 Torch Profiler | Qualified A/A: 2930.37 vs 2905.62 output t/s; 0.848% TPS spread; 12,129 CUDA kernel events; 122/122 matched scheduler/runner steps; 92.59% phase-attributed active-union time. No NCU replay yet. | App stopped; owned/account containers empty; temporary Volume deleted; `release_verified=true`; original exit code 3 preserved as entrypoint/archive-check error |
+## M12-01 — first NCU filter attempt
+
+| Run ID | Experiment | Result | Resource |
+|---|---|---|---|
+| [M12-20261214-01](M12-20261214-01/closeout.json) | Trace-selected Modal T4 NCU | CPU preflight passed; 384/384 fixed requests valid; NCU metric inventory available; no kernel matched because the filter omitted NCU's demangled (int) template spelling. No NCU report / no hardware-counter result. Preserve as failed filter attempt. | App stopped; owned/account containers empty; temporary Volume deleted; release_verified=true; estimated cost $0.481467, actual bill unknown |

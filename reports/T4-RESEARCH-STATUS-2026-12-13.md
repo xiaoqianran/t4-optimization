@@ -287,3 +287,12 @@ T4 的原生计算、布局、Shared Memory、Attention 和 INT4 机制已经有
 
 因此下一阶段不应无差别地继续堆 Kernel。先完成 M12 的证据回收与 Profiler 资格门禁，再根据实际热点确定唯一优先优化方向。
 
+## 2026-12-14 Addendum — M12-01 first NCU attempt
+
+- Modal Profile: weizhiqianran. Run: M12-20261214-01. App: ap-AXt6cjAMOZX5qfG880dCbU. Exactly one Tesla T4 SM75 was allocated.
+- The M12-05 20-file source archive was re-verified by byte count and SHA-256 before execution. CPU preflight passed with Python 3.12.15, Torch 2.14.0+cu130, vLLM 0.34.0 and Triton-Turing 3.8.0. The SM75 PTX canary compiled with 64 HMMA SASS lines, 26 registers and zero spill stores/loads. Phase20 assets: 60 files, 2,086,747,957 bytes; 21,934 rows; canonical input SHA-256 unchanged.
+- CPU Trace attribution: 11,865/12,129 kernel events were uniquely phase-attributed; 264 events (197.515 ms GPU active-union) launched outside the 24 captured Phase14 annotation scopes. The diagnostic sink contains 122 scheduler steps, runner batches and execute records. The 24 Torch Profiler iterations and 122 diagnostic rows are different observation windows and must not be conflated.
+- Trace-selected targets were Mixed CUTLASS GemmShape 128x128x64 (1,408 events; 1,594.110 ms cumulative kernel time) and Decode CUTLASS GemmShape 128x128x128 (1,536 events; 337.045 ms). The 400th trace invocation grids were [48,1,1] and [32,1,1].
+- The fixed 384-request workload passed 384/384, producing 14,611 output tokens over 384 unique IDs. NCU metric query returned 448,212 bytes of T4 metric inventory. However, NCU reported "No kernels were profiled" and created no report. Root cause: the filter used Torch Profiler's GemmShape<128,...> spelling, while NCU demangled names include GemmShape<(int)128,...>. This is a filter mismatch, not a counter-permission failure. No measured DRAM bytes, hardware occupancy, tensor throughput or Roofline result is claimed.
+- App stopped at 16:47:22+08:00. Owned and account-wide containers were empty; temporary Volume t4-m12-01-run was deleted; all 13 archived files passed manifest SHA-256/byte-count verification. Closeout release_verified=true. Estimated resource cost $0.481467; actual billing not retrieved.
+- Corrective code adds shared escaped filter definitions and positive/negative tests in m12_profile/ncu_filter.py. Retry the same two trace-selected invocation-400 kernels only, under a new run ID. Preserve this first attempt unchanged as a failed filter run.

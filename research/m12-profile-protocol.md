@@ -95,3 +95,10 @@ A qualified Modal candidate may then be ported to Kaggle as a separate environme
 ## 8. Decision rule
 
 M12 is complete only when a real Modal T4 profile is archived and independently analyzed, top bottleneck(s) have measured evidence or explicit attribution limits, the selected next experiment follows from that evidence, and all Modal App/container/temporary-Volume resources are independently released. M12-00 itself makes no production optimization change.
+## 9. NCU kernel-name filter contract (M12-01 correction)
+
+- Torch Profiler and Nsight Compute do not necessarily render the same C++ template spelling. In the M12-05 trace, the CUTLASS names contain GemmShape<128, 128, 64> and GemmShape<128, 128, 128>; NCU 2025.3.1 reports the actual names as GemmShape<(int)128, (int)128, (int)64> and GemmShape<(int)128, (int)128, (int)128>.
+- Never derive an NCU name filter from the Torch trace string alone. On the exact T4 image, enumerate available kernels or inspect a short NCU application run, then build a name regex against the actual NCU demangled string. Keep the expression in m12_profile/ncu_filter.py and test both positive targets plus a near-match negative shape.
+- CPU preflight must execute the exact --kernel-id regex, replay mode, graph profiling mode and selected sections with NCU before GPU allocation. NCU exit code 0 with "No kernels were profiled" is a failed profile, not success.
+- Completion requires a non-empty .ncu-rep, both target kernel names in the profile output, successful report import, a passing fixed-request correctness workload and a verified release receipt. A successful --query-metrics inventory is not evidence that counters were actually collected.
+- M12-20261214-01 is preserved as a failed filter attempt: 384/384 fixed requests passed; no NCU report was generated because the initial filter omitted the (int) template spelling. The App, owned/account containers and temporary Volume were independently released. Retry with a new run ID and only the same two trace-selected kernels.

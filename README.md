@@ -57,3 +57,8 @@ python t4lab.py --track memory
 M08 的 ABBA 仅为同卡短时机制筛选；完整输出校验仅限构造输入。独立热态重复、实际 kernel trace、动态布局准备成本和模型质量是进一步资格门禁。每次结束后更新实验索引、SUMMARY 和 skill 决策，中文 Conventional Commits 提交推送。
 
 M10 uses small CPU reference executable + digest transfer, rather than large RPC reference arrays. CPU computes independent dense reference, GPU worker reconstructs and verifies hashes before timing. M10-01 dispatch stalled and was stopped; M10-02/03 completed 142 full-output checks. See run summaries for scoped decisions and rejected candidates.
+## M12-01：Modal 定点 NCU
+
+运行命令：`bash run_modal.sh M12-20261214-02 0 5400 m12_ncu_modal.py`。
+
+先在 Modal CPU Function 中恢复固定 Phase20 输入、运行 SM75 编译门禁并核验 NCU CLI；只有 CPU 预检通过后才申请一张短时 T4。NCU 只捕获 Trace 中 Mixed GemmShape 128x128x64 与 Decode GemmShape 128x128x128 的第 400 次调用，不把诊断运行当作吞吐基线。实验结束由 run_modal.sh 独立核验 App、Container 和临时 Volume 释放。

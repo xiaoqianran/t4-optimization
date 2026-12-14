@@ -1,0 +1,46 @@
+{
+  "run_id": "M12-20261214-01",
+  "backend": "Modal",
+  "requested_gpu": "T4",
+  "ncu_profile_is_not_throughput_baseline": true,
+  "status": "ncu_profile_failed",
+  "hardware": {
+    "index": 0,
+    "name": "Tesla T4",
+    "capability": [
+      7,
+      5
+    ],
+    "memory_bytes": 15651373056,
+    "multi_processor_count": 40
+  },
+  "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.3.1.0 (build 36398880) (public-release)",
+  "ncu_metrics_query_exit_code": 0,
+  "ncu_metrics_query_bytes": 448212,
+  "ncu_exit_code": 0,
+  "ncu_report_exists": false,
+  "ncu_report_bytes": 0,
+  "ncu_report_sha256": null,
+  "profiled_kernel_names": [],
+  "target_variants_seen": {
+    "GemmShape<128,128,64>": false,
+    "GemmShape<128,128,128>": false
+  },
+  "ncu_import": null,
+  "workload": {
+    "status": "pass",
+    "run_id": "M12-20261214-01",
+    "model": "the-dev-kumar/Hy-MT3-1.8B-INT8",
+    "model_revision": "3d089364038b5a2e44a053af0666fce15fffa059",
+    "input_rows": 384,
+    "input_sha256": "cdf94ec90af620ec46cbd3d74b5a327baf28be42436c0443e1d20181ffb6d435",
+    "requests": 384,
+    "valid": 384,
+    "invalid": 0,
+    "unique_ids": 384,
+    "output_tokens": 14611,
+    "elapsed_s": 169.775,
+    "ncu_profile_is_not_throughput_baseline": true
+  },
+  "actual_billed_cost": null
+}

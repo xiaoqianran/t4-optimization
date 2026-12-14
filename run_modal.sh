@@ -12,7 +12,11 @@ if [[ "$ENTRY" == "m12_profile_modal.py" ]]; then
   IS_M12=1
   export T4_M12_VOLUME_NAME="t4-m12-run"
 fi
-[[ "$ENTRY" == "modal_lab.py" || "$ENTRY" == "native_modal.py" || "$ENTRY" == "m12_profile_modal.py" ]] || exit 2
+if [[ "$ENTRY" == "m12_ncu_modal.py" ]]; then
+  IS_M12=1
+  export T4_M12_VOLUME_NAME="t4-m12-01-run"
+fi
+[[ "$ENTRY" == "modal_lab.py" || "$ENTRY" == "native_modal.py" || "$ENTRY" == "m12_profile_modal.py" || "$ENTRY" == "m12_ncu_modal.py" ]] || exit 2
 [[ "$WALL" =~ ^[0-9]+$ ]] || exit 2
 [[ "$RUN" =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
 LOG="/tmp/t4-optimization-$RUN.log"
