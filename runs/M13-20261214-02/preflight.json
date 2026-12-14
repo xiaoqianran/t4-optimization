@@ -1,0 +1,7 @@
+{
+  "python_import": true,
+  "shapes": 15,
+  "variants": 3,
+  "lanes": 4,
+  "gpu_allocated": false
+}

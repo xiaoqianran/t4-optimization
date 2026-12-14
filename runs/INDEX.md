@@ -70,3 +70,10 @@ See the immutable source hashes, SASS evidence, timing tables, conclusions and l
 | [M12-20261214-01](M12-20261214-01/closeout.json) | First trace-selected NCU attempt | 384/384 requests valid, but the filter omitted NCU's explicit (int) template spelling; no kernel matched and no NCU report was produced. | App stopped; account containers empty; temporary Volume deleted; release verified |
 | [M12-20261214-02](M12-20261214-02/closeout.json) | Corrected NCU name filter | Mixed invocation 400 matched; NCU then exited 9 because Modal denied the default GPU clock lock. No report was produced. | App stopped; account containers empty; temporary Volume deleted; release verified |
 | [M12-20261214-03](M12-20261214-03/final-summary.json) | Final trace-selected NCU capture | Both INT8 CUTLASS targets profiled; 5.56 MB report imported offline; 384/384 requests valid. Separate M12-05 trace join: 384 calls, 12 shapes, 32.86 TOPS aggregate. NCU percent-of-peak counters are diagnostic only; clocks were dynamic and this is not a full-model Roofline. | App stopped; account containers empty; temporary Volume deleted; 16/16 artifacts SHA-256 verified; estimated cost $0.481467, actual bill unknown |
+
+## M13 — cuBLAS exact-shape discriminator
+
+| Run ID | Experiment | Result | Resource |
+|---|---|---|---|
+| [M13-20261214-01](M13-20261214-01/closeout.json) | cuBLAS INT8 exact shapes, 4 parallel T4 lanes | All lanes failed cublasGemmEx status=15 on first shape (missing cuBLAS workspace); no performance rows. | App stopped; account containers empty; release verified |
+| [M13-20261214-02](M13-20261214-02/SUMMARY.md) | cuBLAS INT8 exact shapes, 4 parallel T4 lanes, 15 shapes x 3 variants | TN algo99 aggregate median 48.08 TOPS vs CUTLASS trace 32.86 (1.46x) at M=8192 shapes; cuBLAS cliff to ~16 TOPS at M=4714/692 where CUTLASS is ~2x faster. Occupancy hypothesis survives for large M. | App stopped; account containers empty; release_verified=true; 164/164 sampled-correct rows |

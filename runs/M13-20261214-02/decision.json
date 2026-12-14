@@ -1,0 +1,12 @@
+{
+  "primary_variant": "TN algo99",
+  "per_lane_aggregate_tops": [
+    47.62667465142088,
+    48.523951342736375,
+    48.62031957168878,
+    47.25807500430836
+  ],
+  "median_aggregate_tops": 48.075312997078626,
+  "trace_reference_tops": 32.86,
+  "verdict": "occupancy_hypothesis_survives"
+}

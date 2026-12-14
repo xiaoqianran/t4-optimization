@@ -35,11 +35,11 @@
 
 ## 下一步（按优先级）
 
-1. **cuBLAS 精确形状判别实验**（写新 kernel 前的门）：同卡测
-   `harness.CUBLAS_DISCRIMINATOR_SHAPES` 五个真实形状的 INT8 吞吐。
-   cuBLAS 也约 33 TOPS → 指令/硬件天花板，不写 kernel；
-   达到 47+ TOPS → 占用率假设成立，再谈小 tile / split-K / persistent。
-   尚无代码，需用户授权 GPU 运行。
+1. **cuBLAS 判别已完成**（M13-20261214-02）：TN 聚合中位 48.08 TOPS
+   vs CUTLASS 32.86，占用率假设对大 M 成立；但 cuBLAS 在 M=4714/692
+   悬崖到约 16 TOPS，CUTLASS 反快 2×。下一步二选一：大 M 小 tile
+   低寄存器 GEMM（带缩放 epilogue 同口径 A/B），或先验证 vLLM 对
+   M=8192 dispatch cuBLAS INT8 + 独立缩放 epilogue 的组合路径。
 2. trace join 子集选择机制声明与防双计（analysis 修正，纯 CPU）。
 3. 台账传播：operator-registry、状态报告正文与本账本对齐。
 
