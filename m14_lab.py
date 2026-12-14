@@ -1,0 +1,206 @@
+"""M14 parallel tracks: A cuBLAS+epilogue composite, B small-tile GEMM.
+
+Both tracks use identical shapes, input pattern, scales, and oracle so
+results are directly comparable to each other and to the CUTLASS trace.
+Output semantics match the real engine: fp16 row-major MxN with
+per-row activation scale * per-column weight scale.
+"""
+import array
+import base64
+import ctypes as C
+import statistics
+import struct
+import time
+
+from harness import validate_gemm_shape
+from m13_cublas_lab import TRACE_TOPS, a_bytes, b_bytes, col_value, row_value, sample_positions, sm_clock_mhz
+from native_lab import Driver, I, P, U32, U64, bind
+from sm75_lab import module, upload
+
+SHAPES = (
+    (8192, 2048, 12288), (8192, 6144, 2048), (8192, 2048, 3072),
+    (8192, 2048, 2048), (4714, 2048, 12288), (692, 2048, 2048),
+)
+CANDIDATES = {
+    "gemm_32x64": (32, 64, 128),
+    "gemm_64x64": (64, 64, 128),
+    "gemm_128x64": (128, 64, 256),
+    "gemm_64x128": (64, 128, 256),
+}
+
+
+def row_scale(i):
+    return 0.001 * (1 + i % 5)
+
+
+def col_scale(j):
+    return 0.002 * (1 + j % 3)
+
+
+def expected_fp16(i, j, k):
+    v = k * row_value(i) * col_value(j) * row_scale(i) * col_scale(j)
+    return struct.unpack("<e", struct.pack("<e", v))[0]
+
+
+def scales_bytes(count, fn):
+    return array.array("f", [fn(i) for i in range(count)]).tobytes()
+
+
+def check_output(d, out_ptr, m, k, n):
+    positions = sample_positions(m, n)
+    bad = []
+    for i, j in positions:
+        got = d.value(out_ptr + 2 * (i * n + j), C.c_uint16)
+        got_f = struct.unpack("<e", struct.pack("<H", got))[0]
+        exp = expected_fp16(i, j, k)
+        if abs(got_f - exp) > max(0.01, abs(exp) * 0.01):
+            bad.append((i, j, got_f, exp))
+            if len(bad) >= 3:
+                break
+    if bad:
+        raise RuntimeError(f"output mismatch shape={(m, k, n)}: {bad}")
+    return len(positions)
+
+
+def measure(d, fn, target_ms=50.0, samples=7, warm_s=0.3):
+    from m13_cublas_lab import measure_adaptive
+
+    return measure_adaptive(d, fn, target_ms=target_ms, samples=samples, warm_s=warm_s)
+
+
+def launch(d, fn, grid_x, grid_y, threads, args):
+    params = (P * len(args))(*(C.cast(C.byref(x), P) for x in args))
+    d.launch(fn, grid_x, grid_y, 1, threads, 1, 1, 0, None, params, None)
+
+
+def run_track_a(d, fs, lane):
+    """cuBLAS TN INT8 -> int32, then scaling epilogue -> fp16."""
+    lib = C.CDLL("libcublas.so.12")
+    create = bind(lib, "cublasCreate_v2", [C.POINTER(P)])
+    destroy = bind(lib, "cublasDestroy_v2", [P])
+    gemm = bind(lib, "cublasGemmEx", [P, I, I, I, I, I, P, P, I, I, P, I, I, P, P, I, I, I, I])
+    h = P()
+    create(C.byref(h))
+    workspace = d.mem(128 * 1024 * 1024)
+    bind(lib, "cublasSetWorkspace_v2", [P, P, C.c_size_t])(h, P(workspace), 128 * 1024 * 1024)
+    rows = []
+    try:
+        for m, k, n in SHAPES:
+            validate_gemm_shape(m, k, n)
+            a_ptr, b_ptr = d.mem(m * k), d.mem(k * n)
+            c_ptr, out_ptr = d.mem(m * n * 4), d.mem(m * n * 2)
+            rs_ptr, cs_ptr = d.mem(m * 4), d.mem(n * 4)
+            try:
+                upload(d, a_ptr, a_bytes(m, k, 1))
+                upload(d, b_ptr, b_bytes(k, n))
+                upload(d, rs_ptr, scales_bytes(m, row_scale))
+                upload(d, cs_ptr, scales_bytes(n, col_scale))
+                alpha, beta = I(1), I(0)
+
+                def gemm_fn():
+                    gemm(h, 1, 0, m, n, k, C.byref(alpha), P(a_ptr), 3, k,
+                         P(b_ptr), 3, k, C.byref(beta), P(c_ptr), 10, m, 72, 99)
+
+                def epilogue_fn():
+                    launch(d, fs["epilogue_scale_colmajor"],
+                           (m + 1023) // 1024, n, 256,
+                           [U64(c_ptr), U64(rs_ptr), U64(cs_ptr), U64(out_ptr),
+                            U32(m), U32(n)])
+
+                def composite_fn():
+                    gemm_fn()
+                    epilogue_fn()
+
+                composite_fn()
+                d.sync()
+                checked = check_output(d, out_ptr, m, k, n)
+                for name, fn in (("cublas_gemm_only", gemm_fn),
+                                 ("epilogue_only", epilogue_fn),
+                                 ("cublas_plus_epilogue", composite_fn)):
+                    r = measure(d, fn)
+                    tops = 2 * m * n * k / (r["ms"] * 1e9)
+                    trace = TRACE_TOPS.get((m, k, n))
+                    rows.append({
+                        "lane": lane, "track_kind": "A", "variant": name,
+                        "shape": [m, k, n], "sampled_correct": True,
+                        "checked_elements": checked, "tops": tops,
+                        "trace_cutlass_tops": trace,
+                        "ratio_vs_trace": tops / trace if trace else None,
+                        "clock_after": sm_clock_mhz(), **r,
+                    })
+            finally:
+                for ptr in (a_ptr, b_ptr, c_ptr, out_ptr, rs_ptr, cs_ptr):
+                    d.free(ptr)
+    finally:
+        destroy(h)
+        d.free(workspace)
+    return rows
+
+
+def run_track_b(d, fs, lane):
+    """Small-tile WMMA INT8 GEMM candidates with fused scaling epilogue."""
+    rows = []
+    errors = []
+    for m, k, n in SHAPES:
+        validate_gemm_shape(m, k, n)
+        a_ptr, b_ptr, out_ptr = d.mem(m * k), d.mem(k * n), d.mem(m * n * 2)
+        rs_ptr, cs_ptr = d.mem(m * 4), d.mem(n * 4)
+        try:
+            upload(d, a_ptr, a_bytes(m, k, 1))
+            upload(d, b_ptr, b_bytes(k, n))
+            upload(d, rs_ptr, scales_bytes(m, row_scale))
+            upload(d, cs_ptr, scales_bytes(n, col_scale))
+            for name, (bm, bn, threads) in CANDIDATES.items():
+                if m % bm or n % bn or k % 32:
+                    errors.append({"lane": lane, "shape": [m, k, n], "variant": name,
+                                   "error": "shape not divisible by tile"})
+                    continue
+                try:
+                    def fn(name=name, bm=bm, bn=bn, threads=threads):
+                        launch(d, fs[name], n // bn, m // bm, threads,
+                               [U64(a_ptr), U64(b_ptr), U64(rs_ptr), U64(cs_ptr),
+                                U64(out_ptr), U32(m), U32(n), U32(k)])
+
+                    fn()
+                    d.sync()
+                    checked = check_output(d, out_ptr, m, k, n)
+                    r = measure(d, fn)
+                    tops = 2 * m * n * k / (r["ms"] * 1e9)
+                    trace = TRACE_TOPS.get((m, k, n))
+                    rows.append({
+                        "lane": lane, "track_kind": "B", "variant": name,
+                        "shape": [m, k, n], "sampled_correct": True,
+                        "checked_elements": checked, "tops": tops,
+                        "trace_cutlass_tops": trace,
+                        "ratio_vs_trace": tops / trace if trace else None,
+                        "clock_after": sm_clock_mhz(), **r,
+                    })
+                except Exception as exc:
+                    errors.append({"lane": lane, "shape": [m, k, n], "variant": name,
+                                   "error": f"{type(exc).__name__}: {exc}"})
+        finally:
+            for ptr in (a_ptr, b_ptr, out_ptr, rs_ptr, cs_ptr):
+                d.free(ptr)
+    return rows, errors
+
+
+def run_lane(payload):
+    lane = payload["lane"]
+    kind = payload["kind"]
+    cubin = base64.b64decode(payload["cubin_b64"], validate=True)
+    d = Driver()
+    started = time.time()
+    try:
+        names = ["epilogue_scale_colmajor", *CANDIDATES]
+        with module(d, cubin, names) as fs:
+            if kind == "A":
+                rows, errors = run_track_a(d, fs, lane), []
+            else:
+                rows, errors = run_track_b(d, fs, lane)
+    finally:
+        d.close()
+    return {
+        "track": f"{kind}{lane}", "lane": lane, "kind": kind,
+        "started_unix": started, "ended_unix": time.time(),
+        "rows": rows, "errors": errors,
+    }

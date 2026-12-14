@@ -16,7 +16,7 @@ if [[ "$ENTRY" == "m12_ncu_modal.py" ]]; then
   IS_M12=1
   export T4_M12_VOLUME_NAME="t4-m12-01-run"
 fi
-[[ "$ENTRY" == "modal_lab.py" || "$ENTRY" == "native_modal.py" || "$ENTRY" == "m12_profile_modal.py" || "$ENTRY" == "m12_ncu_modal.py" || "$ENTRY" == "m13_cublas_modal.py" ]] || exit 2
+[[ "$ENTRY" == "modal_lab.py" || "$ENTRY" == "native_modal.py" || "$ENTRY" == "m12_profile_modal.py" || "$ENTRY" == "m12_ncu_modal.py" || "$ENTRY" == "m13_cublas_modal.py" || "$ENTRY" == "m14_modal.py" ]] || exit 2
 # Fail closed on bounds: budget must be a finite non-negative number
 # (0 = uncapped by explicit policy; nan/inf/negative are rejected here and
 # again in Python), wall must be a positive bounded number of seconds.
