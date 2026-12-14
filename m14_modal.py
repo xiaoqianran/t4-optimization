@@ -88,17 +88,28 @@ def preflight(source, cutlass_source):
             include = Path(tmp) / "cutlass-3.5.1" / "include"
             csrc = Path(tmp) / "m14_cutlass.cu"
             csrc.write_text(cutlass_source)
-            so = Path(tmp) / "m14_cutlass.so"
-            cmd = [nvcc, "-shared", "-arch=sm_75", "-O3", "-std=c++17",
-                   "-Xptxas=-v", f"-I{include}", str(csrc), "-o", str(so)]
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-            if r.returncode:
-                raise RuntimeError("cutlass nvcc: " + r.stderr[-4000:])
+            configs = ["cutlass_128x64_s2", "cutlass_128x128_s2",
+                       "cutlass_64x128_s2", "cutlass_64x64_s2",
+                       "cutlass_128x64_s3", "cutlass_256x64_s2",
+                       "cutlass_64x256_s2", "cutlass_128x128_w128_s2"]
+            libraries = {}
+            compile_report = {}
+            for idx, name in enumerate(configs):
+                so = Path(tmp) / f"{name}.so"
+                cmd = [nvcc, "-shared", "-arch=sm_75", "-O3", "-std=c++17",
+                       "-Xcompiler", "-fPIC", f"-DM14_CONFIG={idx}",
+                       f"-I{include}", str(csrc), "-o", str(so)]
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+                compile_report[name] = r.returncode == 0
+                if r.returncode == 0:
+                    libraries[name] = base64.b64encode(so.read_bytes()).decode("ascii")
+            if not libraries:
+                raise RuntimeError(f"no CUTLASS config instantiated: {compile_report}")
             cutlass = {
                 "available": True,
                 "tarball_sha256": digest,
-                "so_b64": base64.b64encode(so.read_bytes()).decode("ascii"),
-                "compile_log_tail": r.stderr[-3000:],
+                "compile_report": compile_report,
+                "libraries": libraries,
             }
         except Exception as exc:
             cutlass = {"available": False, "error": f"{type(exc).__name__}: {exc}"[:2000]}
@@ -166,7 +177,7 @@ def main(run_id: str, budget: float = 0.0):
         info = preflight.remote(Path("kernels/m14.cu").read_text(), Path("kernels/m14_cutlass.cu").read_text())
         public = {k: v for k, v in info.items() if k != "cubin_b64"}
         if isinstance(public.get("cutlass"), dict):
-            public["cutlass"] = {k: v for k, v in public["cutlass"].items() if k != "so_b64"}
+            public["cutlass"] = {k: v for k, v in public["cutlass"].items() if k != "libraries"}
         atomic_json(root / "preflight.json", public)
         if not info.get("python_import") or info.get("gpu_allocated"):
             raise RuntimeError(f"CPU preflight failed: {public}")
@@ -176,7 +187,7 @@ def main(run_id: str, budget: float = 0.0):
             [{"kind": "A", "lane": i, "cubin_b64": info["cubin_b64"]}
              for i in range(LANES_PER_TRACK)]
             + [{"kind": "B", "lane": i, "cubin_b64": info["cubin_b64"],
-                "cutlass_so_b64": info.get("cutlass", {}).get("so_b64")}
+                "cutlass_libraries": info.get("cutlass", {}).get("libraries")}
                for i in range(LANES_PER_TRACK)]
         )
         for result in probe.map(payloads, order_outputs=False, return_exceptions=True):

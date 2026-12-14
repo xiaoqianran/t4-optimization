@@ -188,26 +188,23 @@ def run_track_a(d, fs, lane):
     return rows
 
 
-CUTLASS_CANDIDATES = ("cutlass_64x64", "cutlass_128x64", "cutlass_64x128", "cutlass_128x128")
-
-
-def run_track_b(d, fs, lane, cutlass_so_b64=None):
+def run_track_b(d, fs, lane, cutlass_libraries=None):
     """Small-tile WMMA INT8 GEMM candidates with fused scaling epilogue."""
     rows = []
     errors = []
-    cutlass_lib = None
-    if cutlass_so_b64:
+    cutlass_libs = {}
+    if cutlass_libraries:
         import os
         import tempfile
 
-        fd, path = tempfile.mkstemp(suffix=".so")
-        with os.fdopen(fd, "wb") as f:
-            f.write(base64.b64decode(cutlass_so_b64, validate=True))
-        cutlass_lib = C.CDLL(path)
-        for name in CUTLASS_CANDIDATES:
-            fn = getattr(cutlass_lib, name)
-            fn.argtypes = [P, P, P, I, I, I, P, C.c_size_t, P]
-            fn.restype = I
+        for name, so_b64 in sorted(cutlass_libraries.items()):
+            fd, path = tempfile.mkstemp(suffix=".so")
+            with os.fdopen(fd, "wb") as f:
+                f.write(base64.b64decode(so_b64, validate=True))
+            lib = C.CDLL(path)
+            lib.cutlass_candidate.argtypes = [P, P, P, I, I, I, P, C.c_size_t, P]
+            lib.cutlass_candidate.restype = I
+            cutlass_libs[name] = lib.cutlass_candidate
     for m, k, n in SHAPES:
         validate_gemm_shape(m, k, n)
         a_ptr, b_ptr, out_ptr = d.mem(m * k), d.mem(k * n), d.mem(m * n * 2)
@@ -247,10 +244,8 @@ def run_track_b(d, fs, lane, cutlass_so_b64=None):
                 except Exception as exc:
                     errors.append({"lane": lane, "shape": [m, k, n], "variant": name,
                                    "error": f"{type(exc).__name__}: {exc}"})
-            if cutlass_lib is not None:
-                for name in CUTLASS_CANDIDATES:
+            for name, lib_fn in cutlass_libs.items():
                     try:
-                        lib_fn = getattr(cutlass_lib, name)
 
                         def cutlass_fn(lib_fn=lib_fn):
                             rc = lib_fn(P(a_ptr), P(b_ptr), P(c_ptr), m, n, k,
@@ -297,7 +292,7 @@ def run_lane(payload):
             if kind == "A":
                 rows, errors = run_track_a(d, fs, lane), []
             else:
-                rows, errors = run_track_b(d, fs, lane, payload.get("cutlass_so_b64"))
+                rows, errors = run_track_b(d, fs, lane, payload.get("cutlass_libraries"))
     finally:
         d.close()
     return {
