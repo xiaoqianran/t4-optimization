@@ -107,16 +107,28 @@ def run_track_a(d, fs, lane):
                            [U64(c_ptr), U64(rs_ptr), U64(cs_ptr), U64(out_ptr),
                             U32(m), U32(n)])
 
+                def epilogue_tiled_fn():
+                    launch(d, fs["epilogue_scale_tiled"],
+                           (m + 63) // 64, (n + 15) // 16, 256,
+                           [U64(c_ptr), U64(rs_ptr), U64(cs_ptr), U64(out_ptr),
+                            U32(m), U32(n)])
+
                 def composite_fn():
                     gemm_fn()
                     epilogue_fn()
 
-                composite_fn()
+                def composite_tiled_fn():
+                    gemm_fn()
+                    epilogue_tiled_fn()
+
+                composite_tiled_fn()
                 d.sync()
                 checked = check_output(d, out_ptr, m, k, n)
                 for name, fn in (("cublas_gemm_only", gemm_fn),
                                  ("epilogue_only", epilogue_fn),
-                                 ("cublas_plus_epilogue", composite_fn)):
+                                 ("epilogue_tiled_only", epilogue_tiled_fn),
+                                 ("cublas_plus_epilogue", composite_fn),
+                                 ("cublas_plus_epilogue_tiled", composite_tiled_fn)):
                     r = measure(d, fn)
                     tops = 2 * m * n * k / (r["ms"] * 1e9)
                     trace = TRACE_TOPS.get((m, k, n))
@@ -191,7 +203,7 @@ def run_lane(payload):
     d = Driver()
     started = time.time()
     try:
-        names = ["epilogue_scale_colmajor", *CANDIDATES]
+        names = ["epilogue_scale_colmajor", "epilogue_scale_tiled", *CANDIDATES]
         with module(d, cubin, names) as fs:
             if kind == "A":
                 rows, errors = run_track_a(d, fs, lane), []

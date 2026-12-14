@@ -1,0 +1,19 @@
+{
+  "python_import": true,
+  "gpu_allocated": false,
+  "cubin_sha256": "fe0d9f6fb14edbcdba14500385703a6c7502914228d87804ae7a7fe53d82f3aa",
+  "source_sha256": "c808c9049fb732d867fbb65e208bfed15f35de935558b78118d6acf533558141",
+  "sass_counts": {
+    "IMMA": 112,
+    "HMMA": 0,
+    "LDSM": 30
+  },
+  "registers_per_thread": {
+    "gemm_32x64": 81,
+    "gemm_64x128": 86,
+    "gemm_128x64": 86,
+    "gemm_64x64": 90,
+    "epilogue_scale_colmajor": 16
+  },
+  "compile_log_tail": "ptxas info    : 0 bytes gmem\nptxas info    : Compiling entry function 'gemm_32x64' for 'sm_75'\nptxas info    : Function properties for gemm_32x64\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 81 registers, 11264 bytes smem, 404 bytes cmem[0]\nptxas info    : Compiling entry function 'gemm_64x128' for 'sm_75'\nptxas info    : Function properties for gemm_64x128\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 86 registers, 38912 bytes smem, 404 bytes cmem[0]\nptxas info    : Compiling entry function 'gemm_128x64' for 'sm_75'\nptxas info    : Function properties for gemm_128x64\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 86 registers, 38912 bytes smem, 404 bytes cmem[0]\nptxas info    : Compiling entry function 'gemm_64x64' for 'sm_75'\nptxas info    : Function properties for gemm_64x64\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 90 registers, 20480 bytes smem, 404 bytes cmem[0]\nptxas info    : Compiling entry function 'epilogue_scale_colmajor' for 'sm_75'\nptxas info    : Function properties for epilogue_scale_colmajor\n    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads\nptxas info    : Used 16 registers, 392 bytes cmem[0]\n"
+}
