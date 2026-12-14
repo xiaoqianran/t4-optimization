@@ -22,9 +22,7 @@ from m12_profile.ncu_filter import (
 
 
 RUN_ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
-# Canonical Phase20 dev input hash; must match m12_profile/phase20/hot20.py
-# EXPECTED["dev"] and the workload summary, or the run is not complete.
-EXPECTED_INPUT_SHA256 = "cdf94ec90af620ec46cbd3d74b5a327baf28be42436c0443e1d20181ffb6d435"
+from harness import EXPECTED_INPUT_SHA256  # canonical hash; see harness.py
 VOLUME_NAME = os.environ.get("T4_M12_VOLUME_NAME", "t4-m12-01-run")
 NCU_SECTIONS = (
     "LaunchStats", "Occupancy", "SpeedOfLight",
@@ -58,7 +56,7 @@ image = (
         "python -c \"import zipfile; zipfile.ZipFile('/tmp/triton-turing.whl').extractall('/opt/t4-fork')\"; "
         "python -c \"from pathlib import Path; [p.chmod(p.stat().st_mode | 0o111) for p in Path('/opt/t4-fork').rglob('*') if p.is_file() and p.name in ('ptxas','ptxas-blackwell')]\""
     )
-    .add_local_python_source("sm75_lab", "native_lab", copy=True)
+    .add_local_python_source("sm75_lab", "native_lab", "harness", "lab_config", copy=True)
     .add_local_dir("m12_profile", "/opt/m12_profile", copy=True)
     .env({"PYTHONPATH": "/opt/t4-fork:/opt:/opt/m12_profile:/opt/m12_profile/phase20:/root"})
 )
@@ -93,7 +91,7 @@ def sha256_file(path):
 
 def source_hashes():
     paths = [
-        "m12_ncu_modal.py", "run_modal.sh", "record_run.py", "lab_config.py",
+        "m12_ncu_modal.py", "run_modal.sh", "record_run.py", "lab_config.py", "harness.py",
         "m12_profile/analyze_m12_01.py", "m12_profile/ncu_workload.py",
         "m12_profile/analyze_ncu_report.py",
         "m12_profile/ncu_filter.py", "m12_profile/tests/test_analyze_m12_01.py",
@@ -439,7 +437,7 @@ def ncu_replay(run_id: str):
 
 @app.local_entrypoint()
 def main(run_id: str, budget: float = 0.0):
-    from lab_config import validate_budget
+    from harness import validate_budget
     validate_budget(budget, ESTIMATED_COST)
     if not RUN_ID_RE.fullmatch(run_id):
         raise ValueError("invalid run ID")

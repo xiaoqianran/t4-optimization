@@ -1,5 +1,7 @@
 # Continuation checkpoint and decision ledger
 
+> 2026-12-14 起续接入口改为仓库根目录 `ledger.md`；本文件保留历史决策细节，其 M12 前沿描述已被账本取代。
+
 ## Historical Kaggle checkpoint (2026-12-12 UTC)
 - Read [hot-baseline.md](hot-baseline.md) for exact Phase18–20 evidence, source hashes, protocol, and unresolved archive/release. Phase20 Notebook v27 saved with outputs; three continuous periods independently audited (128307 valid executions); remote archives created, CNB raw transfer and release not yet confirmed. Session381870151 still connected at last check, model workers exited, 0 MiB both cards. Before a new **Kaggle** allocation, reconcile the existing Kaggle-owned session and complete archive/release using `kaggle-runtime`; check live state, never treat this historical checkpoint as release proof. This Kaggle checkpoint does not block independent Modal work.
 - **Stable baseline:** A 5292.10 output t/s in 120s, A/A spread 0.56%. Independent 300s held-out A 5297.6767 t/s, 1589303 tokens, 42029 completions, all 24288 unique devtest IDs, five 60s blocks spread 1.44%, target6000=false. Completion-credit with replay, not unique production throughput.
@@ -21,7 +23,7 @@
 
 | Prefill cadence2 | Tested; do not adopt | Phase20 A 5292.10 vs B 5286.35 t/s, both paired gains <2%; retain cadence1. No reason to repeat without fresh evidence. |
 
-## Next research: Modal trace attribution (M12-01, pending)
+## Next research: Modal trace attribution (historical; superseded by ledger.md)
 Read [research-roadmap.md](research-roadmap.md) and [modal-m12.md](modal-m12.md). M12-00 has a qualified single-T4 A/A and a real Torch Profiler trace. Next, finish conservative launch-correlation and phase attribution, validate Nsight Compute access on the trace-selected kernels, then nominate only one evidence-backed candidate. Do not rerun the same A/A or repeat image-build/debug work. Targeted Turing Kernel Lab remains a proposed research system, not yet qualified. INT4/W4A16 and SM75-compatible attention backends are separate research axes; do not sweep or assume speedups. KernelBench/KernelAgent are a proposed reusable research system, not installed or qualified. Use pinned source review, CPU compile gates, small real shape microbench, full-model same-session qualification, and only then 300s held-out. Never launch GPU solely to update Skill or to prove a repeated negative result. Preserve successful and unsuccessful candidates in registry. No project-wide global optimum claim.
 
 ## Decision report for every subsequent experiment

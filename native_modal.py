@@ -2,7 +2,8 @@
 import hashlib,json,os,re,subprocess,tempfile,time,traceback
 from pathlib import Path
 import modal
-from lab_config import RATE,validate_budget,validate_preflight
+from lab_config import RATE
+from harness import rows_complete,validate_budget,validate_preflight
 
 from sm75_lab import M08_TRACKS, HOT_TRACKS
 from memory_lab import TRACKS as M09_TRACKS, CHAIN_TRACKS
@@ -12,7 +13,7 @@ SUITES={"m07":("memory","compute"),"m08":M08_TRACKS,"m08h":HOT_TRACKS,"m09":M09_
 TIMEOUT,STARTUP,TAIL=75,25,5
 app=modal.App("t4-optimization-native")
 image_id=os.getenv("T4_LAB_NATIVE_IMAGE_ID","im-QufbPbkJiY57ZDfoZ6eG0O")
-image=modal.Image.from_id(image_id).add_local_python_source("native_lab","lab_config","sm75_lab","memory_lab","attention_lab","int4_lab")
+image=modal.Image.from_id(image_id).add_local_python_source("native_lab","lab_config","harness","sm75_lab","memory_lab","attention_lab","int4_lab")
 
 @app.function(image=image,cpu=1,memory=2048,max_containers=1,min_containers=0,scaledown_window=5,retries=0,timeout=45,startup_timeout=20,single_use_containers=True)
 def preflight(suite,source=None,ref_source=None):
@@ -58,7 +59,6 @@ def atomic(path,data):
 
 @app.local_entrypoint()
 def main(run_id:str,budget:float=0.0,suite:str="m07"):
-    from record_run import valid_row
     tracks=SUITES[suite]
     if not re.fullmatch(r"[a-zA-Z0-9_-]+",run_id):raise ValueError("invalid run id")
     estimate=len(tracks)*(TIMEOUT+STARTUP+TAIL)*RATE+70*(.0000131+2*.00000222)
@@ -105,5 +105,5 @@ def main(run_id:str,budget:float=0.0,suite:str="m07"):
             results.append(r);atomic(root/"partial.json",results)
             print("RESULT",r.get("track"),len(r.get("rows",[])),r.get("fatal",""),flush=True)
     finally:atomic(root/"results.json",results)
-    if len(results)!=len(tracks) or any(r.get("fatal") or not r.get("rows") or any(not valid_row(x) for x in r["rows"]) for r in results):
+    if not rows_complete(results,tracks):
         raise RuntimeError("native probe incomplete; inspect results")

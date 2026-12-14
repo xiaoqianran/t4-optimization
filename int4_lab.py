@@ -12,6 +12,7 @@ import tempfile
 import time
 from pathlib import Path
 
+from harness import validate_int4_case
 from native_lab import Driver,bind,P,I,U32,U64
 from sm75_lab import module,buffers,read,upload,hot_measure,telemetry
 
@@ -53,6 +54,7 @@ def cpu_preflight(source,ref_source):
         if cr.returncode:raise RuntimeError("g++ reference: "+cr.stderr[-2000:])
         records={}
         for track,cases in CASES.items():
+            for case in cases:validate_int4_case(case)
             records[track]=[]
             for case in cases:
                 raw=subprocess.run([str(exe),*map(str,case)],capture_output=True,check=True,timeout=20).stdout

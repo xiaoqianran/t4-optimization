@@ -2,8 +2,10 @@
 
 SM75/Turing 专项研究：从上游源码与硬件机制出发，单卡同机对照、可复现微基准、原始证据及 Agent Skill。
 
-[研究进度总览](reports/T4-RESEARCH-STATUS-2026-12-13.md) · [研究路线图](ROADMAP.md) · [上游源码审计](research/upstreams.md) · [实验索引](runs/INDEX.md)
+[决策账本（续接先读）](ledger.md) · [研究进度总览](reports/T4-RESEARCH-STATUS-2026-12-13.md) · [研究路线图](ROADMAP.md) · [上游源码审计](research/upstreams.md) · [实验索引](runs/INDEX.md)
 
+- ledger.md: 决策账本，单一续接入口。
+- harness.py: 运行合同、生命周期状态与形状注册表的单一定义处。
 - t4lab.py: 后端无关的六路 GPU 微基准。
 - modal_lab.py: 一次性有界 Modal 实验，CPU 依赖预检通过才分配 GPU，无部署、无自动重试。
 - native_lab.py / sm75_lab.py / memory_lab.py: 原生 CUDA Driver API、PTX、cuBLAS，机制实验不依赖 PyTorch。
@@ -48,17 +50,17 @@ python t4lab.py --track memory
 
 默认使用固定标签 PyTorch 2.6.0/CUDA 12.4 镜像，先在无 GPU 的容器中校验 PyTorch、Triton 和 SM75 编译支持；可显式指定已验证的 T4_LAB_IMAGE_ID。六个方向各自单卡独立运行，同一方向内的候选和基线共用该卡。不同容器的结果不得直接作为严格 A/B。
 
-本阶段仅为微基准筛选：采样正确性、CUDA Event 延迟、离散度与硬件标识。INT4 仅为未融合的 W4A16 解包参照，Split-KV 仅为数学参照，并非原生 INT4 Tensor Core 或生产 PagedAttention 算子。
+本阶段仅为微基准筛选：采样正确性、CUDA Event 延迟、离散度与硬件标识。M11 已有原生 INT4/W4A16/W4A4 机制微基准（84/84 全输出校验），但均为受控实验实现、非生产 dispatch 算子；Split-KV 仅为数学参照，并非生产 PagedAttention 算子。
 
-每次实验保存 intent、preflight、partial、results、app-info 和 containers；只有 App 已停止且所属容器列表为空才能核销。预算参数是资源费用预测，并非 Modal 的硬消费上限。
+每次实验保存 intent、preflight、partial、results、app-info 和 containers；只有 App 已停止、所属与账户容器列表均为空且临时 Volume 已核销才能核销。预算参数是资源费用预测，并非 Modal 的硬消费上限。
 
 镜像导入超时不代表 T4 不支持某算法。M07 首轮发现历史 CUDA 镜像缺少 PyTorch，第二轮标准 PyTorch 镜像导入在 160 秒内未完成；需核销该 App 和镜像构建容器后再尝试原生路径。
 
 M08 的 ABBA 仅为同卡短时机制筛选；完整输出校验仅限构造输入。独立热态重复、实际 kernel trace、动态布局准备成本和模型质量是进一步资格门禁。每次结束后更新实验索引、SUMMARY 和 skill 决策，中文 Conventional Commits 提交推送。
 
 M10 uses small CPU reference executable + digest transfer, rather than large RPC reference arrays. CPU computes independent dense reference, GPU worker reconstructs and verifies hashes before timing. M10-01 dispatch stalled and was stopped; M10-02/03 completed 142 full-output checks. See run summaries for scoped decisions and rejected candidates.
-## M12-01：Modal 定点 NCU
+## M12 NCU 定点（已完成，run M12-20261214-03）
 
-运行命令：`bash run_modal.sh M12-20261214-03 0 5400 m12_ncu_modal.py`。
+新运行必须使用新的 run ID，例如：`bash run_modal.sh M12-YYYYMMDD-NEW 0 5400 m12_ncu_modal.py`（已完成的 run ID 不得重跑）。
 
 先在 Modal CPU Function 中恢复固定 Phase20 输入、运行 SM75 编译门禁并核验 NCU CLI；只有 CPU 预检通过后才申请一张短时 T4。NCU 只捕获 Trace 中 Mixed GemmShape 128x128x64 与 Decode GemmShape 128x128x128 的第 400 次调用，不把诊断运行当作吞吐基线。实验结束由 run_modal.sh 独立核验 App、Container 和临时 Volume 释放。

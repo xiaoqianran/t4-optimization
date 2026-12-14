@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 class M12ContractTest(unittest.TestCase):
     def test_input_hash_is_full_sha256_and_matches_hot20(self):
         modal_src = (ROOT / "m12_ncu_modal.py").read_text()
-        match = re.search(r'EXPECTED_INPUT_SHA256 = "([0-9a-f]+)"', modal_src)
+        harness_src = (ROOT / "harness.py").read_text()
+        match = re.search(r'EXPECTED_INPUT_SHA256 = "([0-9a-f]+)"', harness_src)
         self.assertIsNotNone(match)
         self.assertEqual(len(match.group(1)), 64)
         hot20 = (ROOT / "m12_profile/phase20/hot20.py").read_text()

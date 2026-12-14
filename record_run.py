@@ -11,9 +11,7 @@ def load(path):
     except (OSError, ValueError):
         return None
 
-def valid_row(row):
-    if row.get("error") or row.get("full_correct") is False or row.get("sampled_correct") is False:return False
-    return row.get("full_correct") is True or row.get("sampled_correct") is True or row.get("status")=="pass"
+from harness import valid_row  # single contract definition; see harness.py
 
 def record(root, exit_code):
     root=Path(root)

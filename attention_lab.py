@@ -13,6 +13,7 @@ import tempfile
 import time
 from pathlib import Path
 
+from harness import validate_attention_case
 from native_lab import Driver,bind,P,I,U32,U64
 from sm75_lab import module,buffers,read,upload,hot_measure,attribute,telemetry
 
@@ -47,6 +48,7 @@ def compile_reference(exe,source=Path("kernels/attention_ref.cpp")):
 def prepare(track,exe,keep_ref=True):
     data=[]
     for case in CASES[track]:
+        validate_attention_case(case)
         raw=b"".join(inputs(case))
         start=time.monotonic()
         r=subprocess.run([str(exe),*map(str,case[:6])],input=raw,capture_output=True,check=True,timeout=25)

@@ -42,7 +42,7 @@ image = (
         "python -c \"import zipfile; zipfile.ZipFile('/tmp/triton-turing.whl').extractall('/opt/t4-fork')\"; "
         "python -c \"from pathlib import Path; [p.chmod(p.stat().st_mode | 0o111) for p in Path('/opt/t4-fork').rglob('*') if p.is_file() and p.name in ('ptxas','ptxas-blackwell')]\""
     )
-    .add_local_python_source("sm75_lab", "native_lab", copy=True)
+    .add_local_python_source("sm75_lab", "native_lab", "harness", "lab_config", copy=True)
     .add_local_dir("m12_profile", "/opt/m12_profile", copy=True)
     .run_commands("python -m pip install --no-deps -e /opt/m12_profile/plugin")
     .env({"PYTHONPATH": "/opt/t4-fork:/opt:/opt/m12_profile:/opt/m12_profile/phase20:/root"})
@@ -70,7 +70,7 @@ def atomic_json(path, obj):
 
 def source_hashes():
     paths = [
-        "m12_profile_modal.py", "run_modal.sh", "record_run.py", "analyze_m12.py", "lab_config.py",
+        "m12_profile_modal.py", "run_modal.sh", "record_run.py", "analyze_m12.py", "lab_config.py", "harness.py",
         "sm75_lab.py", "native_lab.py",
         "m12_profile/runner.py", "m12_profile/metrics.py",
         "m12_profile/phase20/prepare19.py", "m12_profile/phase20/hot20.py",
@@ -195,7 +195,7 @@ def profile_t4(run_id: str):
 
 @app.local_entrypoint()
 def main(run_id: str, budget: float = 0.0):
-    from lab_config import validate_budget
+    from harness import validate_budget
     validate_budget(budget, ESTIMATED_COST)
     if not RUN_ID_RE.fullmatch(run_id):
         raise ValueError("invalid run ID")
