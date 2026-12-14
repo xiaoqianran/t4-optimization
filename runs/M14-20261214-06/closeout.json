@@ -1,0 +1,38 @@
+{
+  "run_id": "M14-20261214-06",
+  "exit_code": 0,
+  "status": "microbench_complete",
+  "app_id": "ap-dsdFm3ZwCgllu84Bp6f5EL",
+  "release_verified": true,
+  "account_empty": true,
+  "volume_name": null,
+  "volume_deleted": true,
+  "expected_tracks": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "B0",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "returned_tracks": [
+    "B1",
+    "B0",
+    "B2",
+    "B3",
+    "A2",
+    "A3",
+    "A1",
+    "A0"
+  ],
+  "rows": 208,
+  "correct_rows": 208,
+  "full_correct_rows": 0,
+  "results_file": "results.json",
+  "results_sha256": "a179bec78a43f3f3bc08791d5569543ab863a0c456ab04cf37e750aeb7fba171",
+  "git_revision": "e0e2a211928ecefb2e02837f4f008258114256d6",
+  "estimated_resource_cost": 1.144968,
+  "actual_billed_cost": null
+}

@@ -44,11 +44,11 @@ extern "C" int cutlass_64x64(const int8_t* a, const int8_t* b, int32_t* c,
 }
 extern "C" int cutlass_128x64(const int8_t* a, const int8_t* b, int32_t* c,
     int m, int n, int k, void* ws, size_t ws_bytes, cudaStream_t stream) {
-    return run_gemm<128, 64, 64, 64, 32, 3>(a, b, c, m, n, k, ws, ws_bytes, stream);
+    return run_gemm<128, 64, 64, 64, 32, 2>(a, b, c, m, n, k, ws, ws_bytes, stream);
 }
 extern "C" int cutlass_64x128(const int8_t* a, const int8_t* b, int32_t* c,
     int m, int n, int k, void* ws, size_t ws_bytes, cudaStream_t stream) {
-    return run_gemm<64, 128, 64, 32, 64, 3>(a, b, c, m, n, k, ws, ws_bytes, stream);
+    return run_gemm<64, 128, 64, 32, 32, 2>(a, b, c, m, n, k, ws, ws_bytes, stream);
 }
 extern "C" int cutlass_128x128(const int8_t* a, const int8_t* b, int32_t* c,
     int m, int n, int k, void* ws, size_t ws_bytes, cudaStream_t stream) {

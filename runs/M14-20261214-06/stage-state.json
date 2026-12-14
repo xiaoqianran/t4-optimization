@@ -1,0 +1,56 @@
+{
+  "run_id": "M14-20261214-06",
+  "started_unix": 1797245321.443253,
+  "stages": {
+    "intent": {
+      "status": "pass",
+      "unix": 1797245321.4482636
+    },
+    "preflight": {
+      "status": "pass",
+      "unix": 1797245347.5522673,
+      "detail": {
+        "cutlass": {
+          "available": false,
+          "error": "RuntimeError: cutlass nvcc: expression>, void>::type>::SelectBase<cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, void> [with ElementA=int8_t, LayoutA=cutlass::layout::RowMajor, kAlignmentA=16, ElementB=int8_t, LayoutB=cutlass::layout::ColumnMajor, kAlignmentB=16, ElementC=int32_t, LayoutC=cutlass::layout::RowMajor, ElementAccumulator=int32_t, OperatorClass=cutlass::arch::OpClassTensorOp, ArchTag=cutlass::arch::Sm75, ThreadblockShape=cutlass::gemm::GemmShape<64, 128, 64>, WarpShape=cutlass::gemm::GemmShape<32, 64, 64>, InstructionShape=cutlass::gemm::GemmShape<8, 8, 16>, EpilogueOutputOp=cutlass::epilogue::thread::LinearCombination<int32_t, 1, int32_t, float, cutlass::epilogue::thread::ScaleType::Default, cutlass::FloatRoundStyle::round_to_nearest, int32_t>, ThreadblockSwizzle=cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, Stages=3, Operator=cutlass::arch::OpMultiplyAddSaturate, SharedMemoryClear=cutlass::gemm::SharedMemoryClearOption::kNone, GatherA=false, GatherB=false, ScatterD=false, PermuteDLayout=cutlass::layout::NoPermute, PermuteALayout=cutlass::layout::NoPermute, PermuteBLayout=cutlass::layout::NoPermute]\" has no member \"Params\"\n      params_ = typename GemmKernel::Params(args, device_sms, sm_occupancy);\n                                     ^\n          detected during:\n            instantiation of \"cutlass::Status cutlass::gemm::device::GemmUniversalBase<GemmKernel_>::init_params(const cutlass::gemm::device::GemmUniversalBase<GemmKernel_>::Arguments &, cutlass::CudaHostAdapter *) [with GemmKernel_=cutlass::gemm::kernel::DefaultGemmUniversal<int8_t, cutlass::layout::RowMajor, cutlass::ComplexTransform::kNone, 16, int8_t, cutlass::layout::ColumnMajor, cutlass::ComplexTransform::kNone, 16, int32_t, cutlass::layout::RowMajor, int32_t, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<64, 128, 64>, cutlass::gemm::GemmShape<32, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::thread::Linear"
+        },
+        "python_import": true,
+        "gpu_allocated": false,
+        "cubin_sha256": "c9b54e2e3b29e52ab38e080bc2a20aad8f86b4dd8d9592db27f29ab10bae17a7",
+        "source_sha256": "b242e7e0749aa699b50de77f59e0db278415a7e859b04cf573c6dbe62589d754",
+        "sass_counts": {
+          "IMMA": 224,
+          "HMMA": 0,
+          "LDSM": 60
+        },
+        "registers_per_thread": {
+          "epilogue_scale_rowmajor": 18,
+          "epilogue_scale_tiled": 34,
+          "gemm_32x64": 69,
+          "gemm_64x128": 80,
+          "gemm_128x64": 80,
+          "gemm_64x64": 79,
+          "epilogue_scale_colmajor": 16
+        },
+        "compile_log_tail": "expression>, void>::type>::SelectBase<cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, void> [with ElementA=int8_t, LayoutA=cutlass::layout::RowMajor, kAlignmentA=16, ElementB=int8_t, LayoutB=cutlass::layout::ColumnMajor, kAlignmentB=16, ElementC=int32_t, LayoutC=cutlass::layout::RowMajor, ElementAccumulator=int32_t, OperatorClass=cutlass::arch::OpClassTensorOp, ArchTag=cutlass::arch::Sm75, ThreadblockShape=cutlass::gemm::GemmShape<64, 128, 64>, WarpShape=cutlass::gemm::GemmShape<32, 64, 64>, InstructionShape=cutlass::gemm::GemmShape<8, 8, 16>, EpilogueOutputOp=cutlass::epilogue::thread::LinearCombination<int32_t, 1, int32_t, float, cutlass::epilogue::thread::ScaleType::Default, cutlass::FloatRoundStyle::round_to_nearest, int32_t>, ThreadblockSwizzle=cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, Stages=3, Operator=cutlass::arch::OpMultiplyAddSaturate, SharedMemoryClear=cutlass::gemm::SharedMemoryClearOption::kNone, GatherA=false, GatherB=false, ScatterD=false, PermuteDLayout=cutlass::layout::NoPermute, PermuteALayout=cutlass::layout::NoPermute, PermuteBLayout=cutlass::layout::NoPermute]\" has no member \"Params\"\n      params_ = typename GemmKernel::Params(args, device_sms, sm_occupancy);\n                                     ^\n          detected during:\n            instantiation of \"cutlass::Status cutlass::gemm::device::GemmUniversalBase<GemmKernel_>::init_params(const cutlass::gemm::device::GemmUniversalBase<GemmKernel_>::Arguments &, cutlass::CudaHostAdapter *) [with GemmKernel_=cutlass::gemm::kernel::DefaultGemmUniversal<int8_t, cutlass::layout::RowMajor, cutlass::ComplexTransform::kNone, 16, int8_t, cutlass::layout::ColumnMajor, cutlass::ComplexTransform::kNone, 16, int32_t, cutlass::layout::RowMajor, int32_t, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<64, 128, 64>, cutlass::gemm::GemmShape<32, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::thread::LinearCombination<int32_t, 1, int32_t, float, cutlass::epilogue::thread::ScaleType::Default, cutlass::FloatRoundStyle::round_to_nearest, int32_t>, cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, 3, cutlass::arch::OpMultiplyAddSaturate, cutlass::gemm::SharedMemoryClearOption::kNone, false, false, false, cutlass::layout::NoPermute, cutlass::layout::NoPermute, cutlass::layout::NoPermute, void>::SelectBase<cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, void>]\" at line 314\n            instantiation of \"size_t cutlass::gemm::device::GemmUniversalBase<GemmKernel_>::get_workspace_size(const cutlass::gemm::device::GemmUniversalBase<GemmKernel_>::Arguments &, cutlass::CudaHostAdapter *) [with GemmKernel_=cutlass::gemm::kernel::DefaultGemmUniversal<int8_t, cutlass::layout::RowMajor, cutlass::ComplexTransform::kNone, 16, int8_t, cutlass::layout::ColumnMajor, cutlass::ComplexTransform::kNone, 16, int32_t, cutlass::layout::RowMajor, int32_t, cutlass::arch::OpClassTensorOp, cutlass::arch::Sm75, cutlass::gemm::GemmShape<64, 128, 64>, cutlass::gemm::GemmShape<32, 64, 64>, cutlass::gemm::GemmShape<8, 8, 16>, cutlass::epilogue::thread::LinearCombination<int32_t, 1, int32_t, float, cutlass::epilogue::thread::ScaleType::Default, cutlass::FloatRoundStyle::round_to_nearest, int32_t>, cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, 3, cutlass::arch::OpMultiplyAddSaturate, cutlass::gemm::SharedMemoryClearOption::kNone, false, false, false, cutlass::layout::NoPermute, cutlass::layout::NoPermute, cutlass::layout::NoPermute, void>::SelectBase<cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<1>, void>]\" at line 33 of /tmp/tmpb31hkf82/m14_cutlass.cu\n            instantiation of \"int run_gemm<BM,BN,BK,WM,WN,STAGES>(const int8_t *, const int8_t *, int32_t *, int, int, int, void *, size_t, cudaStream_t) [with BM=64, BN=128, BK=64, WM=32, WN=64, STAGES=3]\" at line 51 of /tmp/tmpb31hkf82/m14_cutlass.cu\n\n61 errors detected in the compilation of \"/tmp/tmpb31hkf82/m14_cutlass.cu\".\n"
+      }
+    },
+    "execute": {
+      "status": "pass",
+      "unix": 1797245407.6277194
+    },
+    "archive": {
+      "status": "pass",
+      "unix": 1797245407.6315477
+    },
+    "analyze": {
+      "status": "pending"
+    },
+    "release": {
+      "status": "pending"
+    },
+    "closeout": {
+      "status": "pending"
+    }
+  }
+}
