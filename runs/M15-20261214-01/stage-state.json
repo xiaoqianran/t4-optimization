@@ -1,0 +1,66 @@
+{
+  "run_id": "M15-20261214-01",
+  "started_unix": 1797246373.2457514,
+  "stages": {
+    "intent": {
+      "status": "pass",
+      "unix": 1797246373.2511022
+    },
+    "preflight": {
+      "status": "pass",
+      "unix": 1797246460.256731,
+      "detail": {
+        "cutlass": {
+          "available": true,
+          "tarball_sha256": "20b7247cda2d257cbf8ba59ba3ca40a9211c4da61a9c9913e32b33a2c5883a36",
+          "compile_report": {
+            "cutlass_128x64_s2": true,
+            "cutlass_128x128_s2": true,
+            "cutlass_64x128_s2": true,
+            "cutlass_64x64_s2": true,
+            "cutlass_128x64_s3": false,
+            "cutlass_256x64_s2": true,
+            "cutlass_64x256_s2": true,
+            "cutlass_128x128_w128_s2": true
+          }
+        },
+        "python_import": true,
+        "gpu_allocated": false,
+        "cubin_sha256": "c9b54e2e3b29e52ab38e080bc2a20aad8f86b4dd8d9592db27f29ab10bae17a7",
+        "source_sha256": "b242e7e0749aa699b50de77f59e0db278415a7e859b04cf573c6dbe62589d754",
+        "sass_counts": {
+          "IMMA": 224,
+          "HMMA": 0,
+          "LDSM": 60
+        },
+        "registers_per_thread": {
+          "epilogue_scale_rowmajor": 18,
+          "epilogue_scale_tiled": 34,
+          "gemm_32x64": 69,
+          "gemm_64x128": 80,
+          "gemm_128x64": 80,
+          "gemm_64x64": 79,
+          "epilogue_scale_colmajor": 16
+        },
+        "compile_log_tail": "/tmpp0a5l585/cutlass-3.5.1/include/cutlass/conv/conv3d_problem_size.h(221): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this.\n      pad_d(std::get<0>(padding)[0]), stride_d(stride[0]), dilation_d(dilation[0])\n      ^\n\n/tmp/tmpp0a5l585/cutlass-3.5.1/include/cutlass/conv/conv3d_problem_size.h(224): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this.\n        Z = ((D + pad_d + std::get<1>(padding)[0] - T * dilation_d) / stride_d) + 1;\n        ^\n\n/tmp/tmpp0a5l585/cutlass-3.5.1/include/cute/container/tuple.hpp(148): warning #20013-D: calling a constexpr __host__ function(\"move\") from a __host__ __device__ function(\"getv\") is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this.\n  { return cute::move(x.t_); }\n           ^\n          detected during:\n            instantiation of \"T &&cute::detail::getv(cute::detail::EBO<N, T, false> &&) [with N=0UL, T=int32_t]\" at line 185 of /tmp/tmpp0a5l585/cutlass-3.5.1/include/cutlass/gemm/kernel/static_tile_scheduler.hpp\n            instantiation of \"cutlass::gemm::kernel::detail::StaticPersistentTileScheduler<Subclass>::WorkTileInfo cutlass::gemm::kernel::detail::StaticPersistentTileScheduler<Subclass>::get_current_work_for_linear_idx(uint64_t) const [with Subclass=cutlass::gemm::kernel::detail::PersistentTileSchedulerSm90]\" at line 164 of /tmp/tmpp0a5l585/cutlass-3.5.1/include/cutlass/gemm/kernel/static_tile_scheduler.hpp\n            instantiation of \"cutlass::gemm::kernel::detail::StaticPersistentTileScheduler<Subclass>::WorkTileInfo cutlass::gemm::kernel::detail::StaticPersistentTileScheduler<Subclass>::get_current_work() const [with Subclass=cutlass::gemm::kernel::detail::PersistentTileSchedulerSm90]\" at line 144 of /tmp/tmpp0a5l585/cutlass-3.5.1/include/cutlass/gemm/kernel/sm90_tile_scheduler.hpp\n\n/tmp/tmpp0a5l585/cutlass-3.5.1/include/cute/container/tuple.hpp(148): warning #20013-D: calling a constexpr __host__ function(\"move\") from a __host__ __device__ function(\"getv\") is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this.\n  { return cute::move(x.t_); }\n           ^\n          detected during:\n            instantiation of \"T &&cute::detail::getv(cute::detail::EBO<N, T, false> &&) [with N=1UL, T=int32_t]\" at line 185 of /tmp/tmpp0a5l585/cutlass-3.5.1/include/cutlass/gemm/kernel/static_tile_scheduler.hpp\n            instantiation of \"cutlass::gemm::kernel::detail::StaticPersistentTileScheduler<Subclass>::WorkTileInfo cutlass::gemm::kernel::detail::StaticPersistentTileScheduler<Subclass>::get_current_work_for_linear_idx(uint64_t) const [with Subclass=cutlass::gemm::kernel::detail::PersistentTileSchedulerSm90]\" at line 164 of /tmp/tmpp0a5l585/cutlass-3.5.1/include/cutlass/gemm/kernel/static_tile_scheduler.hpp\n            instantiation of \"cutlass::gemm::kernel::detail::StaticPersistentTileScheduler<Subclass>::WorkTileInfo cutlass::gemm::kernel::detail::StaticPersistentTileScheduler<Subclass>::get_current_work() const [with Subclass=cutlass::gemm::kernel::detail::PersistentTileSchedulerSm90]\" at line 144 of /tmp/tmpp0a5l585/cutlass-3.5.1/include/cutlass/gemm/kernel/sm90_tile_scheduler.hpp\n\n/tmp/tmpp0a5l585/cutlass-3.5.1/include/cute/container/tuple.hpp(148): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this.\n  { return cute::move(x.t_); }\n    ^\n\n/tmp/tmpp0a5l585/cutlass-3.5.1/include/cute/container/tuple.hpp(148): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this.\n  { return cute::move(x.t_); }\n    ^\n\n"
+      }
+    },
+    "execute": {
+      "status": "pass",
+      "unix": 1797246621.7813065
+    },
+    "archive": {
+      "status": "pass",
+      "unix": 1797246621.7896793
+    },
+    "analyze": {
+      "status": "pending"
+    },
+    "release": {
+      "status": "pending"
+    },
+    "closeout": {
+      "status": "pending"
+    }
+  }
+}

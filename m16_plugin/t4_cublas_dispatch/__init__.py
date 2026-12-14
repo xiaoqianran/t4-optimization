@@ -97,7 +97,7 @@ void epilogue_tiled(int64_t c, int64_t rs, int64_t cs, int64_t bias,
 
     def composite(out, a, b, scale_a, scale_b, bias):
         m, k = a.shape
-        n = b.shape[0]
+        n = b.shape[1]  # b is KxN column-major; buffer is NxK row-major
         key = (m, n)
         c = buffers.get(key)
         if c is None:
@@ -118,14 +118,16 @@ void epilogue_tiled(int64_t c, int64_t rs, int64_t cs, int64_t bias,
         _stats["composite_shapes"][shape_key] = \
             _stats["composite_shapes"].get(shape_key, 0) + 1
 
-    def patched(out, a, b, scale_a, scale_b, bias=None):
+    @torch.compiler.disable
+    def patched(a, b, scale_a, scale_b, out_dtype, bias=None):
         m = a.shape[0]
         if (m >= 4096 and m % 256 == 0 and a.dtype == torch.int8
-                and out.dtype == torch.float16 and os.path.exists(flag)):
+                and out_dtype == torch.float16 and os.path.exists(flag)):
+            out = torch.empty((m, b.shape[1]), dtype=out_dtype, device=a.device)
             composite(out, a, b, scale_a, scale_b, bias)
-            return
+            return out
         _stats["cutlass_calls"] += 1
-        return original(out, a, b, scale_a, scale_b, bias)
+        return original(a, b, scale_a, scale_b, out_dtype, bias)
 
     ops.cutlass_scaled_mm = patched
 
