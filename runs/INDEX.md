@@ -68,3 +68,5 @@ See the immutable source hashes, SASS evidence, timing tables, conclusions and l
 | Run ID | Experiment | Result | Resource |
 |---|---|---|---|
 | [M12-20261214-01](M12-20261214-01/closeout.json) | Trace-selected Modal T4 NCU | CPU preflight passed; 384/384 fixed requests valid; NCU metric inventory available; no kernel matched because the filter omitted NCU's demangled (int) template spelling. No NCU report / no hardware-counter result. Preserve as failed filter attempt. | App stopped; owned/account containers empty; temporary Volume deleted; release_verified=true; estimated cost $0.481467, actual bill unknown |
+
+| [M12-20261214-02](M12-20261214-02/closeout.json) | Corrected trace-selected Modal T4 NCU | Corrected filter matched Mixed CUTLASS invocation 400. NCU exited 9 before report creation because default clock-control=base attempted to lock GPU clocks, which Modal denied. Decode not reached; no counters or workload correctness result. | App stopped; owned/account containers empty; temporary Volume deleted; release_verified=true; estimated cost $0.481467, actual bill unknown |

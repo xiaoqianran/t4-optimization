@@ -3,6 +3,8 @@ import unittest
 from m12_profile.ncu_filter import (
     NCU_KERNEL_ID_FILTER,
     NCU_KERNEL_NAME_REGEX,
+    NCU_CLOCK_CONTROL,
+    NCU_PIPELINE_BOOST_STATE,
     match_ncu_variants,
 )
 
@@ -33,6 +35,8 @@ class NcuFilterTests(unittest.TestCase):
         self.assertIn(":400", NCU_KERNEL_ID_FILTER)
         self.assertIn(r"\(int\)128", NCU_KERNEL_NAME_REGEX)
         self.assertNotIn(":", NCU_KERNEL_NAME_REGEX)
+        self.assertEqual(NCU_CLOCK_CONTROL, "none")
+        self.assertEqual(NCU_PIPELINE_BOOST_STATE, "dynamic")
 
     def test_empty_or_unmatched_profile_is_not_complete(self):
         self.assertEqual(

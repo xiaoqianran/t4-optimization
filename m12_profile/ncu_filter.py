@@ -6,6 +6,8 @@ NCU_KERNEL_NAME_REGEX = (
     r".*Kernel2<.*GemmShape<\(int\)128, \(int\)128, \(int\)(64|128)>.*"
 )
 NCU_KERNEL_ID_FILTER = f"::regex:{NCU_KERNEL_NAME_REGEX}:400"
+NCU_CLOCK_CONTROL = "none"
+NCU_PIPELINE_BOOST_STATE = "dynamic"
 NCU_TARGET_NAME_PATTERNS = {
     "GemmShape<(int)128, (int)128, (int)64>":
         r"cutlass::gemm::GemmShape<\(int\)128, \(int\)128, \(int\)64>",

@@ -12,7 +12,9 @@ import modal
 
 from m12_profile.analyze_m12_01 import analyze
 from m12_profile.ncu_filter import (
+    NCU_CLOCK_CONTROL,
     NCU_KERNEL_ID_FILTER,
+    NCU_PIPELINE_BOOST_STATE,
     NCU_TARGET_NAME_PATTERNS,
     match_ncu_variants,
 )
@@ -158,6 +160,8 @@ def preflight_and_prepare(run_id: str):
         filter_probe = command([
             "--kernel-name-base", "demangled",
             "--rename-kernels", "0",
+            "--clock-control", NCU_CLOCK_CONTROL,
+            "--pipeline-boost-state", NCU_PIPELINE_BOOST_STATE,
             "--kernel-id", NCU_KERNEL_ID_FILTER,
             "--launch-count", "2",
             "--replay-mode", "kernel",
@@ -169,7 +173,7 @@ def preflight_and_prepare(run_id: str):
         required_options = [
             "--kernel-id", "--kernel-name-base", "--launch-count",
             "--rename-kernels", "--replay-mode", "--graph-profiling", "--section",
-            "--target-processes",
+            "--target-processes", "--clock-control", "--pipeline-boost-state",
         ]
         missing = [x for x in required_options if x not in help_text]
         if any(x.returncode for x in (version, help_result, sets, sections, filter_probe)) or missing:
@@ -210,6 +214,8 @@ def preflight_and_prepare(run_id: str):
             "ncu_sections": sections.stdout,
             "ncu_filter_probe_exit_code": filter_probe.returncode,
             "ncu_kernel_id_filter": NCU_KERNEL_ID_FILTER,
+            "ncu_clock_control": NCU_CLOCK_CONTROL,
+            "ncu_pipeline_boost_state": NCU_PIPELINE_BOOST_STATE,
             "ncu_sections_selected": list(NCU_SECTIONS),
             "ncu_required_options": required_options,
             "gpu_allocated": False,
@@ -292,6 +298,8 @@ def ncu_replay(run_id: str):
             "--target-processes", "all",
             "--kernel-name-base", "demangled",
             "--rename-kernels", "0",
+            "--clock-control", NCU_CLOCK_CONTROL,
+            "--pipeline-boost-state", NCU_PIPELINE_BOOST_STATE,
             "--kernel-id", target_filter,
             "--launch-count", "2",
             "--replay-mode", "kernel",
@@ -308,6 +316,8 @@ def ncu_replay(run_id: str):
             "argv": cmd,
             "target_filter": target_filter,
             "target_kernel_variants": list(NCU_TARGET_NAME_PATTERNS),
+            "clock_control": NCU_CLOCK_CONTROL,
+            "pipeline_boost_state": NCU_PIPELINE_BOOST_STATE,
             "invocation_number_per_kernel_name": 400,
             "max_profiled_launches": 2,
             "replay_mode": "kernel",
@@ -358,6 +368,8 @@ def ncu_replay(run_id: str):
             "status": status,
             "hardware": devices[0],
             "ncu_version": hardware.get("ncu_version"),
+            "ncu_clock_control": NCU_CLOCK_CONTROL,
+            "ncu_pipeline_boost_state": NCU_PIPELINE_BOOST_STATE,
             "ncu_metrics_query_exit_code": metric_query.returncode,
             "ncu_metrics_query_bytes": len((metric_query.stdout + metric_query.stderr).encode()),
             "ncu_exit_code": ncu_exit_code,

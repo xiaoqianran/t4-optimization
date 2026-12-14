@@ -1,0 +1,66 @@
+{
+  "files": [
+    {
+      "path": "hardware.json",
+      "bytes": 17032,
+      "sha256": "f93da8e2b796f633d96ba1874aaec73e6409695286745cb626086840aa60ef16"
+    },
+    {
+      "path": "ncu-cli-help.txt",
+      "bytes": 34543,
+      "sha256": "ac75d8e8b9801ec2b43d18ffa925b9d9e6917ea5ed0c47634af7d67ae1eae7c9"
+    },
+    {
+      "path": "ncu-command.json",
+      "bytes": 1448,
+      "sha256": "d814f2d770260d72d970bd7e7a30227ffae29b5625955da7066dc31ff87e2529"
+    },
+    {
+      "path": "ncu-filter-probe.txt",
+      "bytes": 4590,
+      "sha256": "924e1a44db9c772edd45ca950ff3f6c61690db85e791737c5b6ab11fbc798027"
+    },
+    {
+      "path": "ncu-metrics-meta.json",
+      "bytes": 25255,
+      "sha256": "7236757aeebd19b829cfa5e2824ece6f9c5f2fb8ec54e9d146e350e896c969b8"
+    },
+    {
+      "path": "ncu-metrics-query.txt",
+      "bytes": 448212,
+      "sha256": "93c58566e35c3dfdf4a4712c514764e3517204888eb408bb30a7ae707a60ad02"
+    },
+    {
+      "path": "ncu-sections.txt",
+      "bytes": 4590,
+      "sha256": "f157e6d1b403977f9cbe49f71de062a706712ce5b34f17dbca4afddfbfeab849"
+    },
+    {
+      "path": "ncu-sets.txt",
+      "bytes": 2260,
+      "sha256": "25414cb3164570640be660512642b687dced0ad38cec37fe7d5d5a51feec6ff5"
+    },
+    {
+      "path": "ncu-stderr.txt",
+      "bytes": 1949,
+      "sha256": "27ffdcc8706b4e4d2ab484adfbb839e3e561ac197ae115218bc51827d5ada9b2"
+    },
+    {
+      "path": "ncu-stdout.txt",
+      "bytes": 13034,
+      "sha256": "cda544e0611ecb635343e625b8a7a2e083722ebc3d97e0f3162197782c920f99"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 9481,
+      "sha256": "e0c1ba45ba9470896f83958b366d629d02cc69f6b486b9b9348d79cf0adb1ed4"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3058,
+      "sha256": "ff3dcbf000d071a51f9aad1704c677d41ee307908b20e88a41baff31b2a313a0"
+    }
+  ],
+  "file_count": 12,
+  "total_bytes": 565452
+}
