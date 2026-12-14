@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "gpu-error.json",
+      "bytes": 187,
+      "sha256": "044e932d7454d1d0177715023d43433ed2190850c7c3660105a2764afc21d2b6"
+    },
+    {
+      "path": "hardware.json",
+      "bytes": 17164,
+      "sha256": "09ca30bcd3f3b1008c8c9f43e089ad8a8c4700a9acec28fea9e7b4a2e71d5353"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 2424,
+      "sha256": "808ed0a881bfab17b8fded7541b606700cac4eb1152031f355e08e7a2d9f6f3c"
+    }
+  ],
+  "file_count": 3,
+  "total_bytes": 19775,
+  "run_id": "M18-20261214-02",
+  "backend": "Modal",
+  "partial": true
+}

@@ -28,7 +28,7 @@ def register():
     stats_path = os.environ.get("T4_DISPATCH_STATS")
 
     epilogue = load_inline(
-        name="t4_epilogue_tiled",
+        name="t4_epilogue_tiled_v2",
         cpp_sources="void epilogue_tiled(int64_t c, int64_t rs, int64_t cs,"
                     " int64_t bias, int64_t out, int m, int n);",
         cuda_sources=r"""

@@ -1,0 +1,24 @@
+{
+  "run_id": "M18-20261214-02",
+  "exit_code": 1,
+  "status": "incomplete",
+  "app_id": "ap-FXZfcata4Yz9vrMYY4tk5K",
+  "release_verified": true,
+  "account_empty": true,
+  "volume_name": "t4-m16-run",
+  "volume_deleted": true,
+  "expected_tracks": [
+    "m16_engine"
+  ],
+  "returned_tracks": [
+    "m16_engine"
+  ],
+  "rows": 0,
+  "correct_rows": 0,
+  "full_correct_rows": 0,
+  "results_file": "partial.json",
+  "results_sha256": "154715b59cb1e89990236af4c8cf17a1f0e1f2c6b22541dd69bee7531636bd04",
+  "git_revision": "83a91ffc678594995a14335f503e26c1ade1fc13",
+  "estimated_resource_cost": 0.4946833333333333,
+  "actual_billed_cost": null
+}
