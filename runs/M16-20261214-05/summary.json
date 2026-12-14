@@ -1,0 +1,930 @@
+{
+  "windows": {
+    "warmup": {
+      "lo": 0,
+      "hi": 120,
+      "seconds": 120,
+      "admitted": 10360,
+      "completed": 9976,
+      "valid": 9976,
+      "invalid": 0,
+      "tokens": 371482,
+      "tps": 3095.6833333333334,
+      "sps": 83.13333333333334,
+      "mean_output": 37.23757016840417,
+      "unique": 9976,
+      "p50_completion_s": 4.273147116000018,
+      "p95_completion_s": 7.0167196330000365,
+      "carry_in": 0,
+      "carry_out": 384,
+      "carry_in_tokens": 0,
+      "carry_out_tokens": 15991,
+      "boundary_token_fraction": 0.04304650023419708,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 20,
+          "seconds": 20,
+          "admitted": 1851,
+          "completed": 1467,
+          "valid": 1467,
+          "invalid": 0,
+          "tokens": 53835,
+          "tps": 2691.75,
+          "sps": 73.35,
+          "mean_output": 36.697341513292436,
+          "unique": 1467,
+          "p50_completion_s": 4.3484311969999965,
+          "p95_completion_s": 7.133268338999983,
+          "carry_in": 0,
+          "carry_out": 384,
+          "carry_in_tokens": 0,
+          "carry_out_tokens": 16391,
+          "boundary_token_fraction": 0.30446735395189
+        },
+        {
+          "lo": 20,
+          "hi": 40,
+          "seconds": 20,
+          "admitted": 1664,
+          "completed": 1664,
+          "valid": 1664,
+          "invalid": 0,
+          "tokens": 62187,
+          "tps": 3109.35,
+          "sps": 83.2,
+          "mean_output": 37.37199519230769,
+          "unique": 1664,
+          "p50_completion_s": 4.35229130899998,
+          "p95_completion_s": 7.069170938000013,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 16391,
+          "carry_out_tokens": 16025,
+          "boundary_token_fraction": 0.005885474456076028
+        },
+        {
+          "lo": 40,
+          "hi": 60,
+          "seconds": 20,
+          "admitted": 1718,
+          "completed": 1718,
+          "valid": 1718,
+          "invalid": 0,
+          "tokens": 64085,
+          "tps": 3204.25,
+          "sps": 85.9,
+          "mean_output": 37.30209545983702,
+          "unique": 1718,
+          "p50_completion_s": 4.1797350219999885,
+          "p95_completion_s": 7.040405576000012,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 16025,
+          "carry_out_tokens": 16075,
+          "boundary_token_fraction": 0.0007802137785753296
+        },
+        {
+          "lo": 60,
+          "hi": 80,
+          "seconds": 20,
+          "admitted": 1728,
+          "completed": 1728,
+          "valid": 1728,
+          "invalid": 0,
+          "tokens": 64022,
+          "tps": 3201.1,
+          "sps": 86.4,
+          "mean_output": 37.04976851851852,
+          "unique": 1728,
+          "p50_completion_s": 4.181854283999996,
+          "p95_completion_s": 6.970101789000012,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 16075,
+          "carry_out_tokens": 16062,
+          "boundary_token_fraction": 0.0002030551997750773
+        },
+        {
+          "lo": 80,
+          "hi": 100,
+          "seconds": 20,
+          "admitted": 1690,
+          "completed": 1690,
+          "valid": 1690,
+          "invalid": 0,
+          "tokens": 63754,
+          "tps": 3187.7,
+          "sps": 84.5,
+          "mean_output": 37.724260355029585,
+          "unique": 1690,
+          "p50_completion_s": 4.305647056999987,
+          "p95_completion_s": 7.032921540000018,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 16062,
+          "carry_out_tokens": 15912,
+          "boundary_token_fraction": 0.0023527935502086145
+        },
+        {
+          "lo": 100,
+          "hi": 120,
+          "seconds": 20,
+          "admitted": 1709,
+          "completed": 1709,
+          "valid": 1709,
+          "invalid": 0,
+          "tokens": 63599,
+          "tps": 3179.95,
+          "sps": 85.45,
+          "mean_output": 37.21416032767701,
+          "unique": 1709,
+          "p50_completion_s": 4.235374291000028,
+          "p95_completion_s": 6.940047369000013,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 15912,
+          "carry_out_tokens": 15991,
+          "boundary_token_fraction": 0.0012421578955643957
+        }
+      ],
+      "bin_tps_spread": 0.1655531088989507,
+      "bin_sps_spread": 0.15697674418604662,
+      "telemetry": {
+        "summary": {
+          "samples": 197,
+          "active_samples": 196,
+          "utilization.gpu": {
+            "mean": 99.49238578680203,
+            "peak": 100.0,
+            "min": 0.0,
+            "active_mean": 100.0
+          },
+          "utilization.memory": {
+            "mean": 60.50761421319797,
+            "peak": 77.0,
+            "min": 0.0,
+            "active_mean": 60.816326530612244
+          },
+          "memory.used": {
+            "mean": 9385.309644670051,
+            "peak": 9388.0,
+            "min": 8858.0,
+            "active_mean": 9388.0
+          },
+          "temperature.gpu": {
+            "mean": 77.97502538071066,
+            "peak": 81.81,
+            "min": 74.53,
+            "active_mean": 77.99260204081632
+          },
+          "clocks.sm": {
+            "mean": 839.6954314720812,
+            "peak": 1590.0,
+            "min": 675.0,
+            "active_mean": 835.8673469387755
+          },
+          "clocks.mem": {
+            "mean": 5000.0,
+            "peak": 5000.0,
+            "min": 5000.0,
+            "active_mean": 5000.0
+          },
+          "power.draw": {
+            "mean": 68.7492385786802,
+            "peak": 74.31,
+            "min": 40.25,
+            "active_mean": 68.89464285714286
+          },
+          "power.limit": {
+            "mean": 70.0,
+            "peak": 70.0,
+            "min": 70.0,
+            "active_mean": 70.0
+          },
+          "active_reason_flags": {
+            "clocks_event_reasons.applications_clocks_setting": {
+              "active": 0,
+              "observed": 196,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.gpu_idle": {
+              "active": 0,
+              "observed": 196,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sw_thermal_slowdown": {
+              "active": 0,
+              "observed": 196,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sync_boost": {
+              "active": 0,
+              "observed": 196,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.hw_power_brake_slowdown": {
+              "active": 0,
+              "observed": 196,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sw_power_cap": {
+              "active": 196,
+              "observed": 196,
+              "fraction": 1.0
+            },
+            "clocks_event_reasons.hw_slowdown": {
+              "active": 0,
+              "observed": 196,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.hw_thermal_slowdown": {
+              "active": 0,
+              "observed": 196,
+              "fraction": 0.0
+            }
+          },
+          "active_masks": {
+            "4": 196
+          },
+          "decoded_mask_fractions": {
+            "gpu_idle": 0.0,
+            "applications_clocks_setting": 0.0,
+            "sw_power_cap": 1.0,
+            "hw_slowdown": 0.0,
+            "sync_boost": 0.0,
+            "sw_thermal_slowdown": 0.0,
+            "hw_thermal_slowdown": 0.0,
+            "hw_power_brake_slowdown": 0.0,
+            "display_clock_setting": 0.0
+          },
+          "clock_counter_deltas": {
+            "clocks_event_reasons_counters.hw_thermal_slowdown": 0.0,
+            "clocks_event_reasons_counters.sw_thermal_slowdown": 0.0,
+            "clocks_event_reasons_counters.sync_boost": 0.0
+          },
+          "estimated_energy_j": 8249.908629441623
+        },
+        "sample_count": 197,
+        "sample_rate_hz": 1.6416666666666666,
+        "max_gap_s": 0.8351785090000021,
+        "active_fraction": 0.9949238578680203,
+        "power_samples_valid": true,
+        "reason_visibility": "available",
+        "thermal_flags": [],
+        "coverage_valid": true
+      }
+    },
+    "A1": {
+      "lo": 120,
+      "hi": 180,
+      "seconds": 60,
+      "admitted": 5133,
+      "completed": 5133,
+      "valid": 5133,
+      "invalid": 0,
+      "tokens": 191280,
+      "tps": 3188.0,
+      "sps": 85.55,
+      "mean_output": 37.264757451782586,
+      "unique": 5133,
+      "p50_completion_s": 4.234639787999981,
+      "p95_completion_s": 6.95477673299996,
+      "carry_in": 384,
+      "carry_out": 384,
+      "carry_in_tokens": 15991,
+      "carry_out_tokens": 16313,
+      "boundary_token_fraction": 0.001683396068590548,
+      "bins": [
+        {
+          "lo": 120,
+          "hi": 140,
+          "seconds": 20,
+          "admitted": 1702,
+          "completed": 1702,
+          "valid": 1702,
+          "invalid": 0,
+          "tokens": 63541,
+          "tps": 3177.05,
+          "sps": 85.1,
+          "mean_output": 37.3331374853114,
+          "unique": 1702,
+          "p50_completion_s": 4.2348283700000025,
+          "p95_completion_s": 6.887216002000002,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 15991,
+          "carry_out_tokens": 15331,
+          "boundary_token_fraction": 0.010386994224201697
+        },
+        {
+          "lo": 140,
+          "hi": 160,
+          "seconds": 20,
+          "admitted": 1721,
+          "completed": 1721,
+          "valid": 1721,
+          "invalid": 0,
+          "tokens": 63877,
+          "tps": 3193.85,
+          "sps": 86.05,
+          "mean_output": 37.11621150493899,
+          "unique": 1721,
+          "p50_completion_s": 4.235499762000018,
+          "p95_completion_s": 6.982226830999991,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 15331,
+          "carry_out_tokens": 16733,
+          "boundary_token_fraction": 0.021948432143024877
+        },
+        {
+          "lo": 160,
+          "hi": 180,
+          "seconds": 20,
+          "admitted": 1710,
+          "completed": 1710,
+          "valid": 1710,
+          "invalid": 0,
+          "tokens": 63862,
+          "tps": 3193.1,
+          "sps": 85.5,
+          "mean_output": 37.34619883040936,
+          "unique": 1710,
+          "p50_completion_s": 4.228146321999986,
+          "p95_completion_s": 6.962250069999982,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 16733,
+          "carry_out_tokens": 16313,
+          "boundary_token_fraction": 0.006576680968337979
+        }
+      ],
+      "bin_tps_spread": 0.005269761606022499,
+      "bin_sps_spread": 0.01110461718293399,
+      "telemetry": {
+        "summary": {
+          "samples": 99,
+          "active_samples": 99,
+          "utilization.gpu": {
+            "mean": 100.0,
+            "peak": 100.0,
+            "min": 100.0,
+            "active_mean": 100.0
+          },
+          "utilization.memory": {
+            "mean": 60.96969696969697,
+            "peak": 64.0,
+            "min": 59.0,
+            "active_mean": 60.96969696969697
+          },
+          "memory.used": {
+            "mean": 9388.0,
+            "peak": 9388.0,
+            "min": 9388.0,
+            "active_mean": 9388.0
+          },
+          "temperature.gpu": {
+            "mean": 77.23222222222222,
+            "peak": 77.62,
+            "min": 76.88,
+            "active_mean": 77.23222222222222
+          },
+          "clocks.sm": {
+            "mean": 842.7272727272727,
+            "peak": 900.0,
+            "min": 765.0,
+            "active_mean": 842.7272727272727
+          },
+          "clocks.mem": {
+            "mean": 5000.0,
+            "peak": 5000.0,
+            "min": 5000.0,
+            "active_mean": 5000.0
+          },
+          "power.draw": {
+            "mean": 68.5769696969697,
+            "peak": 73.09,
+            "min": 64.65,
+            "active_mean": 68.5769696969697
+          },
+          "power.limit": {
+            "mean": 70.0,
+            "peak": 70.0,
+            "min": 70.0,
+            "active_mean": 70.0
+          },
+          "active_reason_flags": {
+            "clocks_event_reasons.applications_clocks_setting": {
+              "active": 0,
+              "observed": 99,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.gpu_idle": {
+              "active": 0,
+              "observed": 99,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sw_thermal_slowdown": {
+              "active": 0,
+              "observed": 99,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sync_boost": {
+              "active": 0,
+              "observed": 99,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.hw_power_brake_slowdown": {
+              "active": 0,
+              "observed": 99,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sw_power_cap": {
+              "active": 99,
+              "observed": 99,
+              "fraction": 1.0
+            },
+            "clocks_event_reasons.hw_slowdown": {
+              "active": 0,
+              "observed": 99,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.hw_thermal_slowdown": {
+              "active": 0,
+              "observed": 99,
+              "fraction": 0.0
+            }
+          },
+          "active_masks": {
+            "4": 99
+          },
+          "decoded_mask_fractions": {
+            "gpu_idle": 0.0,
+            "applications_clocks_setting": 0.0,
+            "sw_power_cap": 1.0,
+            "hw_slowdown": 0.0,
+            "sync_boost": 0.0,
+            "sw_thermal_slowdown": 0.0,
+            "hw_thermal_slowdown": 0.0,
+            "hw_power_brake_slowdown": 0.0,
+            "display_clock_setting": 0.0
+          },
+          "clock_counter_deltas": {
+            "clocks_event_reasons_counters.hw_thermal_slowdown": 0.0,
+            "clocks_event_reasons_counters.sw_thermal_slowdown": 0.0,
+            "clocks_event_reasons_counters.sync_boost": 0.0
+          },
+          "estimated_energy_j": 4114.618181818182
+        },
+        "sample_count": 99,
+        "sample_rate_hz": 1.65,
+        "max_gap_s": 0.6781883830000197,
+        "active_fraction": 1.0,
+        "power_samples_valid": true,
+        "reason_visibility": "available",
+        "thermal_flags": [],
+        "coverage_valid": true
+      }
+    },
+    "B": {
+      "lo": 180,
+      "hi": 240,
+      "seconds": 60,
+      "admitted": 5098,
+      "completed": 5098,
+      "valid": 5098,
+      "invalid": 0,
+      "tokens": 191155,
+      "tps": 3185.9166666666665,
+      "sps": 84.96666666666667,
+      "mean_output": 37.496076892899175,
+      "unique": 5098,
+      "p50_completion_s": 4.248295548999977,
+      "p95_completion_s": 7.057699920000005,
+      "carry_in": 384,
+      "carry_out": 384,
+      "carry_in_tokens": 16313,
+      "carry_out_tokens": 16818,
+      "boundary_token_fraction": 0.0026418351599487326,
+      "bins": [
+        {
+          "lo": 180,
+          "hi": 200,
+          "seconds": 20,
+          "admitted": 1689,
+          "completed": 1689,
+          "valid": 1689,
+          "invalid": 0,
+          "tokens": 63524,
+          "tps": 3176.2,
+          "sps": 84.45,
+          "mean_output": 37.61042036708111,
+          "unique": 1689,
+          "p50_completion_s": 4.284131773000013,
+          "p95_completion_s": 7.025131041999998,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 16313,
+          "carry_out_tokens": 15410,
+          "boundary_token_fraction": 0.014215099804798187
+        },
+        {
+          "lo": 200,
+          "hi": 220,
+          "seconds": 20,
+          "admitted": 1730,
+          "completed": 1730,
+          "valid": 1730,
+          "invalid": 0,
+          "tokens": 63801,
+          "tps": 3190.05,
+          "sps": 86.5,
+          "mean_output": 36.87919075144509,
+          "unique": 1730,
+          "p50_completion_s": 4.173250247999988,
+          "p95_completion_s": 7.091841588999955,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 15410,
+          "carry_out_tokens": 16503,
+          "boundary_token_fraction": 0.017131392924875786
+        },
+        {
+          "lo": 220,
+          "hi": 240,
+          "seconds": 20,
+          "admitted": 1679,
+          "completed": 1679,
+          "valid": 1679,
+          "invalid": 0,
+          "tokens": 63830,
+          "tps": 3191.5,
+          "sps": 83.95,
+          "mean_output": 38.01667659321024,
+          "unique": 1679,
+          "p50_completion_s": 4.303550005999966,
+          "p95_completion_s": 7.102651296999966,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 16503,
+          "carry_out_tokens": 16818,
+          "boundary_token_fraction": 0.004934983550054833
+        }
+      ],
+      "bin_tps_spread": 0.00480238549867914,
+      "bin_sps_spread": 0.030011769321302437,
+      "telemetry": {
+        "summary": {
+          "samples": 100,
+          "active_samples": 100,
+          "utilization.gpu": {
+            "mean": 100.0,
+            "peak": 100.0,
+            "min": 100.0,
+            "active_mean": 100.0
+          },
+          "utilization.memory": {
+            "mean": 61.16,
+            "peak": 64.0,
+            "min": 59.0,
+            "active_mean": 61.16
+          },
+          "memory.used": {
+            "mean": 9388.0,
+            "peak": 9388.0,
+            "min": 9388.0,
+            "active_mean": 9388.0
+          },
+          "temperature.gpu": {
+            "mean": 77.5418,
+            "peak": 77.75,
+            "min": 77.28,
+            "active_mean": 77.5418
+          },
+          "clocks.sm": {
+            "mean": 844.35,
+            "peak": 885.0,
+            "min": 720.0,
+            "active_mean": 844.35
+          },
+          "clocks.mem": {
+            "mean": 5000.0,
+            "peak": 5000.0,
+            "min": 5000.0,
+            "active_mean": 5000.0
+          },
+          "power.draw": {
+            "mean": 69.0573,
+            "peak": 74.85,
+            "min": 65.65,
+            "active_mean": 69.0573
+          },
+          "power.limit": {
+            "mean": 70.0,
+            "peak": 70.0,
+            "min": 70.0,
+            "active_mean": 70.0
+          },
+          "active_reason_flags": {
+            "clocks_event_reasons.applications_clocks_setting": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.gpu_idle": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sw_thermal_slowdown": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sync_boost": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.hw_power_brake_slowdown": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sw_power_cap": {
+              "active": 100,
+              "observed": 100,
+              "fraction": 1.0
+            },
+            "clocks_event_reasons.hw_slowdown": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.hw_thermal_slowdown": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            }
+          },
+          "active_masks": {
+            "4": 100
+          },
+          "decoded_mask_fractions": {
+            "gpu_idle": 0.0,
+            "applications_clocks_setting": 0.0,
+            "sw_power_cap": 1.0,
+            "hw_slowdown": 0.0,
+            "sync_boost": 0.0,
+            "sw_thermal_slowdown": 0.0,
+            "hw_thermal_slowdown": 0.0,
+            "hw_power_brake_slowdown": 0.0,
+            "display_clock_setting": 0.0
+          },
+          "clock_counter_deltas": {
+            "clocks_event_reasons_counters.hw_thermal_slowdown": 0.0,
+            "clocks_event_reasons_counters.sw_thermal_slowdown": 0.0,
+            "clocks_event_reasons_counters.sync_boost": 0.0
+          },
+          "estimated_energy_j": 4143.438
+        },
+        "sample_count": 100,
+        "sample_rate_hz": 1.6666666666666667,
+        "max_gap_s": 0.7133337010000105,
+        "active_fraction": 1.0,
+        "power_samples_valid": true,
+        "reason_visibility": "available",
+        "thermal_flags": [],
+        "coverage_valid": true
+      }
+    },
+    "A2": {
+      "lo": 240,
+      "hi": 300,
+      "seconds": 60,
+      "admitted": 5093,
+      "completed": 5093,
+      "valid": 5093,
+      "invalid": 0,
+      "tokens": 190873,
+      "tps": 3181.2166666666667,
+      "sps": 84.88333333333334,
+      "mean_output": 37.47751816218339,
+      "unique": 5093,
+      "p50_completion_s": 4.247368879999954,
+      "p95_completion_s": 6.960515565000037,
+      "carry_in": 384,
+      "carry_out": 384,
+      "carry_in_tokens": 16818,
+      "carry_out_tokens": 16292,
+      "boundary_token_fraction": 0.0027557590649279888,
+      "bins": [
+        {
+          "lo": 240,
+          "hi": 260,
+          "seconds": 20,
+          "admitted": 1703,
+          "completed": 1703,
+          "valid": 1703,
+          "invalid": 0,
+          "tokens": 63741,
+          "tps": 3187.05,
+          "sps": 85.15,
+          "mean_output": 37.4286553141515,
+          "unique": 1703,
+          "p50_completion_s": 4.247368879999954,
+          "p95_completion_s": 7.118082109999989,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 16818,
+          "carry_out_tokens": 16364,
+          "boundary_token_fraction": 0.007122574167333427
+        },
+        {
+          "lo": 260,
+          "hi": 280,
+          "seconds": 20,
+          "admitted": 1687,
+          "completed": 1687,
+          "valid": 1687,
+          "invalid": 0,
+          "tokens": 63978,
+          "tps": 3198.9,
+          "sps": 84.35,
+          "mean_output": 37.924125666864256,
+          "unique": 1687,
+          "p50_completion_s": 4.294410978999963,
+          "p95_completion_s": 6.959032732000082,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 16364,
+          "carry_out_tokens": 16060,
+          "boundary_token_fraction": 0.004751633373972303
+        },
+        {
+          "lo": 280,
+          "hi": 300,
+          "seconds": 20,
+          "admitted": 1703,
+          "completed": 1703,
+          "valid": 1703,
+          "invalid": 0,
+          "tokens": 63154,
+          "tps": 3157.7,
+          "sps": 85.15,
+          "mean_output": 37.083969465648856,
+          "unique": 1703,
+          "p50_completion_s": 4.218384542000081,
+          "p95_completion_s": 6.837582165999947,
+          "carry_in": 384,
+          "carry_out": 384,
+          "carry_in_tokens": 16060,
+          "carry_out_tokens": 16292,
+          "boundary_token_fraction": 0.0036735598695252876
+        }
+      ],
+      "bin_tps_spread": 0.01295101978802668,
+      "bin_sps_spread": 0.009424700569409125,
+      "telemetry": {
+        "summary": {
+          "samples": 100,
+          "active_samples": 100,
+          "utilization.gpu": {
+            "mean": 100.0,
+            "peak": 100.0,
+            "min": 100.0,
+            "active_mean": 100.0
+          },
+          "utilization.memory": {
+            "mean": 60.72,
+            "peak": 63.0,
+            "min": 58.0,
+            "active_mean": 60.72
+          },
+          "memory.used": {
+            "mean": 9388.0,
+            "peak": 9388.0,
+            "min": 9388.0,
+            "active_mean": 9388.0
+          },
+          "temperature.gpu": {
+            "mean": 77.5544,
+            "peak": 77.78,
+            "min": 77.25,
+            "active_mean": 77.5544
+          },
+          "clocks.sm": {
+            "mean": 846.45,
+            "peak": 900.0,
+            "min": 750.0,
+            "active_mean": 846.45
+          },
+          "clocks.mem": {
+            "mean": 5000.0,
+            "peak": 5000.0,
+            "min": 5000.0,
+            "active_mean": 5000.0
+          },
+          "power.draw": {
+            "mean": 68.8768,
+            "peak": 72.7,
+            "min": 65.06,
+            "active_mean": 68.8768
+          },
+          "power.limit": {
+            "mean": 70.0,
+            "peak": 70.0,
+            "min": 70.0,
+            "active_mean": 70.0
+          },
+          "active_reason_flags": {
+            "clocks_event_reasons.applications_clocks_setting": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.gpu_idle": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sw_thermal_slowdown": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sync_boost": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.hw_power_brake_slowdown": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.sw_power_cap": {
+              "active": 100,
+              "observed": 100,
+              "fraction": 1.0
+            },
+            "clocks_event_reasons.hw_slowdown": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            },
+            "clocks_event_reasons.hw_thermal_slowdown": {
+              "active": 0,
+              "observed": 100,
+              "fraction": 0.0
+            }
+          },
+          "active_masks": {
+            "4": 100
+          },
+          "decoded_mask_fractions": {
+            "gpu_idle": 0.0,
+            "applications_clocks_setting": 0.0,
+            "sw_power_cap": 1.0,
+            "hw_slowdown": 0.0,
+            "sync_boost": 0.0,
+            "sw_thermal_slowdown": 0.0,
+            "hw_thermal_slowdown": 0.0,
+            "hw_power_brake_slowdown": 0.0,
+            "display_clock_setting": 0.0
+          },
+          "clock_counter_deltas": {
+            "clocks_event_reasons_counters.hw_thermal_slowdown": 0.0,
+            "clocks_event_reasons_counters.sw_thermal_slowdown": 0.0,
+            "clocks_event_reasons_counters.sync_boost": 0.0
+          },
+          "estimated_energy_j": 4132.608
+        },
+        "sample_count": 100,
+        "sample_rate_hz": 1.6666666666666667,
+        "max_gap_s": 0.6498997669999653,
+        "active_fraction": 1.0,
+        "power_samples_valid": true,
+        "reason_visibility": "available",
+        "thermal_flags": [],
+        "coverage_valid": true
+      }
+    }
+  },
+  "aa_tps_spread": 0.0021300369223844805,
+  "b_vs_a_tps_ratio": 1.0004108302172166,
+  "b_vs_a_sps_ratio": 0.9970663015841972,
+  "invalid": {
+    "warmup": 0,
+    "A1": 0,
+    "B": 0,
+    "A2": 0
+  },
+  "telemetry_errors": [],
+  "total_executions": 25684,
+  "unique_dev_ids": 21934,
+  "model_revision": "3e6f986e50bc409f31168973183bf653b236174d",
+  "int8_revision": "3d089364038b5a2e44a053af0666fce15fffa059",
+  "dataset_revision": "3c6628a4571f383d029d6e897a89ac953ae756d3"
+}

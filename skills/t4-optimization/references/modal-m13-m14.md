@@ -71,3 +71,18 @@ scale x per-column weight scale.
   GPU cost in M14.
 - Compare composite paths at identical output semantics; GEMM-only
   numbers overstate the win by the epilogue traffic.
+
+## M15–M16 correction: the real M distribution
+
+- CUTLASS config sweep (M15): best 64x256 s2 at 0.96–1.09x trace;
+  small tiles worse. The library's SM75 s8 ceiling is near the
+  engine's current 128x128.
+- Engine A/B/A (M16) with large-M dispatch was a null result because
+  the composite path was never called: a shape census of 366k
+  `cutlass_scaled_mm` calls shows **95.8% of GEMM FLOPs at
+  M=513–1024** (typical M~600, 493 distinct values); M=8192 is 1.4%.
+  Trace-derived large-M shapes came from profiled finite-batch
+  prefill chunks, not continuous hot state.
+- The optimization target is therefore arbitrary-M ~600 INT8 GEMM,
+  where cuBLAS cliffs and CUTLASS runs ~32 TOPS. Verify the shape
+  census in the real workload before designing dispatch rules.
