@@ -118,15 +118,27 @@ void epilogue_tiled(int64_t c, int64_t rs, int64_t cs, int64_t bias,
         _stats["composite_shapes"][shape_key] = \
             _stats["composite_shapes"].get(shape_key, 0) + 1
 
-    @torch.compiler.disable
-    def patched(a, b, scale_a, scale_b, out_dtype, bias=None):
+    @torch.library.custom_op("t4dispatch::scaled_mm", mutates_args=())
+    def dispatch_op(a: torch.Tensor, b: torch.Tensor,
+                    scale_a: torch.Tensor, scale_b: torch.Tensor,
+                    bias: torch.Tensor | None) -> torch.Tensor:
         m = a.shape[0]
-        if (m >= 4096 and m % 256 == 0 and a.dtype == torch.int8
-                and out_dtype == torch.float16 and os.path.exists(flag)):
-            out = torch.empty((m, b.shape[1]), dtype=out_dtype, device=a.device)
+        if m >= 4096 and m % 256 == 0 and os.path.exists(flag):
+            out = torch.empty((m, b.shape[1]), dtype=torch.float16,
+                              device=a.device)
             composite(out, a, b, scale_a, scale_b, bias)
             return out
         _stats["cutlass_calls"] += 1
+        return original(a, b, scale_a, scale_b, torch.float16, bias)
+
+    @dispatch_op.register_fake
+    def _(a, b, scale_a, scale_b, bias):
+        return torch.empty((a.shape[0], b.shape[1]), dtype=torch.float16,
+                           device=a.device)
+
+    def patched(a, b, scale_a, scale_b, out_dtype, bias=None):
+        if a.dtype == torch.int8 and out_dtype == torch.float16:
+            return dispatch_op(a, b, scale_a, scale_b, bias)
         return original(a, b, scale_a, scale_b, out_dtype, bias)
 
     ops.cutlass_scaled_mm = patched

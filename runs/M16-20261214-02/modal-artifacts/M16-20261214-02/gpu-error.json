@@ -1,0 +1,4 @@
+{
+  "run_id": "M16-20261214-02",
+  "error": "RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {'EngineCore': 1}"
+}
