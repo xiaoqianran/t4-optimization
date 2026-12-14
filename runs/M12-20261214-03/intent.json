@@ -1,0 +1,263 @@
+{
+  "run_id": "M12-20261214-03",
+  "suite": "m12-ncu",
+  "tracks": [
+    "m12_ncu"
+  ],
+  "backend": "Modal",
+  "profile": "weizhiqianran",
+  "volume_name": "t4-m12-01-run",
+  "gpu": "T4",
+  "gpu_count": 1,
+  "gpu_timeout_s": 1200,
+  "gpu_startup_timeout_s": 300,
+  "cpu_prep_timeout_s": 1800,
+  "retries": 0,
+  "single_use_containers": true,
+  "budget_target": null,
+  "budget_limit_enforced": false,
+  "spending_policy": "no fixed budget cap; one bounded trace-selected T4 NCU run",
+  "estimated_resource_cost": 0.481467,
+  "actual_billed_cost": null,
+  "price_basis": {
+    "T4_per_hour": 0.54,
+    "CPU_core_hour": 0.0473,
+    "GiB_hour": 0.008
+  },
+  "git_revision": "a2b8a308be4af37976c52f23d4323e411e33c86a",
+  "source_sha256": {
+    "m12_ncu_modal.py": "668bca338b64f4dc26ae46c5eff404f7f5433aae340a3fe5c7a972ffb622c35a",
+    "run_modal.sh": "9fc31a58c8a6deab1b2671ca27c5e1d9045b82b34aa8b20354561cb9a749b9a3",
+    "record_run.py": "c06656d62d4ffd9084845cf868c08f242d065fa6a4a5eb9794bf59a3f34ffda1",
+    "m12_profile/analyze_m12_01.py": "a653edfbc6aec608de1edbf80f4ac2c99f4d4dfbca5027b4a0877af93feedad0",
+    "m12_profile/ncu_workload.py": "f1222e9a571c91e956a3e6cbe4d065e4cfd9edbd5097b9e8cac681d0de79923b",
+    "m12_profile/ncu_filter.py": "d60134044c52695cb0ad338993f5e8c4786b27a91ceba3df3d1d0006edbb3d37",
+    "m12_profile/tests/test_analyze_m12_01.py": "837f31c7cf121a5710079eadd329cdfc5b8db9ead9e2ec874ca0eadc2b80e3bc",
+    "m12_profile/tests/test_ncu_filter.py": "4d4245e06bb62e71a15c2925ff12c4026669fd7943c2276d7a23f53cc8eec945",
+    "m12_profile/runner.py": "50a1c6602c775f1c1017b3d649cda5ef429da7239f554e18e219af8711fc4b71",
+    "m12_profile/metrics.py": "8e23f4168a0c0fa78c31c15db1e14061ed4d1ce78258247984c80ca4e7b36f4c",
+    "m12_profile/phase20/prepare19.py": "06c013bc18840614a3e1e40972a37d5787d047455729c147d05542df84bc7b9d",
+    "m12_profile/phase20/hot20.py": "71a3088c0cb1350185be382a4c652de2bdd540ebc08232a73b1cc4a60ac874bc",
+    "m12_profile/phase20/queue19.py": "11525cc750c187b588e0d8678bd5af72ce9b347b0a4d90a6995447ec00ae19e9",
+    "m12_profile/phase20/metrics19.py": "b41a29f68912647297c03ed9e272c9de8cf028cef7810c69cd59a58ece3eee1a",
+    "sm75_lab.py": "3781c3e1e246f6e30f4461433c25c6c221e8f6cea1e32d025dba5ffbea2dd43d",
+    "native_lab.py": "f4351294dd384067eb37ecc37a4d06a2be17e8016d0d9d02e610b940eea4d5ad"
+  },
+  "cpu_analysis_sha256": "f5959b1aade946974b3f85b25cd04af912e3d1686aec0ea19fbe2371f6f96e1b",
+  "source_archive": {
+    "manifest_sha256": "752f4cc14327857f4193c6a9ce4aedccb7a8b12c8f63d4dc05d2960ae3f6d908",
+    "verified_files": 20,
+    "total_bytes": 6677033
+  },
+  "source_trace_sha256": "06a175e3852b4456cdccac0cb826f7974b14bcd6299dfcc0a1e8560bb7b880e9",
+  "input_sha256": "cdf94ec90af620ec46cbd3d74b5a327baf28be42436c0443e1d201ffb6d435",
+  "model": {
+    "repo": "the-dev-kumar/Hy-MT3-1.8B-INT8",
+    "revision": "3d089364038b5a2e44a053af0666fce15fffa059"
+  },
+  "tokenizer": {
+    "repo": "tencent/Hy-MT3-1.8B",
+    "revision": "3e6f986e50bc409f31168973183bf653b236174d"
+  },
+  "dataset": {
+    "repo": "yash9439/flores200",
+    "revision": "3c6628a4571f383d029d6e897a89ac953ae756d3",
+    "split": "dev"
+  },
+  "ncu_targets": [
+    {
+      "id": "mixed-cutlass-128x128x64",
+      "rationale": "Mixed-phase dominant INT8 GEMM",
+      "kernel_name_pattern": "GemmShape<128, 128, 64>",
+      "ncu_invocation_number": 400,
+      "trace_selected_invocation_grid": [
+        48,
+        1,
+        1
+      ],
+      "count": 1408,
+      "cumulative_us": 1594110.083,
+      "phase_counts": {
+        "mixed": 1408
+      },
+      "trace_registers_per_thread": [
+        254
+      ],
+      "trace_shared_memory_bytes": [
+        32768
+      ],
+      "trace_occupancy_estimate_pct": [
+        15,
+        20,
+        22,
+        25
+      ],
+      "grid_configurations": [
+        {
+          "value": [
+            48,
+            1,
+            1
+          ],
+          "count": 320
+        },
+        {
+          "value": [
+            64,
+            1,
+            1
+          ],
+          "count": 192
+        },
+        {
+          "value": [
+            72,
+            1,
+            1
+          ],
+          "count": 160
+        },
+        {
+          "value": [
+            288,
+            1,
+            1
+          ],
+          "count": 160
+        },
+        {
+          "value": [
+            96,
+            1,
+            1
+          ],
+          "count": 160
+        },
+        {
+          "value": [
+            384,
+            1,
+            1
+          ],
+          "count": 96
+        },
+        {
+          "value": [
+            1024,
+            1,
+            1
+          ],
+          "count": 64
+        },
+        {
+          "value": [
+            640,
+            1,
+            1
+          ],
+          "count": 64
+        },
+        {
+          "value": [
+            1536,
+            1,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            6144,
+            1,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            960,
+            1,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            3840,
+            1,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            144,
+            1,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            576,
+            1,
+            1
+          ],
+          "count": 32
+        }
+      ]
+    },
+    {
+      "id": "decode-cutlass-128x128x128",
+      "rationale": "Decode-phase INT8 GEMM",
+      "kernel_name_pattern": "GemmShape<128, 128, 128>",
+      "ncu_invocation_number": 400,
+      "trace_selected_invocation_grid": [
+        32,
+        1,
+        1
+      ],
+      "count": 1536,
+      "cumulative_us": 337044.901,
+      "phase_counts": {
+        "decode": 1536
+      },
+      "trace_registers_per_thread": [
+        253
+      ],
+      "trace_shared_memory_bytes": [
+        65536
+      ],
+      "trace_occupancy_estimate_pct": [
+        0
+      ],
+      "grid_configurations": [
+        {
+          "value": [
+            32,
+            1,
+            1
+          ],
+          "count": 768
+        },
+        {
+          "value": [
+            48,
+            1,
+            1
+          ],
+          "count": 384
+        },
+        {
+          "value": [
+            192,
+            1,
+            1
+          ],
+          "count": 384
+        }
+      ]
+    }
+  ],
+  "note": "No Kaggle allocation. One Modal T4 only; NCU replay is diagnostic and not a throughput A/B."
+}

@@ -1,0 +1,183 @@
+{
+  "run_id": "M12-20261214-03",
+  "final_status": "ncu_profile_complete_postprocessed",
+  "original_modal_status": "ncu_profile_partial",
+  "original_modal_closeout_status": "incomplete",
+  "original_entrypoint_exit_code": 1,
+  "postprocess_method": "offline NCU report import in a CPU-only Modal container using the same Nsight Compute 2025.3.1.0 image",
+  "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.3.1.0 (build 36398880) (public-release)",
+  "ncu_report": {
+    "path": "runs/M12-20261214-03/modal-artifacts/M12-20261214-03/ncu-report.ncu-rep",
+    "bytes": 5564619,
+    "sha256": "b32e1562f45d6fea4cc89258c4dabff8c033ac26d6c8121a74e9f9937b928df7"
+  },
+  "raw_csv": {
+    "path": "runs/M12-20261214-03/ncu-raw-postprocessed.csv",
+    "bytes": 50096,
+    "sha256": "36b85cbab92294b1e82b40230b31ff13932d6e280bfbadc1ba32347bc4ee51ae"
+  },
+  "analysis": {
+    "path": "runs/M12-20261214-03/ncu-analysis.json",
+    "sha256": "10c832a8a840ae94b2f29610a559db26fe42cf66f29ae5078c5cb8ce0c80ca24",
+    "kernel_count": 2
+  },
+  "targets_seen": {
+    "GemmShape<(int)128, (int)128, (int)64>": true,
+    "GemmShape<(int)128, (int)128, (int)128>": true
+  },
+  "workload": {
+    "requests": 384,
+    "valid": 384,
+    "invalid": 0,
+    "unique_ids": 384,
+    "output_tokens": 14611,
+    "input_sha256": "cdf94ec90af620ec46cbd3d74b5a327baf28be42436c0443e1d20181ffb6d435"
+  },
+  "clock_control": "none",
+  "pipeline_boost_state": "dynamic",
+  "fixed_frequency_warning": true,
+  "release_verified": true,
+  "account_empty": true,
+  "volume_deleted": true,
+  "estimated_resource_cost": 0.481467,
+  "actual_billed_cost": null,
+  "note": "The Modal entrypoint originally marked the run partial because --print-metric-name is unsupported with --page raw. The preserved .ncu-rep was successfully imported offline without that option; the raw report itself is unchanged.",
+  "analysis_sha256": "b3fde3ca3e34cc3e62433641522f6a23d343ad2ca72604e500812605331aeb42",
+  "trace_analysis_sha256": "cbeadffcec0f16b0a518c6f8a45bbf20da94c49e6cc9957680c482a270e4a772",
+  "trace_joined_shape_analysis": {
+    "kernel_variant": "CUTLASS GemmShape<128, 128, 64>",
+    "matched_invocations": 384,
+    "unmatched_variant_events": 1024,
+    "shape_configurations": 12,
+    "total_tflop": 41.977,
+    "matched_kernel_time_us": 1277301.937,
+    "aggregate_tops": 32.864,
+    "total_cutlass_kernel_time_us": 1942586.495,
+    "matched_fraction_of_cutlass_time_pct": 65.753,
+    "share_of_gpu_active_union_time_pct": 47.918,
+    "per_shape": [
+      {
+        "M": 8192,
+        "K": 2048,
+        "N": 12288,
+        "calls": 32,
+        "mean_us": 12413.239,
+        "cumulative_us": 397223.644,
+        "GFLOP_per_call": 412.317,
+        "TOPS": 33.216
+      },
+      {
+        "M": 4714,
+        "K": 2048,
+        "N": 12288,
+        "calls": 32,
+        "mean_us": 7271.651,
+        "cumulative_us": 232692.827,
+        "GFLOP_per_call": 237.263,
+        "TOPS": 32.629
+      },
+      {
+        "M": 8192,
+        "K": 6144,
+        "N": 2048,
+        "calls": 32,
+        "mean_us": 5974.087,
+        "cumulative_us": 191170.798,
+        "GFLOP_per_call": 206.158,
+        "TOPS": 34.509
+      },
+      {
+        "M": 4714,
+        "K": 6144,
+        "N": 2048,
+        "calls": 32,
+        "mean_us": 3606.358,
+        "cumulative_us": 115403.462,
+        "GFLOP_per_call": 118.632,
+        "TOPS": 32.895
+      },
+      {
+        "M": 8192,
+        "K": 2048,
+        "N": 3072,
+        "calls": 32,
+        "mean_us": 3183.944,
+        "cumulative_us": 101886.216,
+        "GFLOP_per_call": 103.079,
+        "TOPS": 32.375
+      },
+      {
+        "M": 8192,
+        "K": 2048,
+        "N": 2048,
+        "calls": 32,
+        "mean_us": 2136.079,
+        "cumulative_us": 68354.531,
+        "GFLOP_per_call": 68.719,
+        "TOPS": 32.171
+      },
+      {
+        "M": 4714,
+        "K": 2048,
+        "N": 3072,
+        "calls": 32,
+        "mean_us": 1911.798,
+        "cumulative_us": 61177.527,
+        "GFLOP_per_call": 59.316,
+        "TOPS": 31.026
+      },
+      {
+        "M": 4714,
+        "K": 2048,
+        "N": 2048,
+        "calls": 32,
+        "mean_us": 1272.947,
+        "cumulative_us": 40734.314,
+        "GFLOP_per_call": 39.544,
+        "TOPS": 31.065
+      },
+      {
+        "M": 692,
+        "K": 2048,
+        "N": 12288,
+        "calls": 32,
+        "mean_us": 1003.073,
+        "cumulative_us": 32098.34,
+        "GFLOP_per_call": 34.83,
+        "TOPS": 34.723
+      },
+      {
+        "M": 692,
+        "K": 6144,
+        "N": 2048,
+        "calls": 32,
+        "mean_us": 640.162,
+        "cumulative_us": 20485.172,
+        "GFLOP_per_call": 17.415,
+        "TOPS": 27.204
+      },
+      {
+        "M": 692,
+        "K": 2048,
+        "N": 3072,
+        "calls": 32,
+        "mean_us": 288.548,
+        "cumulative_us": 9233.521,
+        "GFLOP_per_call": 8.707,
+        "TOPS": 30.177
+      },
+      {
+        "M": 692,
+        "K": 2048,
+        "N": 2048,
+        "calls": 32,
+        "mean_us": 213.8,
+        "cumulative_us": 6841.585,
+        "GFLOP_per_call": 5.805,
+        "TOPS": 27.151
+      }
+    ],
+    "interpretation_limit": "Trace-derived throughput uses exact CPU op dimensions joined to GPU kernel events; it is not an NCU replay duration or a model-wide Roofline."
+  },
+  "counter_percentages_used_for_inference": false
+}

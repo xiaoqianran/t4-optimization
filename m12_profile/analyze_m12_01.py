@@ -142,6 +142,86 @@ def _counter(values) -> list:
     return [{"value": key, "count": count} for key, count in values.most_common()]
 
 
+def trace_joined_int8_gemm(events: list[dict], gpu_active_union_us: float) -> dict:
+    """Join CUTLASS INT8 Mixed kernels to exact CPU GEMM dimensions by External id."""
+    cpu_shapes = {}
+    for event in events:
+        if event.get("cat") != "cpu_op" or event.get("name") != "_C::cutlass_scaled_mm":
+            continue
+        args = event.get("args") or {}
+        external_id = args.get("External id")
+        dims = args.get("Input Dims") or []
+        if external_id is None or len(dims) < 3:
+            continue
+        try:
+            m, k = dims[1]
+            k2, n = dims[2]
+        except (TypeError, ValueError):
+            continue
+        if k == k2:
+            cpu_shapes[external_id] = (int(m), int(k), int(n))
+
+    by_shape = collections.defaultdict(list)
+    unmatched = []
+    all_cutlass_time_us = 0.0
+    for event in events:
+        if event.get("cat") != "kernel" or "cutlass::Kernel2" not in event.get("name", ""):
+            continue
+        all_cutlass_time_us += event.get("dur", 0)
+        if "GemmShape<128, 128, 64>" not in event.get("name", ""):
+            continue
+        external_id = (event.get("args") or {}).get("External id")
+        shape = cpu_shapes.get(external_id)
+        if shape is None:
+            unmatched.append(event)
+        else:
+            by_shape[shape].append(event.get("dur", 0))
+
+    rows = []
+    total_flops = 0
+    total_time_us = 0.0
+    for (m, k, n), durations in by_shape.items():
+        time_us = sum(durations)
+        flops_per_call = 2 * m * n * k
+        flops = flops_per_call * len(durations)
+        total_flops += flops
+        total_time_us += time_us
+        rows.append({
+            "M": m,
+            "K": k,
+            "N": n,
+            "calls": len(durations),
+            "mean_us": round(time_us / len(durations), 3),
+            "cumulative_us": round(time_us, 3),
+            "GFLOP_per_call": round(flops_per_call / 1e9, 3),
+            "TOPS": round(flops / (time_us * 1e-6) / 1e12, 3) if time_us else None,
+        })
+    rows.sort(key=lambda row: row["cumulative_us"], reverse=True)
+    matched_calls = sum(row["calls"] for row in rows)
+    return {
+        "kernel_variant": "CUTLASS GemmShape<128, 128, 64>",
+        "matched_invocations": matched_calls,
+        "unmatched_variant_events": len(unmatched),
+        "shape_configurations": len(rows),
+        "total_tflop": round(total_flops / 1e12, 3),
+        "matched_kernel_time_us": round(total_time_us, 3),
+        "aggregate_tops": round(total_flops / (total_time_us * 1e-6) / 1e12, 3)
+        if total_time_us else None,
+        "total_cutlass_kernel_time_us": round(all_cutlass_time_us, 3),
+        "matched_fraction_of_cutlass_time_pct": round(
+            total_time_us / all_cutlass_time_us * 100, 3
+        ) if all_cutlass_time_us else None,
+        "share_of_gpu_active_union_time_pct": round(
+            total_time_us / gpu_active_union_us * 100, 3
+        ) if gpu_active_union_us else None,
+        "per_shape": rows,
+        "interpretation_limit": (
+            "Trace-derived throughput uses exact CPU op dimensions joined to GPU kernel events; "
+            "it is not an NCU replay duration or a model-wide Roofline."
+        ),
+    }
+
+
 def analyze(trace_path: Path, diag_dir: Path) -> dict:
     events = read_trace(trace_path)
     phase_by_key, diag_counts = load_diagnostics(diag_dir)
@@ -252,6 +332,7 @@ def analyze(trace_path: Path, diag_dir: Path) -> dict:
 
     active_union = exclusive_union(kernels)
     active_total = round(sum(active_union.values()), 3)
+    trace_joined = trace_joined_int8_gemm(events, active_total)
     unattributed = [x for x in kernels if x["phase"] == "unattributed"]
     unattributed_groups = collections.defaultdict(list)
     for row in unattributed:
@@ -292,6 +373,7 @@ def analyze(trace_path: Path, diag_dir: Path) -> dict:
         "top_kernels_cumulative": top_kernels,
         "cutlass_variants": cutlass_variants,
         "ncu_targets": targets,
+        "trace_joined_int8_gemm": trace_joined,
         "unattributed_fp16_gemm_cpu_ops": fp16_gemm,
         "interpretation_limits": [
             "Kernel cumulative durations can overlap; use GPU active-union time for time coverage.",

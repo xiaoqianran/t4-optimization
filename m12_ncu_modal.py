@@ -11,6 +11,7 @@ from pathlib import Path
 import modal
 
 from m12_profile.analyze_m12_01 import analyze
+from m12_profile.analyze_ncu_report import analyze_report
 from m12_profile.ncu_filter import (
     NCU_CLOCK_CONTROL,
     NCU_KERNEL_ID_FILTER,
@@ -91,8 +92,10 @@ def source_hashes():
     paths = [
         "m12_ncu_modal.py", "run_modal.sh", "record_run.py",
         "m12_profile/analyze_m12_01.py", "m12_profile/ncu_workload.py",
+        "m12_profile/analyze_ncu_report.py",
         "m12_profile/ncu_filter.py", "m12_profile/tests/test_analyze_m12_01.py",
-        "m12_profile/tests/test_ncu_filter.py", "m12_profile/runner.py",
+        "m12_profile/tests/test_ncu_filter.py", "m12_profile/tests/test_analyze_ncu_report.py",
+        "m12_profile/runner.py",
         "m12_profile/metrics.py", "m12_profile/phase20/prepare19.py",
         "m12_profile/phase20/hot20.py", "m12_profile/phase20/queue19.py",
         "m12_profile/phase20/metrics19.py", "sm75_lab.py", "native_lab.py",
@@ -341,12 +344,20 @@ def ncu_replay(run_id: str):
         import_result = None
         if report.is_file():
             imported = subprocess.run(
-                [ncu, "--import", str(report), "--page", "raw", "--csv", "--print-metric-name", "name"],
+                [ncu, "--import", str(report), "--page", "raw", "--csv"],
                 capture_output=True, text=True, timeout=120,
             )
             (out / "ncu-raw.csv").write_text(imported.stdout, encoding="utf-8")
             (out / "ncu-import-stderr.txt").write_text(imported.stderr, encoding="utf-8")
             import_result = {"exit_code": imported.returncode, "csv_bytes": len(imported.stdout.encode())}
+            if imported.returncode == 0 and imported.stdout.strip():
+                analysis = analyze_report(
+                    imported.stdout,
+                    ncu_stdout,
+                    sm_count=devices[0]["multi_processor_count"],
+                )
+                write_json(out / "ncu-analysis.json", analysis)
+                import_result["analysis_kernel_count"] = analysis["kernel_count"]
 
         workload_path = out / "ncu-workload.json"
         workload = json.loads(workload_path.read_text(encoding="utf-8")) if workload_path.is_file() else None
@@ -358,6 +369,7 @@ def ncu_replay(run_id: str):
             and all(variants_seen.values())
             and workload and workload.get("status") == "pass"
             and import_result and import_result["exit_code"] == 0
+            and import_result.get("analysis_kernel_count") == 2
         ):
             status = "ncu_profile_complete"
         elif report.is_file() and profiled_names:

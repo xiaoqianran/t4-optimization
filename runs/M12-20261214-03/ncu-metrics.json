@@ -1,0 +1,324 @@
+{
+  "run": "M12-20261214-03",
+  "sources": {
+    "ncu_csv": "runs/M12-20261214-03/ncu-raw-postprocessed.csv",
+    "ncu_report": "runs/M12-20261214-03/modal-artifacts/M12-20261214-03/ncu-report.ncu-rep",
+    "trace": "runs/M12-20261213-05/modal-artifacts/*/trace/*.pt.trace.json.gz",
+    "trace_analysis": "runs/M12-20261214-03/cpu-analysis.json"
+  },
+  "harness_limits": {
+    "ncu_clock_control": "none (cannot lock clocks on Modal)",
+    "gpc_clock_mhz_during_replay": [
+      794.996856,
+      584.991403
+    ],
+    "device_max_clock_mhz": 1590,
+    "workload_mismatch": "NCU replay used finite dev[:384]; M12-05 trace used sustained 384-outstanding queue; grids differ",
+    "absolute_replay_time_usable_as_throughput": false,
+    "percent_counter_conflict": "SpeedOfLight SM throughput (63%) and shape-derived math throughput disagree by >2x for the same kernel; percent counters are recorded but NOT used for inference"
+  },
+  "profiled_kernels": [
+    {
+      "kernel": "void Kernel2<enable_sm75_to_sm80<DefaultGemmWithVisitor<signed char, RowMajor, 0, 16, signed char, ColumnMajor, 0, 16, float, RowMajor, 4, int, float, OpClassTensorOp, Sm75, GemmShape<128, 128, 64>, GemmShape<64, 64, 64>, GemmShape<8, 8, 16>, TreeVisitor2x<VisitorAuxStore<OutputTileThreadLayout<GemmShape<128, 128, 64>, GemmShape<64, 64, 64>, float, 4, 1>, half_t, 2, tuple<long, C<1>, C<0>>>, TreeVisitor2x<VisitorCompute<multiplies, half_t, float, 2, void>, VisitorColOrScalarBroadcast<OutputTileThreadLayout<GemmShape<128, 128, 64>, GemmShape<64, 64, 64>, float, 4, 1>, float, tuple<C<1>, C<0>, C<0>>>, TreeVisitor2x<VisitorCompute<multiplies, float, float, 2, void>, VisitorRowOrScalarBroadcast<OutputTileThreadLayout<GemmShape<128, 128, 64>, GemmShape<64, 64, 64>, float, 4, 1>, float, tuple<C<0>, C<1>, C<0>>>, VisitorAccFetch>>>, ThreadblockSwizzleStreamK, 2, OpMultiplyAddSaturate, 1>::SelectBase<ThreadblockSwizzleStreamK, void>>>(Params)",
+      "grid": "(1024, 1, 1)",
+      "block": "(128, 1, 1)",
+      "duration_ms": "4.695008",
+      "sm_throughput_pct": "63.061034",
+      "compute_memory_pct": "42.469699",
+      "tensor_pipe_active_pct": "63.061034",
+      "imma_inst_pct": "62.612203",
+      "l2_throughput_pct": "41.688917",
+      "dram_gbps": "103.849985",
+      "warps_active_pct": "25.890946",
+      "regs": "254",
+      "regs_alloc": "256.000000",
+      "smem_kb": "32.768000",
+      "occ_limit_regs": "2.000000",
+      "occ_limit_smem": "2.000000",
+      "waves": "12.80",
+      "spill": "0",
+      "gpc_clock_mhz": "794.996856",
+      "inst_executed": "151466024.000000"
+    },
+    {
+      "kernel": "void Kernel2<enable_sm75_to_sm80<DefaultGemmWithVisitor<signed char, RowMajor, 0, 16, signed char, ColumnMajor, 0, 16, float, RowMajor, 4, int, float, OpClassTensorOp, Sm75, GemmShape<128, 128, 128>, GemmShape<64, 64, 64>, GemmShape<8, 8, 16>, TreeVisitor2x<VisitorAuxStore<OutputTileThreadLayout<GemmShape<128, 128, 128>, GemmShape<64, 64, 64>, float, 4, 1>, half_t, 2, tuple<long, C<1>, C<0>>>, TreeVisitor2x<VisitorCompute<multiplies, half_t, float, 2, void>, VisitorColOrScalarBroadcast<OutputTileThreadLayout<GemmShape<128, 128, 128>, GemmShape<64, 64, 64>, float, 4, 1>, float, tuple<C<1>, C<0>, C<0>>>, TreeVisitor2x<VisitorCompute<multiplies, float, float, 2, void>, VisitorRowOrScalarBroadcast<OutputTileThreadLayout<GemmShape<128, 128, 128>, GemmShape<64, 64, 64>, float, 4, 1>, float, tuple<C<0>, C<1>, C<0>>>, VisitorAccFetch>>>, ThreadblockSwizzleStreamK, 2, OpMultiplyAddSaturate, 1>::SelectBase<ThreadblockSwizzleStreamK, void>>>(Params)",
+      "grid": "(32, 1, 1)",
+      "block": "(256, 1, 1)",
+      "duration_ms": "0.232640",
+      "sm_throughput_pct": "46.387076",
+      "compute_memory_pct": "45.379390",
+      "tensor_pipe_active_pct": "46.387076",
+      "imma_inst_pct": "46.113468",
+      "l2_throughput_pct": "26.882630",
+      "dram_gbps": "120.565612",
+      "warps_active_pct": "30.491802",
+      "regs": "253",
+      "regs_alloc": "256.000000",
+      "smem_kb": "65.536000",
+      "occ_limit_regs": "1.000000",
+      "occ_limit_smem": "1.000000",
+      "waves": "0.80",
+      "spill": "0",
+      "gpc_clock_mhz": "584.991403",
+      "inst_executed": "4852944.000000"
+    }
+  ],
+  "int8_gemm_by_shape": [
+    {
+      "M": 8192,
+      "K": 2048,
+      "N": 12288,
+      "invocations": 32,
+      "cumulative_us": 397223.644,
+      "mean_us": 12413.239,
+      "per_call_GFLOP": 412.317,
+      "achieved_TOPS": 33.22,
+      "grids": [
+        [
+          [
+            6144,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 4714,
+      "K": 2048,
+      "N": 12288,
+      "invocations": 32,
+      "cumulative_us": 232692.827,
+      "mean_us": 7271.651,
+      "per_call_GFLOP": 237.263,
+      "achieved_TOPS": 32.63,
+      "grids": [
+        [
+          [
+            3840,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 8192,
+      "K": 6144,
+      "N": 2048,
+      "invocations": 32,
+      "cumulative_us": 191170.798,
+      "mean_us": 5974.087,
+      "per_call_GFLOP": 206.158,
+      "achieved_TOPS": 34.51,
+      "grids": [
+        [
+          [
+            1024,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 4714,
+      "K": 6144,
+      "N": 2048,
+      "invocations": 32,
+      "cumulative_us": 115403.462,
+      "mean_us": 3606.358,
+      "per_call_GFLOP": 118.632,
+      "achieved_TOPS": 32.9,
+      "grids": [
+        [
+          [
+            640,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 8192,
+      "K": 2048,
+      "N": 3072,
+      "invocations": 32,
+      "cumulative_us": 101886.216,
+      "mean_us": 3183.944,
+      "per_call_GFLOP": 103.079,
+      "achieved_TOPS": 32.37,
+      "grids": [
+        [
+          [
+            1536,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 8192,
+      "K": 2048,
+      "N": 2048,
+      "invocations": 32,
+      "cumulative_us": 68354.531,
+      "mean_us": 2136.079,
+      "per_call_GFLOP": 68.719,
+      "achieved_TOPS": 32.17,
+      "grids": [
+        [
+          [
+            1024,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 4714,
+      "K": 2048,
+      "N": 3072,
+      "invocations": 32,
+      "cumulative_us": 61177.527,
+      "mean_us": 1911.798,
+      "per_call_GFLOP": 59.316,
+      "achieved_TOPS": 31.03,
+      "grids": [
+        [
+          [
+            960,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 4714,
+      "K": 2048,
+      "N": 2048,
+      "invocations": 32,
+      "cumulative_us": 40734.314,
+      "mean_us": 1272.947,
+      "per_call_GFLOP": 39.544,
+      "achieved_TOPS": 31.06,
+      "grids": [
+        [
+          [
+            640,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 692,
+      "K": 2048,
+      "N": 12288,
+      "invocations": 32,
+      "cumulative_us": 32098.34,
+      "mean_us": 1003.073,
+      "per_call_GFLOP": 34.83,
+      "achieved_TOPS": 34.72,
+      "grids": [
+        [
+          [
+            576,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 692,
+      "K": 6144,
+      "N": 2048,
+      "invocations": 32,
+      "cumulative_us": 20485.172,
+      "mean_us": 640.162,
+      "per_call_GFLOP": 17.415,
+      "achieved_TOPS": 27.2,
+      "grids": [
+        [
+          [
+            96,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 692,
+      "K": 2048,
+      "N": 3072,
+      "invocations": 32,
+      "cumulative_us": 9233.521,
+      "mean_us": 288.548,
+      "per_call_GFLOP": 8.707,
+      "achieved_TOPS": 30.18,
+      "grids": [
+        [
+          [
+            144,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    },
+    {
+      "M": 692,
+      "K": 2048,
+      "N": 2048,
+      "invocations": 32,
+      "cumulative_us": 6841.585,
+      "mean_us": 213.8,
+      "per_call_GFLOP": 5.805,
+      "achieved_TOPS": 27.15,
+      "grids": [
+        [
+          [
+            96,
+            1,
+            1
+          ],
+          32
+        ]
+      ]
+    }
+  ],
+  "int8_gemm_totals": {
+    "invocations": 384,
+    "cumulative_us": 1277301.937,
+    "TFLOP": 41.977,
+    "aggregate_TOPS": 32.86,
+    "share_of_all_kernel_time_pct": 47.918,
+    "matched_fraction_of_cutlass_time_pct": 65.75,
+    "unmatched_cutlass_us": 665284.563
+  },
+  "derived_facts": [
+    "all 12 shape configurations land in 27.15-34.72 TOPS; efficiency is flat in M, N and K",
+    "top single contributor: M=8192 K=2048 N=12288 (FFN up), 397.2 ms cumulative, 33.22 TOPS",
+    "mixed kernel: 254 regs/thread, 32 KB smem, 2 blocks/SM limit, 25.9% warps active, 0 spill",
+    "decode kernel: 253 regs/thread, 64 KB smem, 1 block/SM limit, grid 32 < 40 SM, waves 0.80",
+    "DRAM 103.85 GB/s vs 320 GB/s theoretical: not bandwidth-bound"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "files": [
+    {
+      "path": "hardware.json",
+      "bytes": 17032,
+      "sha256": "8802516f20daccbb6215d2141097452bee717337e4fdb8844b121c45c44a11a1"
+    },
+    {
+      "path": "ncu-cli-help.txt",
+      "bytes": 34543,
+      "sha256": "ac75d8e8b9801ec2b43d18ffa925b9d9e6917ea5ed0c47634af7d67ae1eae7c9"
+    },
+    {
+      "path": "ncu-command.json",
+      "bytes": 1592,
+      "sha256": "dab480f8b68726a3dad9e1098a718690c0e8a009f1ecb1a700816db429d92954"
+    },
+    {
+      "path": "ncu-filter-probe.txt",
+      "bytes": 4590,
+      "sha256": "924e1a44db9c772edd45ca950ff3f6c61690db85e791737c5b6ab11fbc798027"
+    },
+    {
+      "path": "ncu-import-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ncu-metrics-meta.json",
+      "bytes": 25255,
+      "sha256": "7236757aeebd19b829cfa5e2824ece6f9c5f2fb8ec54e9d146e350e896c969b8"
+    },
+    {
+      "path": "ncu-metrics-query.txt",
+      "bytes": 448212,
+      "sha256": "93c58566e35c3dfdf4a4712c514764e3517204888eb408bb30a7ae707a60ad02"
+    },
+    {
+      "path": "ncu-raw.csv",
+      "bytes": 79,
+      "sha256": "011fe7811305421fff895a92c052b4f0dacb444f170a4a38e84cb1765678c753"
+    },
+    {
+      "path": "ncu-report.ncu-rep",
+      "bytes": 5564619,
+      "sha256": "b32e1562f45d6fea4cc89258c4dabff8c033ac26d6c8121a74e9f9937b928df7"
+    },
+    {
+      "path": "ncu-sections.txt",
+      "bytes": 4590,
+      "sha256": "f157e6d1b403977f9cbe49f71de062a706712ce5b34f17dbca4afddfbfeab849"
+    },
+    {
+      "path": "ncu-sets.txt",
+      "bytes": 2260,
+      "sha256": "25414cb3164570640be660512642b687dced0ad38cec37fe7d5d5a51feec6ff5"
+    },
+    {
+      "path": "ncu-stderr.txt",
+      "bytes": 10623,
+      "sha256": "0578f7a3c8014a26eed700c2c5ac2862709f990c27e689109e9059f055db2dd1"
+    },
+    {
+      "path": "ncu-stdout.txt",
+      "bytes": 104524,
+      "sha256": "7323e6395c5a83eeab5d90cd832b27bf1cee144afbc23201f5eb569bb25df6b6"
+    },
+    {
+      "path": "ncu-workload.json",
+      "bytes": 442,
+      "sha256": "3fb7d6d00e71e09a2162ad32ce7c133a01be29211ce78958725bf879ee3dd257"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 9606,
+      "sha256": "e902de8abd650759e36780a7ac4979e7b6a7a636864856f60fd794be90f5ca83"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 5843,
+      "sha256": "7f1f013f4ed84a72430fcfbd73e842c3b59407f3af3fcea426155fd644646468"
+    }
+  ],
+  "file_count": 16,
+  "total_bytes": 6233810
+}

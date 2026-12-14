@@ -62,11 +62,11 @@ See the immutable source hashes, SASS evidence, timing tables, conclusions and l
 
 | Run ID | Experiment | Result | Resource |
 |---|---|---|---|
-| [M12-20261213-05](M12-20261213-05/SUMMARY.md) | Hy-MT3 INT8 hot-state A/A + Phase14 Torch Profiler | Qualified A/A: 2930.37 vs 2905.62 output t/s; 0.848% TPS spread; 12,129 CUDA kernel events; 122/122 matched scheduler/runner steps; 92.59% phase-attributed active-union time. No NCU replay yet. | App stopped; owned/account containers empty; temporary Volume deleted; `release_verified=true`; original exit code 3 preserved as entrypoint/archive-check error |
-## M12-01 — first NCU filter attempt
+| [M12-20261213-05](M12-20261213-05/SUMMARY.md) | Hy-MT3 INT8 hot-state A/A + Phase14 Torch Profiler | Qualified A/A: 2930.37 vs 2905.62 output t/s; 0.848% TPS spread; 12,129 CUDA kernel events; 122/122 matched scheduler/runner steps; 92.59% phase-attributed active-union time. NCU follow-up captured separately in M12-20261214-03. | App stopped; owned/account containers empty; temporary Volume deleted; `release_verified=true`; original exit code 3 preserved as entrypoint/archive-check error |
+## M12-01–03 — trace-selected NCU attempts
 
 | Run ID | Experiment | Result | Resource |
 |---|---|---|---|
-| [M12-20261214-01](M12-20261214-01/closeout.json) | Trace-selected Modal T4 NCU | CPU preflight passed; 384/384 fixed requests valid; NCU metric inventory available; no kernel matched because the filter omitted NCU's demangled (int) template spelling. No NCU report / no hardware-counter result. Preserve as failed filter attempt. | App stopped; owned/account containers empty; temporary Volume deleted; release_verified=true; estimated cost $0.481467, actual bill unknown |
-
-| [M12-20261214-02](M12-20261214-02/closeout.json) | Corrected trace-selected Modal T4 NCU | Corrected filter matched Mixed CUTLASS invocation 400. NCU exited 9 before report creation because default clock-control=base attempted to lock GPU clocks, which Modal denied. Decode not reached; no counters or workload correctness result. | App stopped; owned/account containers empty; temporary Volume deleted; release_verified=true; estimated cost $0.481467, actual bill unknown |
+| [M12-20261214-01](M12-20261214-01/closeout.json) | First trace-selected NCU attempt | 384/384 requests valid, but the filter omitted NCU's explicit (int) template spelling; no kernel matched and no NCU report was produced. | App stopped; account containers empty; temporary Volume deleted; release verified |
+| [M12-20261214-02](M12-20261214-02/closeout.json) | Corrected NCU name filter | Mixed invocation 400 matched; NCU then exited 9 because Modal denied the default GPU clock lock. No report was produced. | App stopped; account containers empty; temporary Volume deleted; release verified |
+| [M12-20261214-03](M12-20261214-03/final-summary.json) | Final trace-selected NCU capture | Both INT8 CUTLASS targets profiled; 5.56 MB report imported offline; 384/384 requests valid. Separate M12-05 trace join: 384 calls, 12 shapes, 32.86 TOPS aggregate. NCU percent-of-peak counters are diagnostic only; clocks were dynamic and this is not a full-model Roofline. | App stopped; account containers empty; temporary Volume deleted; 16/16 artifacts SHA-256 verified; estimated cost $0.481467, actual bill unknown |

@@ -1,6 +1,10 @@
 import unittest
 
-from m12_profile.analyze_m12_01 import attribute_kernel_events, exclusive_union
+from m12_profile.analyze_m12_01 import (
+    attribute_kernel_events,
+    exclusive_union,
+    trace_joined_int8_gemm,
+)
 
 
 class AnalyzeM1201Tests(unittest.TestCase):
@@ -58,6 +62,43 @@ class AnalyzeM1201Tests(unittest.TestCase):
             {"ts": 5, "dur": 10, "phase": "decode"},
         ]
         self.assertEqual(exclusive_union(rows), {"mixed": 5, "overlap": 5, "decode": 5})
+
+    def test_trace_join_uses_exact_cpu_dimensions_and_kernel_external_id(self):
+        kernel_name = (
+            "void cutlass::Kernel2<cutlass::gemm::DefaultGemmWithVisitor<"
+            "GemmShape<128, 128, 64>>>"
+        )
+        events = [
+            {
+                "cat": "cpu_op",
+                "name": "_C::cutlass_scaled_mm",
+                "args": {
+                    "External id": 7,
+                    "Input Dims": [[], [8192, 2048], [2048, 12288], [], [], []],
+                },
+            },
+            {
+                "cat": "kernel", "name": kernel_name, "dur": 1000,
+                "args": {"External id": 7},
+            },
+            {
+                "cat": "kernel", "name": kernel_name, "dur": 1000,
+                "args": {"External id": 7},
+            },
+            {
+                "cat": "kernel", "name": kernel_name, "dur": 500,
+                "args": {"External id": 99},
+            },
+        ]
+        result = trace_joined_int8_gemm(events, gpu_active_union_us=5000)
+        self.assertEqual(result["matched_invocations"], 2)
+        self.assertEqual(result["unmatched_variant_events"], 1)
+        self.assertEqual(result["shape_configurations"], 1)
+        self.assertEqual(result["total_tflop"], 0.825)
+        self.assertEqual(result["aggregate_tops"], 412.317)
+        self.assertEqual(result["matched_fraction_of_cutlass_time_pct"], 80.0)
+        self.assertEqual(result["share_of_gpu_active_union_time_pct"], 40.0)
+        self.assertEqual(result["per_shape"][0]["M"], 8192)
 
 
 if __name__ == "__main__":

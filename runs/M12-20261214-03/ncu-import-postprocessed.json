@@ -1,0 +1,7 @@
+{
+  "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.3.1.0 (build 36398880) (public-release)",
+  "exit_code": 0,
+  "stderr": "",
+  "csv_bytes": 50096,
+  "report_bytes": 5564619
+}

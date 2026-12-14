@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "run_id": "M12-20261214-03",
+  "model": "the-dev-kumar/Hy-MT3-1.8B-INT8",
+  "model_revision": "3d089364038b5a2e44a053af0666fce15fffa059",
+  "input_rows": 384,
+  "input_sha256": "cdf94ec90af620ec46cbd3d74b5a327baf28be42436c0443e1d20181ffb6d435",
+  "requests": 384,
+  "valid": 384,
+  "invalid": 0,
+  "unique_ids": 384,
+  "output_tokens": 14611,
+  "elapsed_s": 475.854,
+  "ncu_profile_is_not_throughput_baseline": true
+}
