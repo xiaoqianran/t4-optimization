@@ -11,7 +11,7 @@ import json
 import os
 
 _registered = False
-_stats = {"composite_calls": 0, "cutlass_calls": 0, "composite_shapes": {}}
+_stats = {"composite_calls": 0, "cutlass_calls": 0, "composite_shapes": {}, "all_shapes": {}}
 
 
 def register():
@@ -123,6 +123,8 @@ void epilogue_tiled(int64_t c, int64_t rs, int64_t cs, int64_t bias,
                     scale_a: torch.Tensor, scale_b: torch.Tensor,
                     bias: torch.Tensor | None) -> torch.Tensor:
         m = a.shape[0]
+        shape_key = f"{m}x{a.shape[1]}x{b.shape[1]}"
+        _stats["all_shapes"][shape_key] = _stats["all_shapes"].get(shape_key, 0) + 1
         if m >= 4096 and m % 256 == 0 and os.path.exists(flag):
             out = torch.empty((m, b.shape[1]), dtype=torch.float16,
                               device=a.device)

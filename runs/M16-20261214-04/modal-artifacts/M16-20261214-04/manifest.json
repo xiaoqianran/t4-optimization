@@ -1,0 +1,33 @@
+{
+  "files": [
+    {
+      "path": "ab.json",
+      "bytes": 27757,
+      "sha256": "9e5503690367d32010d5f04a77508aff422d20dec3a4b1e528c996b62e2e8ebb"
+    },
+    {
+      "path": "dispatch-stats.json",
+      "bytes": 66,
+      "sha256": "a43bbb37adbd988981dda003b4ae5699f9e184cc008dc4381bbd9d07a0fd5d38"
+    },
+    {
+      "path": "hardware.json",
+      "bytes": 17164,
+      "sha256": "d38b6dca7504a5132409e33ee9c218f88e48b4df1dbf0f36c577a13bf540035d"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 2418,
+      "sha256": "92418b1daad82c23b41a14573a832156266f37518faf2c10f60f677f10be5364"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 27757,
+      "sha256": "9e5503690367d32010d5f04a77508aff422d20dec3a4b1e528c996b62e2e8ebb"
+    }
+  ],
+  "file_count": 5,
+  "total_bytes": 75162,
+  "run_id": "M16-20261214-04",
+  "backend": "Modal"
+}
