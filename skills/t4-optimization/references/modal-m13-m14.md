@@ -53,11 +53,13 @@ scale x per-column weight scale.
 - Lesson: low registers/high occupancy alone do not win; the WMMA
   smem-load path (bank conflicts, staging, sync) is the limiter.
   Occupancy was necessary evidence, not a sufficient design.
-- CUTLASS library config sweep attempt: GemmUniversal SM75 s8 with
-  RowMajor A / ColumnMajor B / RowMajor C int32 has no `Params`
-  (unsupported layout combination) at every tile tried in v3.5.1.
-  Next attempt must first probe which layout combinations instantiate
-  (likely TN-family), then adapt data layout semantics, before timing.
+- CUTLASS library config sweep attempt corrected by M15 CPU probe:
+  the M14 failure was a missing `-fPIC` for the shared library plus
+  invalid tile/warp combos, not the layout. At 128x64/warp64x32/
+  stages2, four of eight layout combos instantiate in v3.5.1,
+  including RowMajor A / ColumnMajor B / RowMajor C. A config sweep
+  must compile-probe each (tile, warp, stages) combo in preflight
+  and keep only instantiating ones.
 
 ## Rules carried forward
 
