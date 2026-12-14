@@ -98,21 +98,31 @@ void epilogue_tiled(int64_t c, int64_t rs, int64_t cs, int64_t bias,
     def composite(out, a, b, scale_a, scale_b, bias):
         m, k = a.shape
         n = b.shape[1]  # b is KxN column-major; buffer is NxK row-major
-        key = (m, n)
-        c = buffers.get(key)
-        if c is None:
-            c = torch.empty(n, m, dtype=torch.int32, device=a.device)
-            buffers[key] = c
+        mp = (m + 63) // 64 * 64  # cuBLAS fast path needs aligned M
+        key = (mp, k, n)
+        bufs = buffers.get(key)
+        if bufs is None:
+            bufs = (
+                torch.zeros(mp, k, dtype=torch.int8, device=a.device),
+                torch.empty(n, mp, dtype=torch.int32, device=a.device),
+                torch.empty(mp, n, dtype=torch.float16, device=a.device),
+                torch.ones(mp, dtype=torch.float32, device=a.device),
+            )
+            buffers[key] = bufs
+        a_pad, c, out_pad, rs_pad = bufs
+        a_pad[:m].copy_(a)
+        rs_pad[:m].copy_(scale_a.reshape(-1)[:m])
         set_stream(handle, P(torch.cuda.current_stream().cuda_stream))
-        status = gemm(handle, 1, 0, m, n, k, ctypes.byref(alpha),
-                      P(a.data_ptr()), 3, k, P(b.data_ptr()), 3, k,
-                      ctypes.byref(beta), P(c.data_ptr()), 10, m, 72, 99)
+        status = gemm(handle, 1, 0, mp, n, k, ctypes.byref(alpha),
+                      P(a_pad.data_ptr()), 3, k, P(b.data_ptr()), 3, k,
+                      ctypes.byref(beta), P(c.data_ptr()), 10, mp, 72, 99)
         if status:
             raise RuntimeError(f"cublasGemmEx status={status} shape={m}x{k}x{n}")
         epilogue.epilogue_tiled(
-            c.data_ptr(), scale_a.data_ptr(), scale_b.data_ptr(),
+            c.data_ptr(), rs_pad.data_ptr(), scale_b.data_ptr(),
             bias.data_ptr() if bias is not None else 0,
-            out.data_ptr(), m, n)
+            out_pad.data_ptr(), mp, n)
+        out.copy_(out_pad[:m])
         _stats["composite_calls"] += 1
         shape_key = f"{m}x{k}x{n}"
         _stats["composite_shapes"][shape_key] = \
@@ -125,7 +135,7 @@ void epilogue_tiled(int64_t c, int64_t rs, int64_t cs, int64_t bias,
         m = a.shape[0]
         shape_key = f"{m}x{a.shape[1]}x{b.shape[1]}"
         _stats["all_shapes"][shape_key] = _stats["all_shapes"].get(shape_key, 0) + 1
-        if m >= 4096 and m % 256 == 0 and os.path.exists(flag):
+        if 256 <= m <= 2048 and os.path.exists(flag):
             out = torch.empty((m, b.shape[1]), dtype=torch.float16,
                               device=a.device)
             composite(out, a, b, scale_a, scale_b, bias)
