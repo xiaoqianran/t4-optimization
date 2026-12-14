@@ -1,0 +1,32 @@
+{
+  "description": "t4-optimization-m16-engine-ab",
+  "app_id": "ap-fCmtC5cfpjtOq0t5NAwRLi",
+  "lifecycle": {
+    "state": "stopped",
+    "created_at": "2026-12-14 20:51:35+08:00",
+    "created_by": "weizhiqianran",
+    "deployed_at": null,
+    "deployed_by": null,
+    "version": null,
+    "stopped_at": "2026-12-14 21:01:52+08:00",
+    "stopped_by": null
+  },
+  "functions": {
+    "preflight_and_prepare": {
+      "id": "fu-hoNBKOBfeQGqC5OMk4Qnai",
+      "summary": {}
+    },
+    "profile_t4": {
+      "id": "fu-JI7qKbvXJRGWG2gw6QA6aP",
+      "summary": {
+        "gpu_config": [
+          {
+            "count": 1,
+            "gpu_type": "T4"
+          }
+        ]
+      }
+    }
+  },
+  "servers": {}
+}
