@@ -1,0 +1,39 @@
+{
+  "run_id": "M14-20261214-02",
+  "suite": "m14-parallel",
+  "tracks": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "B0",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "backend": "Modal",
+  "budget_target": null,
+  "budget_limit_enforced": false,
+  "estimated_resource_cost": 1.144968,
+  "actual_billed_cost": null,
+  "started_unix": 1797244891.7397215,
+  "git_revision": "b363ca64294689598efa75da18abf6d31527b0e9",
+  "git_dirty": false,
+  "app_id": "ap-O0Nw7B0a2uaRfjY204aTCB",
+  "gpu": "T4",
+  "gpu_count": 8,
+  "parallel": "track A cuBLAS+epilogue x4 lanes, track B small-tile GEMM x4 lanes, simultaneous",
+  "source_sha256": {
+    "m14_modal.py": "14b22c92456e15c0c9b1248bb1d0bfe3f4770f0d51be0030bcfc98aed5b6c28e",
+    "m14_lab.py": "e28293b13d61204280ce034fe598973eaf1e4aa88973ddc127d0dd3e2b9b17d2",
+    "kernels/m14.cu": "8da5e438e9ec56a38f886f4be5edead1c01ab979d77ace1ee5f2aec4a642a3ac",
+    "harness.py": "d2b86fcbc349ee8c527bef2e2521f2c19a735654828ff82d8dfc854fef8431cf",
+    "lab_config.py": "b056dbd6b84eee3b7b6b10e53e7253b1697a6e958e6e196b3b02eb0f3757826e",
+    "native_lab.py": "f4351294dd384067eb37ecc37a4d06a2be17e8016d0d9d02e610b940eea4d5ad",
+    "sm75_lab.py": "3781c3e1e246f6e30f4461433c25c6c221e8f6cea1e32d025dba5ffbea2dd43d",
+    "m13_cublas_lab.py": "c17ae15147a584dab2183678b3a17d0f83d64dbd020675b7568ffe6b420bdf34",
+    "run_modal.sh": "6bb963a01573187cedce8632e4eb402e287e9fe20c33045dc36c25ba683df81e",
+    "record_run.py": "22f56c4d2bdaae0f0a634f41f121201b133cda77aa5081f400f66beafd56df65"
+  },
+  "base_image": "im-QufbPbkJiY57ZDfoZ6eG0O"
+}

@@ -1,0 +1,30 @@
+{
+  "run_id": "M14-20261214-02",
+  "started_unix": 1797244891.739712,
+  "stages": {
+    "intent": {
+      "status": "pass",
+      "unix": 1797244891.7451081
+    },
+    "preflight": {
+      "status": "pending"
+    },
+    "execute": {
+      "status": "failed",
+      "unix": 1797244897.1334536,
+      "detail": "RuntimeError: nvcc: /tmp/tmpftelrmwz/m14.cu(28): error: __launch_bounds__ is only allowed on a __global__ function\n  gemm_i8_smalltile(const int8_t* __restrict__ a, const int8_t* __restrict__ b,\n  ^\n\n1 error detected in the compilation of \"/tmp/tmpftelrmwz/m14.cu\".\n"
+    },
+    "archive": {
+      "status": "pending"
+    },
+    "analyze": {
+      "status": "pending"
+    },
+    "release": {
+      "status": "pending"
+    },
+    "closeout": {
+      "status": "pending"
+    }
+  }
+}

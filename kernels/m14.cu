@@ -24,8 +24,7 @@ extern "C" __global__ void epilogue_scale_colmajor(
 // fused per-row/per-col scaling epilogue to fp16 row-major.
 // A: row-major MxK. B: row-major NxK (= column-major KxN).
 template <int BM, int BN, int WARPS_M, int WARPS_N>
-__device__ __forceinline__ void __launch_bounds__(WARPS_M * WARPS_N * 32)
-gemm_i8_smalltile(const int8_t* __restrict__ a, const int8_t* __restrict__ b,
+__device__ __forceinline__ void gemm_i8_smalltile(const int8_t* __restrict__ a, const int8_t* __restrict__ b,
                   const float* __restrict__ row_scale,
                   const float* __restrict__ col_scale,
                   half* __restrict__ out, int m, int n, int k) {
@@ -104,19 +103,19 @@ gemm_i8_smalltile(const int8_t* __restrict__ a, const int8_t* __restrict__ b,
     }
 }
 
-extern "C" __global__ void gemm_64x64(const int8_t* a, const int8_t* b,
+extern "C" __global__ void __launch_bounds__(128) gemm_64x64(const int8_t* a, const int8_t* b,
     const float* rs, const float* cs, half* out, int m, int n, int k) {
     gemm_i8_smalltile<64, 64, 2, 2>(a, b, rs, cs, out, m, n, k);
 }
-extern "C" __global__ void gemm_128x64(const int8_t* a, const int8_t* b,
+extern "C" __global__ void __launch_bounds__(256) gemm_128x64(const int8_t* a, const int8_t* b,
     const float* rs, const float* cs, half* out, int m, int n, int k) {
     gemm_i8_smalltile<128, 64, 4, 2>(a, b, rs, cs, out, m, n, k);
 }
-extern "C" __global__ void gemm_64x128(const int8_t* a, const int8_t* b,
+extern "C" __global__ void __launch_bounds__(256) gemm_64x128(const int8_t* a, const int8_t* b,
     const float* rs, const float* cs, half* out, int m, int n, int k) {
     gemm_i8_smalltile<64, 128, 2, 4>(a, b, rs, cs, out, m, n, k);
 }
-extern "C" __global__ void gemm_32x64(const int8_t* a, const int8_t* b,
+extern "C" __global__ void __launch_bounds__(128) gemm_32x64(const int8_t* a, const int8_t* b,
     const float* rs, const float* cs, half* out, int m, int n, int k) {
     gemm_i8_smalltile<32, 64, 2, 2>(a, b, rs, cs, out, m, n, k);
 }
