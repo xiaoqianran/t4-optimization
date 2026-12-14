@@ -66,7 +66,8 @@ __device__ __forceinline__ void gemm_i8_smalltile(const int8_t* __restrict__ a, 
             int r = idx / (BK / 16);
             int c = (idx % (BK / 16)) * 16;
             *reinterpret_cast<int4*>(sa[buf] + r * SA_STRIDE + c) =
-                *reinterpret_cast<const int4*>(a + (bm + r) * k + kb + c);
+                (bm + r < m) ? *reinterpret_cast<const int4*>(a + (bm + r) * k + kb + c)
+                             : make_int4(0, 0, 0, 0);
         }
         #pragma unroll
         for (int idx = tid; idx < BN * BK / 16; idx += THREADS) {
@@ -111,8 +112,10 @@ __device__ __forceinline__ void gemm_i8_smalltile(const int8_t* __restrict__ a, 
     for (int idx = tid; idx < BM * BN; idx += THREADS) {
         int r = idx / BN;
         int c = idx % BN;
-        float v = float(sc[idx]) * (row_scale[bm + r] * col_scale[bn + c]);
-        out[(bm + r) * n + bn + c] = __float2half_rn(v);
+        if (bm + r < m && bn + c < n) {
+            float v = float(sc[idx]) * (row_scale[bm + r] * col_scale[bn + c]);
+            out[(bm + r) * n + bn + c] = __float2half_rn(v);
+        }
     }
 }
 

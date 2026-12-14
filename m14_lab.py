@@ -13,14 +13,15 @@ import struct
 import time
 
 from harness import validate_gemm_shape
-from m13_cublas_lab import TRACE_TOPS, a_bytes, b_bytes, col_value, row_value, sample_positions, sm_clock_mhz
+from m13_cublas_lab import a_bytes, b_bytes, col_value, row_value, sample_positions, sm_clock_mhz
 from native_lab import Driver, I, P, U32, U64, bind
 from sm75_lab import module, upload
 
 SHAPES = (
-    (8192, 2048, 12288), (8192, 6144, 2048), (8192, 2048, 3072),
-    (8192, 2048, 2048), (4714, 2048, 12288), (692, 2048, 2048),
+    (608, 2048, 12288), (608, 6144, 2048), (608, 2048, 3072),
+    (608, 2048, 2048), (542, 2048, 12288), (1024, 2048, 12288),
 )
+TRACE_TOPS = {shape: 32.86 for shape in SHAPES}
 CANDIDATES = {
     "gemm_32x64": (32, 64, 128),
     "gemm_64x64": (64, 64, 128),
@@ -204,7 +205,11 @@ def run_track_b(d, fs, lane, cutlass_libraries=None):
             lib = C.CDLL(path)
             lib.cutlass_candidate.argtypes = [P, P, P, I, I, I, P, C.c_size_t, P]
             lib.cutlass_candidate.restype = I
-            cutlass_libs[name] = lib.cutlass_candidate
+            lib.cutlass_candidate_splitk.argtypes = [P, P, P, I, I, I, P, C.c_size_t, P, I]
+            lib.cutlass_candidate_splitk.restype = I
+            cutlass_libs[name] = lib
+            for slices in (2, 4):
+                cutlass_libs[f"{name}_splitk{slices}"] = (lib, slices)
     for m, k, n in SHAPES:
         validate_gemm_shape(m, k, n)
         a_ptr, b_ptr, out_ptr = d.mem(m * k), d.mem(k * n), d.mem(m * n * 2)
@@ -217,13 +222,9 @@ def run_track_b(d, fs, lane, cutlass_libraries=None):
             upload(d, rs_ptr, scales_bytes(m, row_scale))
             upload(d, cs_ptr, scales_bytes(n, col_scale))
             for name, (bm, bn, threads) in CANDIDATES.items():
-                if m % bm or n % bn or k % 32:
-                    errors.append({"lane": lane, "shape": [m, k, n], "variant": name,
-                                   "error": "shape not divisible by tile"})
-                    continue
                 try:
                     def fn(name=name, bm=bm, bn=bn, threads=threads):
-                        launch(d, fs[name], n // bn, m // bm, threads,
+                        launch(d, fs[name], (n + bn - 1) // bn, (m + bm - 1) // bm, threads,
                                [U64(a_ptr), U64(b_ptr), U64(rs_ptr), U64(cs_ptr),
                                 U64(out_ptr), U32(m), U32(n), U32(k)])
 
@@ -248,8 +249,15 @@ def run_track_b(d, fs, lane, cutlass_libraries=None):
                     try:
 
                         def cutlass_fn(lib_fn=lib_fn):
-                            rc = lib_fn(P(a_ptr), P(b_ptr), P(c_ptr), m, n, k,
-                                        P(ws_ptr), 16 * 1024 * 1024, None)
+                            if isinstance(lib_fn, tuple):
+                                lib, slices = lib_fn
+                                rc = lib.cutlass_candidate_splitk(
+                                    P(a_ptr), P(b_ptr), P(c_ptr), m, n, k,
+                                    P(ws_ptr), 16 * 1024 * 1024, None, slices)
+                            else:
+                                rc = lib_fn.cutlass_candidate(
+                                    P(a_ptr), P(b_ptr), P(c_ptr), m, n, k,
+                                    P(ws_ptr), 16 * 1024 * 1024, None)
                             if rc:
                                 raise RuntimeError(f"cutlass status={rc}")
                             launch(d, fs["epilogue_scale_rowmajor"],

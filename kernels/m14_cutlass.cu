@@ -9,7 +9,8 @@
 
 template <int BM, int BN, int BK, int WM, int WN, int STAGES>
 static int run_gemm(int8_t* a, int8_t* b, int32_t* c, int m, int n, int k,
-                    void* workspace, size_t workspace_bytes, cudaStream_t stream) {
+                    void* workspace, size_t workspace_bytes, cudaStream_t stream,
+                    int split_k = 1) {
     using Gemm = cutlass::gemm::device::GemmUniversal<
         int8_t, cutlass::layout::RowMajor,
         int8_t, cutlass::layout::ColumnMajor,
@@ -24,8 +25,9 @@ static int run_gemm(int8_t* a, int8_t* b, int32_t* c, int m, int n, int k,
         cutlass::gemm::threadblock::GemmIdentityThreadblockSwizzle<>,
         STAGES, 16, 16>;
     typename Gemm::Arguments args(
-        cutlass::gemm::GemmUniversalMode::kGemm,
-        {m, n, k}, 1, {1.0f, 0.0f},
+        split_k > 1 ? cutlass::gemm::GemmUniversalMode::kGemmSplitKParallel
+                    : cutlass::gemm::GemmUniversalMode::kGemm,
+        {m, n, k}, split_k, {1.0f, 0.0f},
         a, b, c, c, 0, 0, 0, 0, k, k, n, n);
     Gemm op;
     if (op.get_workspace_size(args) > workspace_bytes) return -1;
@@ -55,5 +57,28 @@ extern "C" int cutlass_candidate(int8_t* a, int8_t* b, int32_t* c,
     return run_gemm<128, 128, 64, 128, 64, 2>(a, b, c, m, n, k, workspace, workspace_bytes, stream);
 #else
 #error unknown M14_CONFIG
+#endif
+}
+
+extern "C" int cutlass_candidate_splitk(int8_t* a, int8_t* b, int32_t* c,
+                                        int m, int n, int k, void* workspace,
+                                        size_t workspace_bytes,
+                                        cudaStream_t stream, int split_k) {
+#if M14_CONFIG == 0
+    return run_gemm<128, 64, 64, 64, 32, 2>(a, b, c, m, n, k, workspace, workspace_bytes, stream, split_k);
+#elif M14_CONFIG == 1
+    return run_gemm<128, 128, 64, 64, 64, 2>(a, b, c, m, n, k, workspace, workspace_bytes, stream, split_k);
+#elif M14_CONFIG == 2
+    return run_gemm<64, 128, 64, 32, 64, 2>(a, b, c, m, n, k, workspace, workspace_bytes, stream, split_k);
+#elif M14_CONFIG == 3
+    return run_gemm<64, 64, 64, 32, 32, 2>(a, b, c, m, n, k, workspace, workspace_bytes, stream, split_k);
+#elif M14_CONFIG == 4
+    return run_gemm<128, 64, 64, 64, 32, 3>(a, b, c, m, n, k, workspace, workspace_bytes, stream, split_k);
+#elif M14_CONFIG == 5
+    return run_gemm<256, 64, 64, 64, 32, 2>(a, b, c, m, n, k, workspace, workspace_bytes, stream, split_k);
+#elif M14_CONFIG == 6
+    return run_gemm<64, 256, 64, 32, 64, 2>(a, b, c, m, n, k, workspace, workspace_bytes, stream, split_k);
+#elif M14_CONFIG == 7
+    return run_gemm<128, 128, 64, 128, 64, 2>(a, b, c, m, n, k, workspace, workspace_bytes, stream, split_k);
 #endif
 }
