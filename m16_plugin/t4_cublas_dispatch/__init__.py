@@ -65,9 +65,9 @@ epilogue_scale_tiled_kernel(const int32_t* __restrict__ c,
     }
 }
 void epilogue_tiled(int64_t c, int64_t rs, int64_t cs, int64_t bias,
-                    int64_t out, int m, int n) {
+                    int64_t out, int m, int n, int64_t stream) {
     dim3 grid((m + 63) / 64, (n + 15) / 16);
-    epilogue_scale_tiled_kernel<<<grid, 256>>>(
+    epilogue_scale_tiled_kernel<<<grid, 256, 0, (cudaStream_t)stream>>>(
         (const int32_t*)c, (const float*)rs, (const float*)cs,
         (const __half*)bias, (__half*)out, m, n);
 }
@@ -121,7 +121,8 @@ void epilogue_tiled(int64_t c, int64_t rs, int64_t cs, int64_t bias,
         epilogue.epilogue_tiled(
             c.data_ptr(), rs_pad.data_ptr(), scale_b.data_ptr(),
             bias.data_ptr() if bias is not None else 0,
-            out_pad.data_ptr(), mp, n)
+            out_pad.data_ptr(), mp, n,
+            torch.cuda.current_stream().cuda_stream)
         out.copy_(out_pad[:m])
         _stats["composite_calls"] += 1
         shape_key = f"{m}x{k}x{n}"
