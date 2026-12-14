@@ -86,3 +86,15 @@ scale x per-column weight scale.
 - The optimization target is therefore arbitrary-M ~600 INT8 GEMM,
   where cuBLAS cliffs and CUTLASS runs ~32 TOPS. Verify the shape
   census in the real workload before designing dispatch rules.
+
+## M17 arbitrary-M hunt
+
+- cuBLAS TN is fast only when M%32==0 (41-49 TOPS at M~600);
+  arbitrary M cliffs to 16-18. Only 4.4% of real FLOPs align.
+- Padding M up to 64 restores the composite: 32-44 TOPS at
+  real arbitrary-M shapes.
+- CUTLASS 128x128 + separate tiled epilogue wins outright:
+  36.6-46.0 TOPS, ~1.12x the engine fused path (32.86).
+  Fused TreeVisitor epilogue appears to cost ~12%.
+- Split-K CUTLASS: correct after beta=1 + zeroed C, but
+  1.2 TOPS. Dead. Predicated WMMA: 20-26 TOPS. Dead.

@@ -38,8 +38,9 @@
 1. **M13–M16 已完成，目标形状已更正**：大 M cuBLAS 组合 1.10–1.34×
    胜 CUTLASS，但引擎形状普查显示 95.8% GEMM FLOPs 在 M=513–1024
    （典型约 600），大 M 分派在连续热状态零调用。CUTLASS 配置扫参
-   最佳 64x256 仅 0.96–1.09×。下一步：在 M≈512–1024 任意形状上
-   找候选（split-K/stream-K/谓词化 WMMA），同口径 A/B 后再进引擎。
+   最佳 64x256 仅 0.96–1.09×。M17 已完成：CUTLASS 128x128+独立 epilogue 36.6–46 TOPS
+   （约 1.12× 引擎融合），填充 cuBLAS 组合第二。下一步：填充组合
+   进引擎 A/B，再做 CUTLASS 独立 epilogue 插件候选。
 2. trace join 子集选择机制声明与防双计（analysis 修正，纯 CPU）。
 3. 台账传播：operator-registry、状态报告正文与本账本对齐。
 
