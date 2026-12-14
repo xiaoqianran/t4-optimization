@@ -37,9 +37,9 @@ class AnalyzeNcuReportTests(unittest.TestCase):
         writer.writerow(header)
         writer.writerows(rows)
         details = (
-            "void mixed (1024, 1, 1)x(128, 1, 1)\n"
+            "void cutlass::Kernel2<cutlass::gemm::GemmShape<128, 128, 64>> (1024, 1, 1)x(128, 1, 1)\n"
             "This kernel's theoretical occupancy (25.0%) is limited by registers and shared memory.\n"
-            "void decode (32, 1, 1)x(256, 1, 1)\n"
+            "void cutlass::Kernel2<cutlass::gemm::GemmShape<128, 128, 128>> (32, 1, 1)x(256, 1, 1)\n"
             "The grid for this launch is configured to execute only 32 blocks, which is less than the GPU's 40 multiprocessors.\n"
             "This kernel's theoretical occupancy (25.0%) is limited by registers and shared memory.\n"
             "Data collection happened without fixed GPU frequencies."
@@ -57,7 +57,8 @@ class AnalyzeNcuReportTests(unittest.TestCase):
         self.assertEqual(result["kernels"][0]["theoretical_occupancy_pct"], 25.0)
         self.assertFalse(result["kernels"][0]["grid_underfills_sm_count"])
         self.assertTrue(result["kernels"][1]["grid_underfills_sm_count"])
-        self.assertEqual(result["kernels"][1]["shared_memory_kib_per_block"], 65.536)
+        self.assertEqual(result["kernels"][1]["shared_memory_kbyte_per_block"], 65.536)
+        self.assertEqual(result["kernels"][1]["shared_memory_bytes_per_block"], 65536)
         self.assertTrue(result["fixed_frequency_warning"])
         self.assertEqual(
             result["trace_joined_int8_gemm"]["matched_invocations"], 384
@@ -65,6 +66,43 @@ class AnalyzeNcuReportTests(unittest.TestCase):
         self.assertTrue(any(
             "raw diagnostics only" in line for line in result["interpretation"]
         ))
+
+    def _csv(self, rows):
+        import csv
+        import io
+        stream = io.StringIO()
+        writer = csv.writer(stream)
+        writer.writerow(["Kernel Name", "Grid Size", "Block Size"])
+        writer.writerows(rows)
+        return stream.getvalue()
+
+    def test_rejects_wrong_tile_set(self):
+        details = (
+            "void cutlass::Kernel2<GemmShape<128, 128, 64>>\n"
+            "theoretical occupancy (25.0%)\n"
+            "void cutlass::Kernel2<GemmShape<64, 64, 64>>\n"
+            "theoretical occupancy (50.0%)\n"
+        )
+        text = self._csv([
+            ["void Kernel2<GemmShape<128, 128, 64>>", "(1024, 1, 1)", "(128, 1, 1)"],
+            ["void Kernel2<GemmShape<64, 64, 64>>", "(32, 1, 1)", "(256, 1, 1)"],
+        ])
+        with self.assertRaises(ValueError):
+            analyze_report(text, details)
+
+    def test_rejects_missing_required_counters(self):
+        details = (
+            "void cutlass::Kernel2<GemmShape<128, 128, 64>>\n"
+            "theoretical occupancy (25.0%)\n"
+            "void cutlass::Kernel2<GemmShape<128, 128, 128>>\n"
+            "theoretical occupancy (25.0%)\n"
+        )
+        text = self._csv([
+            ["void Kernel2<GemmShape<128, 128, 64>>", "(1024, 1, 1)", "(128, 1, 1)"],
+            ["void Kernel2<GemmShape<128, 128, 128>>", "(32, 1, 1)", "(256, 1, 1)"],
+        ])
+        with self.assertRaisesRegex(ValueError, "required NCU counters"):
+            analyze_report(text, details)
 
 
 if __name__ == "__main__":

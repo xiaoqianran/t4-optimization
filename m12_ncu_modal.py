@@ -22,6 +22,9 @@ from m12_profile.ncu_filter import (
 
 
 RUN_ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+# Canonical Phase20 dev input hash; must match m12_profile/phase20/hot20.py
+# EXPECTED["dev"] and the workload summary, or the run is not complete.
+EXPECTED_INPUT_SHA256 = "cdf94ec90af620ec46cbd3d74b5a327baf28be42436c0443e1d20181ffb6d435"
 VOLUME_NAME = os.environ.get("T4_M12_VOLUME_NAME", "t4-m12-01-run")
 NCU_SECTIONS = (
     "LaunchStats", "Occupancy", "SpeedOfLight",
@@ -90,7 +93,7 @@ def sha256_file(path):
 
 def source_hashes():
     paths = [
-        "m12_ncu_modal.py", "run_modal.sh", "record_run.py",
+        "m12_ncu_modal.py", "run_modal.sh", "record_run.py", "lab_config.py",
         "m12_profile/analyze_m12_01.py", "m12_profile/ncu_workload.py",
         "m12_profile/analyze_ncu_report.py",
         "m12_profile/ncu_filter.py", "m12_profile/tests/test_analyze_m12_01.py",
@@ -172,11 +175,28 @@ def preflight_and_prepare(run_id: str):
             *sum((["--section", section] for section in NCU_SECTIONS), []),
             "--list-sections",
         ])
+        # Probe the exact post-processing argument combination before any GPU
+        # allocation: M12-03 profiled successfully, then failed --import
+        # because --print-metric-name is unsupported on the raw page. A
+        # missing report file must be the only failure here; an unsupported
+        # or unrecognized option means the import command itself is wrong.
+        import_probe = command([
+            "--import", "/nonexistent-t4-preflight-probe.ncu-rep",
+            "--page", "raw", "--csv",
+        ])
+        import_probe_text = (import_probe.stdout + import_probe.stderr).lower()
+        if any(token in import_probe_text for token in (
+                "unsupported", "unrecognized", "unknown option", "invalid option")):
+            raise RuntimeError(
+                "NCU --import --page raw --csv argument combination rejected: "
+                + (import_probe.stdout + import_probe.stderr)[-1000:]
+            )
         help_text = help_result.stdout + help_result.stderr
         required_options = [
             "--kernel-id", "--kernel-name-base", "--launch-count",
             "--rename-kernels", "--replay-mode", "--graph-profiling", "--section",
             "--target-processes", "--clock-control", "--pipeline-boost-state",
+            "--import", "--page", "--csv",
         ]
         missing = [x for x in required_options if x not in help_text]
         if any(x.returncode for x in (version, help_result, sets, sections, filter_probe)) or missing:
@@ -216,6 +236,7 @@ def preflight_and_prepare(run_id: str):
             "ncu_sets": sets.stdout,
             "ncu_sections": sections.stdout,
             "ncu_filter_probe_exit_code": filter_probe.returncode,
+            "ncu_import_probe_exit_code": import_probe.returncode,
             "ncu_kernel_id_filter": NCU_KERNEL_ID_FILTER,
             "ncu_clock_control": NCU_CLOCK_CONTROL,
             "ncu_pipeline_boost_state": NCU_PIPELINE_BOOST_STATE,
@@ -276,21 +297,25 @@ def ncu_replay(run_id: str):
             raise RuntimeError(f"Modal did not assign a Tesla T4 SM75: {devices[0]}")
 
         ncu = hardware["ncu_path"]
-        metric_query = subprocess.run(
-            [ncu, "--query-metrics"],
-            capture_output=True, text=True, timeout=90,
-        )
-        (out / "ncu-metrics-query.txt").write_text(
-            metric_query.stdout + metric_query.stderr, encoding="utf-8"
-        )
+        try:
+            metric_query = subprocess.run(
+                [ncu, "--query-metrics"],
+                capture_output=True, text=True, timeout=90,
+            )
+            metric_query_text = metric_query.stdout + metric_query.stderr
+            metric_query_exit = metric_query.returncode
+        except Exception as exc:  # diagnostic only; never abort the profile
+            metric_query_text = f"query-metrics failed: {type(exc).__name__}: {exc}"
+            metric_query_exit = None
+        (out / "ncu-metrics-query.txt").write_text(metric_query_text, encoding="utf-8")
         metric_lines = [
-            line.strip() for line in (metric_query.stdout + metric_query.stderr).splitlines()
+            line.strip() for line in metric_query_text.splitlines()
             if "__" in line and any(token in line.lower() for token in (
                 "dram", "tensor", "sm__throughput", "warps_active", "register", "shared"
             ))
         ]
         write_json(out / "ncu-metrics-meta.json", {
-            "exit_code": metric_query.returncode,
+            "exit_code": metric_query_exit,
             "selected_metric_lines": metric_lines[:300],
         })
 
@@ -343,21 +368,29 @@ def ncu_replay(run_id: str):
 
         import_result = None
         if report.is_file():
-            imported = subprocess.run(
-                [ncu, "--import", str(report), "--page", "raw", "--csv"],
-                capture_output=True, text=True, timeout=120,
-            )
-            (out / "ncu-raw.csv").write_text(imported.stdout, encoding="utf-8")
-            (out / "ncu-import-stderr.txt").write_text(imported.stderr, encoding="utf-8")
-            import_result = {"exit_code": imported.returncode, "csv_bytes": len(imported.stdout.encode())}
-            if imported.returncode == 0 and imported.stdout.strip():
-                analysis = analyze_report(
-                    imported.stdout,
-                    ncu_stdout,
-                    sm_count=devices[0]["multi_processor_count"],
+            try:
+                imported = subprocess.run(
+                    [ncu, "--import", str(report), "--page", "raw", "--csv"],
+                    capture_output=True, text=True, timeout=120,
                 )
-                write_json(out / "ncu-analysis.json", analysis)
-                import_result["analysis_kernel_count"] = analysis["kernel_count"]
+                (out / "ncu-raw.csv").write_text(imported.stdout, encoding="utf-8")
+                (out / "ncu-import-stderr.txt").write_text(imported.stderr, encoding="utf-8")
+                import_result = {"exit_code": imported.returncode, "csv_bytes": len(imported.stdout.encode())}
+                if imported.returncode == 0 and imported.stdout.strip():
+                    analysis = analyze_report(
+                        imported.stdout,
+                        ncu_stdout,
+                        sm_count=devices[0]["multi_processor_count"],
+                    )
+                    write_json(out / "ncu-analysis.json", analysis)
+                    import_result["analysis_kernel_count"] = analysis["kernel_count"]
+            except Exception as exc:
+                # Post-processing failure downgrades to partial below; it must
+                # not destroy the summary/manifest of a completed GPU profile.
+                import_result = {
+                    "exit_code": None,
+                    "error": f"{type(exc).__name__}: {str(exc)[:1500]}",
+                }
 
         workload_path = out / "ncu-workload.json"
         workload = json.loads(workload_path.read_text(encoding="utf-8")) if workload_path.is_file() else None
@@ -368,6 +401,7 @@ def ncu_replay(run_id: str):
             ncu_exit_code == 0 and report.is_file()
             and all(variants_seen.values())
             and workload and workload.get("status") == "pass"
+            and workload.get("input_sha256") == EXPECTED_INPUT_SHA256
             and import_result and import_result["exit_code"] == 0
             and import_result.get("analysis_kernel_count") == 2
         ):
@@ -382,8 +416,8 @@ def ncu_replay(run_id: str):
             "ncu_version": hardware.get("ncu_version"),
             "ncu_clock_control": NCU_CLOCK_CONTROL,
             "ncu_pipeline_boost_state": NCU_PIPELINE_BOOST_STATE,
-            "ncu_metrics_query_exit_code": metric_query.returncode,
-            "ncu_metrics_query_bytes": len((metric_query.stdout + metric_query.stderr).encode()),
+            "ncu_metrics_query_exit_code": metric_query_exit,
+            "ncu_metrics_query_bytes": len(metric_query_text.encode()),
             "ncu_exit_code": ncu_exit_code,
             "ncu_report_exists": report.is_file(),
             "ncu_report_bytes": report.stat().st_size if report.is_file() else 0,
@@ -404,7 +438,9 @@ def ncu_replay(run_id: str):
 
 
 @app.local_entrypoint()
-def main(run_id: str):
+def main(run_id: str, budget: float = 0.0):
+    from lab_config import validate_budget
+    validate_budget(budget, ESTIMATED_COST)
     if not RUN_ID_RE.fullmatch(run_id):
         raise ValueError("invalid run ID")
     root = Path("runs") / run_id
@@ -434,9 +470,9 @@ def main(run_id: str):
         "cpu_prep_timeout_s": 1800,
         "retries": 0,
         "single_use_containers": True,
-        "budget_target": None,
-        "budget_limit_enforced": False,
-        "spending_policy": "no fixed budget cap; one bounded trace-selected T4 NCU run",
+        "budget_target": budget if budget > 0 else None,
+        "budget_limit_enforced": budget > 0,
+        "spending_policy": "budget 0 = no fixed cap by explicit policy; positive budget gates the estimate; one bounded trace-selected T4 NCU run",
         "estimated_resource_cost": round(ESTIMATED_COST, 6),
         "actual_billed_cost": None,
         "price_basis": {"T4_per_hour": 0.54, "CPU_core_hour": 0.0473, "GiB_hour": 0.008},
@@ -445,7 +481,7 @@ def main(run_id: str):
         "cpu_analysis_sha256": sha256_file(root / "cpu-analysis.json"),
         "source_archive": source_archive,
         "source_trace_sha256": cpu_analysis["trace_sha256"],
-        "input_sha256": "cdf94ec90af620ec46cbd3d74b5a327baf28be42436c0443e1d201ffb6d435",
+        "input_sha256": EXPECTED_INPUT_SHA256,
         "model": {
             "repo": "the-dev-kumar/Hy-MT3-1.8B-INT8",
             "revision": "3d089364038b5a2e44a053af0666fce15fffa059",

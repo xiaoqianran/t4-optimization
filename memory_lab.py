@@ -314,8 +314,9 @@ def cpu_preflight(chain=False):
     """Compile generated PTX offline when the pinned image has the toolchain; no installs."""
     tool=shutil.which("ptxas")
     if not tool:
-        if chain:raise RuntimeError("M09 chain requires ptxas")
-        return {"status":"ptxas_unavailable_gpu_jit_only"}
+        # Fail closed: without offline ptxas there is no CPU compile evidence,
+        # and GPU JIT must not be discovered after allocating a T4.
+        raise RuntimeError("M09 CPU preflight requires ptxas for offline SM75 compilation")
     sources={"bank":BANK_PTX,"transpose_i8":transpose_ptx(1),"transpose_u32":transpose_ptx(4),"ldmatrix":lds_ptx()}
     if chain:sources={"ldmatrix_mma":lds_mma_ptx(),"transpose_i8":transpose_ptx(1)}
     results={}

@@ -47,5 +47,6 @@ def main(run_id: str,budget: float=0.0):
     finally:
         atomic(root/"results.json",results)
         print("ARCHIVE",root,"records",len(results),flush=True)
-    if len(results)!=len(TRACKS) or any(r.get("fatal") or not any(x.get("status")=="pass" for x in r.get("rows",[])) for r in results):
+    from record_run import valid_row
+    if len(results)!=len(TRACKS) or any(r.get("fatal") or not r.get("rows") or any(not valid_row(x) for x in r["rows"]) for r in results):
         raise RuntimeError("incomplete tracks: inspect archived results")

@@ -1,4 +1,10 @@
-"""Extract trace-selected T4 NCU counters without inventing Roofline data."""
+"""Extract trace-selected T4 NCU counters without inventing Roofline data.
+
+Fail-closed contract: exactly the expected tile set, every required counter
+present and numeric, and theoretical occupancy anchored to its kernel
+section in the details text. A report that cannot prove these raises
+ValueError; callers classify that as a partial profile, never a pass.
+"""
 import argparse
 import csv
 import hashlib
@@ -10,6 +16,34 @@ from pathlib import Path
 
 TARGET_TILE = re.compile(r"GemmShape<\s*(?:\(int\)\s*)?(\d+),\s*(?:\(int\)\s*)?(\d+),\s*(?:\(int\)\s*)?(\d+)>")
 OCCUPANCY = re.compile(r"theoretical occupancy \(([\d.]+)%\)")
+EXPECTED_TILES = {(128, 128, 64), (128, 128, 128)}
+# CSV column -> output field. Every entry is required: a missing or
+# non-numeric counter invalidates the extraction instead of becoming null.
+REQUIRED_METRICS = {
+    "gpu__time_duration.avg": "duration_ms_diagnostic_only",
+    "sm__throughput.avg.pct_of_peak_sustained_elapsed": "sm_throughput_pct_peak_elapsed",
+    "sm__inst_executed_pipe_tensor_op_imma.avg.pct_of_peak_sustained_elapsed": "tensor_imma_pct_peak_elapsed",
+    "sm__inst_executed_pipe_tensor_op_hmma.avg.pct_of_peak_sustained_elapsed": "tensor_hmma_pct_peak_elapsed",
+    "gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed": "dram_throughput_pct_peak_elapsed",
+    "dram__bytes.sum.per_second": "dram_bytes_gb_per_s",
+    "gpu__compute_memory_access_throughput.avg.pct_of_peak_sustained_elapsed": "compute_memory_access_throughput_pct_peak_elapsed",
+    "lts__t_sector_hit_rate.pct": "l2_sector_hit_pct",
+    "l1tex__t_sector_hit_rate.pct": "l1tex_sector_hit_pct",
+    "launch__registers_per_thread": "registers_per_thread",
+    "launch__shared_mem_per_block": "shared_memory_kbyte_per_block",
+    "launch__occupancy_limit_registers": "occupancy_limit_blocks_by_registers",
+    "launch__occupancy_limit_shared_mem": "occupancy_limit_blocks_by_shared_memory",
+    "derived__local_spilling_requests": "spill_requests",
+    "inst_executed": "instructions_executed",
+    "sm__warps_active.avg.pct_of_peak_sustained_active": "active_warps_pct_peak",
+}
+INTEGER_FIELDS = {
+    "registers_per_thread",
+    "occupancy_limit_blocks_by_registers",
+    "occupancy_limit_blocks_by_shared_memory",
+    "spill_requests",
+    "instructions_executed",
+}
 
 
 def sha256_file(path: Path) -> str:
@@ -38,11 +72,34 @@ def _dimensions(value: str):
     return [int(x) for x in match.groups()] if match else None
 
 
+def _occupancy_by_tile(details_text: str) -> dict:
+    """Anchor each occupancy value to the Kernel2 section it appears in.
+
+    The threadblock tile is the first GemmShape after the section's
+    Kernel2< marker; later GemmShape spellings in the same name are warp
+    and epilogue tiles and must not be used for pairing.
+    """
+    result = {}
+    for match in OCCUPANCY.finditer(details_text):
+        section_start = details_text.rfind("Kernel2<", 0, match.start())
+        if section_start < 0:
+            raise ValueError("theoretical occupancy found outside a Kernel2 section")
+        tile_match = TARGET_TILE.search(details_text, section_start, match.start())
+        if not tile_match:
+            raise ValueError("theoretical occupancy section has no GemmShape tile")
+        tile = tuple(int(x) for x in tile_match.groups())
+        if tile in result:
+            raise ValueError(f"duplicate theoretical occupancy for tile {tile}")
+        result[tile] = float(match.group(1))
+    return result
+
+
 def analyze_report(
     csv_text: str,
     details_text: str,
     sm_count: int = 40,
     trace_analysis: dict | None = None,
+    expected_tiles=EXPECTED_TILES,
 ) -> dict:
     rows = list(csv.DictReader(io.StringIO(csv_text)))
     kernel_rows = []
@@ -50,61 +107,50 @@ def analyze_report(
         name = row.get("Kernel Name", "")
         match = TARGET_TILE.search(name)
         if "Kernel2" in name and match:
-            kernel_rows.append((row, [int(x) for x in match.groups()]))
+            kernel_rows.append((row, tuple(int(x) for x in match.groups())))
 
-    occupancies = [float(x) for x in OCCUPANCY.findall(details_text)]
-    if len(kernel_rows) != 2:
-        raise ValueError(f"Expected exactly two selected CUTLASS kernels, found {len(kernel_rows)}")
-    if len(occupancies) != len(kernel_rows):
+    tiles = [tile for _, tile in kernel_rows]
+    if len(tiles) != len(set(tiles)):
+        raise ValueError(f"duplicate selected CUTLASS tiles: {tiles}")
+    if set(tiles) != set(expected_tiles):
         raise ValueError(
-            f"Expected {len(kernel_rows)} theoretical occupancy values, found {len(occupancies)}"
+            f"Expected selected CUTLASS tiles {sorted(expected_tiles)}, found {sorted(tiles)}"
+        )
+    occupancies = _occupancy_by_tile(details_text)
+    if set(occupancies) != set(expected_tiles):
+        raise ValueError(
+            f"Expected theoretical occupancy for tiles {sorted(expected_tiles)}, "
+            f"found {sorted(occupancies)}"
         )
 
     kernels = []
-    for index, (row, tile) in enumerate(kernel_rows):
+    for row, tile in kernel_rows:
         grid = _dimensions(row.get("Grid Size", ""))
         block = _dimensions(row.get("Block Size", ""))
+        if not grid or not block:
+            raise ValueError(f"tile {tile}: missing Grid Size or Block Size")
+        metrics = {}
+        missing = []
+        for column, field in REQUIRED_METRICS.items():
+            value = _integer(row, column) if field in INTEGER_FIELDS else _number(row, column)
+            if value is None:
+                missing.append(column)
+            metrics[field] = value
+        if missing:
+            raise ValueError(f"tile {tile}: required NCU counters missing/non-numeric: {missing}")
         sms = _integer(row, "device__attribute_multiprocessor_count") or sm_count
         kernel = {
-            "tile": tile,
+            "tile": list(tile),
             "kernel_name": row.get("Kernel Name", ""),
             "grid": grid,
             "block": block,
             "sm_count": sms,
             "grid_underfills_sm_count": bool(grid and grid[0] < sms),
-            "theoretical_occupancy_pct": occupancies[index],
-            "duration_ms_diagnostic_only": _number(row, "gpu__time_duration.avg"),
-            "sm_throughput_pct_peak_elapsed": _number(
-                row, "sm__throughput.avg.pct_of_peak_sustained_elapsed"
-            ),
-            "tensor_imma_pct_peak_elapsed": _number(
-                row, "sm__inst_executed_pipe_tensor_op_imma.avg.pct_of_peak_sustained_elapsed"
-            ),
-            "tensor_hmma_pct_peak_elapsed": _number(
-                row, "sm__inst_executed_pipe_tensor_op_hmma.avg.pct_of_peak_sustained_elapsed"
-            ),
-            "dram_throughput_pct_peak_elapsed": _number(
-                row, "gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed"
-            ),
-            "dram_bytes_gb_per_s": _number(row, "dram__bytes.sum.per_second"),
-            "compute_memory_access_throughput_pct_peak_elapsed": _number(
-                row, "gpu__compute_memory_access_throughput.avg.pct_of_peak_sustained_elapsed"
-            ),
-            "l2_sector_hit_pct": _number(row, "lts__t_sector_hit_rate.pct"),
-            "l1tex_sector_hit_pct": _number(row, "l1tex__t_sector_hit_rate.pct"),
-            "registers_per_thread": _integer(row, "launch__registers_per_thread"),
-            "shared_memory_kib_per_block": _number(row, "launch__shared_mem_per_block"),
-            "occupancy_limit_blocks_by_registers": _integer(
-                row, "launch__occupancy_limit_registers"
-            ),
-            "occupancy_limit_blocks_by_shared_memory": _integer(
-                row, "launch__occupancy_limit_shared_mem"
-            ),
-            "spill_requests": _integer(row, "derived__local_spilling_requests"),
-            "instructions_executed": _integer(row, "inst_executed"),
-            "active_warps_pct_peak": _number(
-                row, "sm__warps_active.avg.pct_of_peak_sustained_active"
-            ),
+            "theoretical_occupancy_pct": occupancies[tile],
+            **metrics,
+            # NCU reports launch__shared_mem_per_block in Kbyte/block
+            # (1000-byte units: 65.536 Kbyte == 65536 bytes), not KiB.
+            "shared_memory_bytes_per_block": round(metrics["shared_memory_kbyte_per_block"] * 1000),
         }
         if kernel["grid_underfills_sm_count"]:
             kernel["grid_underfill"] = (
@@ -112,9 +158,24 @@ def analyze_report(
             )
         kernels.append(kernel)
 
+    interpretation = [
+        "IMMA utilization is the relevant Tensor Core metric for these INT8 kernels; HMMA being zero is expected and is not evidence of a disabled Tensor Core path.",
+        "SM/IMMA/DRAM percent-of-peak values are retained as raw diagnostics only; do not use them alone to classify compute-vs-memory limits without reconciling against independently joined trace-derived throughput.",
+        "NCU replay duration is diagnostic only because clocks were dynamic and profiling replay adds instrumentation overhead. Do not compare it to the unprofiled trace duration or use it as a throughput baseline.",
+        "This is a two-launch kernel profile, not a full-model Roofline. No model-wide arithmetic intensity or end-to-end bottleneck is inferred.",
+    ]
+    for kernel in kernels:
+        if kernel["grid_underfills_sm_count"]:
+            interpretation.append(
+                f"Tile {kernel['tile']} launch has only {kernel['grid'][0]} CTAs for "
+                f"{kernel['sm_count']} SMs, {kernel['shared_memory_bytes_per_block']} bytes shared "
+                f"memory and {kernel['registers_per_thread']} registers per thread; it underfills "
+                "the GPU in this launch."
+            )
+
     trace_joined = (trace_analysis or {}).get("trace_joined_int8_gemm")
     return {
-        "analysis_version": "m12-ncu-v1",
+        "analysis_version": "m12-ncu-v2",
         "kernel_count": len(kernels),
         "clock_state": "dynamic (NCU --clock-control none; --pipeline-boost-state dynamic)",
         "fixed_frequency_warning": (
@@ -122,14 +183,7 @@ def analyze_report(
         ),
         "kernels": kernels,
         "trace_joined_int8_gemm": trace_joined,
-        "interpretation": [
-            "IMMA utilization is the relevant Tensor Core metric for these INT8 kernels; HMMA being zero is expected and is not evidence of a disabled Tensor Core path.",
-            "SM/IMMA/DRAM percent-of-peak values are retained as raw diagnostics only. In M12-03 they do not reconcile with independently joined trace-derived TOPS, so do not use them alone to classify compute-vs-memory limits.",
-            "The Decode launch has only 32 CTAs for 40 SMs and uses 65.536 KiB shared memory plus 253 registers per thread. The observed launch underfills the GPU and is limited to one CTA per SM by both registers and shared memory.",
-            "NCU replay duration is diagnostic only because clocks were dynamic and profiling replay adds instrumentation overhead. Do not compare it to the unprofiled trace duration or use it as a throughput baseline.",
-            "The NCU run used a finite dev[:384] workload, while the trace-derived throughput comes from the separate M12-05 sustained 384-outstanding run. Their launch grids are not interchangeable.",
-            "This is a two-launch kernel profile, not a full-model Roofline. No model-wide arithmetic intensity or end-to-end bottleneck is inferred.",
-        ],
+        "interpretation": interpretation,
     }
 
 

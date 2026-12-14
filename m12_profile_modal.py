@@ -70,7 +70,7 @@ def atomic_json(path, obj):
 
 def source_hashes():
     paths = [
-        "m12_profile_modal.py", "run_modal.sh", "record_run.py", "analyze_m12.py",
+        "m12_profile_modal.py", "run_modal.sh", "record_run.py", "analyze_m12.py", "lab_config.py",
         "sm75_lab.py", "native_lab.py",
         "m12_profile/runner.py", "m12_profile/metrics.py",
         "m12_profile/phase20/prepare19.py", "m12_profile/phase20/hot20.py",
@@ -194,7 +194,9 @@ def profile_t4(run_id: str):
 
 
 @app.local_entrypoint()
-def main(run_id: str):
+def main(run_id: str, budget: float = 0.0):
+    from lab_config import validate_budget
+    validate_budget(budget, ESTIMATED_COST)
     if not RUN_ID_RE.fullmatch(run_id):
         raise ValueError("invalid run ID")
     root = Path("runs") / run_id
@@ -206,8 +208,9 @@ def main(run_id: str):
         "gpu_timeout_s": 1200, "gpu_startup_timeout_s": 300,
         "cpu_asset_timeout_s": 1800, "cpu_startup_timeout_s": 300,
         "retries": 0, "single_use_containers": True,
-        "budget_target": None, "budget_limit_enforced": False,
-        "spending_policy": "no fixed budget cap; bounded one-run resource lifetime",
+        "budget_target": budget if budget > 0 else None,
+        "budget_limit_enforced": budget > 0,
+        "spending_policy": "budget 0 = no fixed cap by explicit policy; positive budget gates the estimate; bounded one-run resource lifetime",
         "estimated_resource_cost": ESTIMATED_COST,
         "price_basis": {"T4_per_hour": 0.54, "CPU_core_hour": 0.0473, "GiB_hour": 0.008},
         "git_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
@@ -224,7 +227,10 @@ def main(run_id: str):
         print("MODAL_CPU_PREFLIGHT_OK", json.dumps(preflight), flush=True)
         result = json.loads(profile_t4.remote(run_id))
         atomic_json(root / "summary.json", result)
-        rows = [{"status": "pass", "profile_complete": bool(result.get("trace_files") and result.get("diag_files")),
+        profile_complete = bool(result.get("trace_files") and result.get("diag_files"))
+        rows = [{"status": "pass" if profile_complete else "error",
+                 "error": None if profile_complete else "profile trace/diagnostic evidence missing",
+                 "profile_complete": profile_complete,
                  "baseline_qualified": result.get("baseline_qualified"),
                  "trace_files": len(result.get("trace_files", [])),
                  "diag_files": len(result.get("diag_files", []))}]

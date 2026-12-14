@@ -2,7 +2,7 @@
 import hashlib,json,os,re,subprocess,tempfile,time,traceback
 from pathlib import Path
 import modal
-from lab_config import RATE
+from lab_config import RATE,validate_budget,validate_preflight
 
 from sm75_lab import M08_TRACKS, HOT_TRACKS
 from memory_lab import TRACKS as M09_TRACKS, CHAIN_TRACKS
@@ -62,7 +62,7 @@ def main(run_id:str,budget:float=0.0,suite:str="m07"):
     tracks=SUITES[suite]
     if not re.fullmatch(r"[a-zA-Z0-9_-]+",run_id):raise ValueError("invalid run id")
     estimate=len(tracks)*(TIMEOUT+STARTUP+TAIL)*RATE+70*(.0000131+2*.00000222)
-    if budget<0 or (budget>0 and estimate>budget):raise ValueError("estimated expense exceeds explicit budget ceiling")
+    validate_budget(budget,estimate)
     root=Path("runs")/run_id;root.mkdir(parents=True,exist_ok=False)
     atomic(root/"intent.json",dict(app_id=app.app_id,tracks=tracks,budget_target=budget if budget>0 else None,budget_limit_enforced=budget>0,estimated_resource_cost=estimate,base_image=image_id,suite=suite,started_unix=time.time(),
         git_revision=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
@@ -78,7 +78,7 @@ def main(run_id:str,budget:float=0.0,suite:str="m07"):
             source=Path("kernels/int4.cu").read_text()
             ref_source=Path("kernels/int4_ref.cpp").read_text()
         info=preflight.remote(suite,source,ref_source)
-        if not all(info.values()):raise RuntimeError("CPU preflight failed")
+        validate_preflight(info,suite)
         cubin=None
         if suite=="m09c":
             cubin=info["memory_ptx"]["modules"]["ldmatrix_mma"].pop("cubin")
