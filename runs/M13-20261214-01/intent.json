@@ -1,0 +1,34 @@
+{
+  "run_id": "M13-20261214-01",
+  "suite": "m13-cublas",
+  "tracks": [
+    "lane0",
+    "lane1",
+    "lane2",
+    "lane3"
+  ],
+  "backend": "Modal",
+  "budget_target": null,
+  "budget_limit_enforced": false,
+  "estimated_resource_cost": 0.582484,
+  "actual_billed_cost": null,
+  "started_unix": 1797244318.5781937,
+  "git_revision": "6b54b4cf53d1d3fcdd855af02e8a9169bba52c93",
+  "git_dirty": false,
+  "app_id": "ap-oDJBvIyUSyZ9D1Wa9Wom4l",
+  "gpu": "T4",
+  "gpu_count": 4,
+  "parallel": "4 lanes, each full shape x variant matrix on its own card",
+  "decision_rule": "primary TN algo99 FLOP-weighted median TOPS: >=40 occupancy hypothesis survives; <=36 same ceiling; else inconclusive",
+  "source_sha256": {
+    "m13_cublas_modal.py": "b8c8e76a84d0dd40c12dcb893311faf89f936ba28b3945401a9c46b5c62b4dff",
+    "m13_cublas_lab.py": "0c4cc0b7dcfac3a3b584acf43ab1ddca7f46301631392ab6b6e5381f40f6df33",
+    "harness.py": "d2b86fcbc349ee8c527bef2e2521f2c19a735654828ff82d8dfc854fef8431cf",
+    "lab_config.py": "b056dbd6b84eee3b7b6b10e53e7253b1697a6e958e6e196b3b02eb0f3757826e",
+    "native_lab.py": "f4351294dd384067eb37ecc37a4d06a2be17e8016d0d9d02e610b940eea4d5ad",
+    "sm75_lab.py": "3781c3e1e246f6e30f4461433c25c6c221e8f6cea1e32d025dba5ffbea2dd43d",
+    "run_modal.sh": "48a02e0fa6bfe3ba277a70fe81c112f4fcc40eec9b44082459f4cf86baea83a1",
+    "record_run.py": "22f56c4d2bdaae0f0a634f41f121201b133cda77aa5081f400f66beafd56df65"
+  },
+  "base_image": "im-QufbPbkJiY57ZDfoZ6eG0O"
+}

@@ -8,7 +8,7 @@ def fake_lane(lane, tops):
     return {
         "lane": lane,
         "rows": [
-            {"primary": True, "discriminator_shape": True, "sampled_correct": True,
+            {"primary": True, "layout": "TN", "algo": 99, "discriminator_shape": True, "sampled_correct": True,
              "shape": list(shape), "ms": 2 * shape[0] * shape[1] * shape[2] / (tops * 1e9)}
             for shape in CUBLAS_DISCRIMINATOR_SHAPES
         ],

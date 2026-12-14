@@ -145,12 +145,17 @@ def run_lane(payload):
     d = Driver()
     started = time.time()
     rows = []
+    errors = []
     lib = C.CDLL("libcublas.so.12")
     create = bind(lib, "cublasCreate_v2", [C.POINTER(P)])
     destroy = bind(lib, "cublasDestroy_v2", [P])
     gemm = bind(lib, "cublasGemmEx", [P, I, I, I, I, I, P, P, I, I, P, I, I, P, P, I, I, I, I])
     h = P()
     create(C.byref(h))
+    # Large exact shapes can need more workspace than the cuBLAS default;
+    # M13-01 failed status=15 (NOT_SUPPORTED) on the first shape without it.
+    workspace = d.mem(128 * 1024 * 1024)
+    bind(lib, "cublasSetWorkspace_v2", [P, P, C.c_size_t])(h, P(workspace), 128 * 1024 * 1024)
     try:
         for shape_index, (m, k, n) in enumerate(ALL_SHAPES):
             a_ptr, b_ptr, c_ptr = d.mem(m * k), d.mem(k * n), d.mem(m * n * 4)
@@ -159,6 +164,7 @@ def run_lane(payload):
                 # ABBA variant order alternates by shape to cancel clock drift.
                 order = VARIANTS if shape_index % 2 == 0 else tuple(reversed(VARIANTS))
                 for variant in order:
+                  try:
                     transa = variant["transa"]
                     upload(d, a_ptr, a_bytes(m, k, transa))
                     alpha, beta = I(1), I(0)
@@ -200,12 +206,21 @@ def run_lane(payload):
                         "clock_after": sm_clock_mhz(),
                         **r,
                     })
+                  except Exception as exc:
+                    # One unsupported variant/shape must not kill the lane;
+                    # the decision falls back to the next primary candidate.
+                    errors.append({
+                        "lane": lane, "shape": [m, k, n],
+                        "layout": variant["layout"], "algo": variant["algo"],
+                        "error": f"{type(exc).__name__}: {exc}",
+                    })
             finally:
                 d.free(a_ptr)
                 d.free(b_ptr)
                 d.free(c_ptr)
     finally:
         destroy(h)
+        d.free(workspace)
         d.close()
     return {
         "track": f"lane{lane}",
@@ -213,6 +228,7 @@ def run_lane(payload):
         "started_unix": started,
         "ended_unix": time.time(),
         "rows": rows,
+        "errors": errors,
     }
 
 
@@ -224,12 +240,27 @@ def decide(lane_results):
     <=36: cuBLAS is at the same ceiling, do not write the kernel.
     Between: inconclusive, needs a same-card CUTLASS A/B.
     """
+    # Primary is TN/99; if cuBLAS does not support it at these shapes,
+    # TN/default is the decision variant and the substitution is recorded.
+    def complete(layout, algo):
+        return all(
+            len([r for r in result["rows"] if r["layout"] == layout
+                 and r["algo"] == algo and r["discriminator_shape"]
+                 and r.get("sampled_correct")]) == len(CUBLAS_DISCRIMINATOR_SHAPES)
+            for result in lane_results
+        )
+
+    if complete("TN", 99):
+        primary_layout, primary_algo = "TN", 99
+    elif complete("TN", -1):
+        primary_layout, primary_algo = "TN", -1
+    else:
+        raise ValueError("no TN variant completed all discriminator shapes")
     per_lane = []
     for result in lane_results:
         rows = [r for r in result["rows"]
-                if r["primary"] and r["discriminator_shape"] and r.get("sampled_correct")]
-        if len(rows) != len(CUBLAS_DISCRIMINATOR_SHAPES):
-            raise ValueError(f"lane {result.get('lane')} missing discriminator rows")
+                if r["layout"] == primary_layout and r["algo"] == primary_algo
+                and r["discriminator_shape"] and r.get("sampled_correct")]
         flops = sum(2 * r["shape"][0] * r["shape"][1] * r["shape"][2] for r in rows)
         seconds = sum(r["ms"] for r in rows) / 1000.0
         per_lane.append(flops / seconds / 1e12)
@@ -241,7 +272,7 @@ def decide(lane_results):
     else:
         verdict = "inconclusive"
     return {
-        "primary_variant": "TN algo99",
+        "primary_variant": f"{primary_layout} algo{primary_algo}",
         "per_lane_aggregate_tops": per_lane,
         "median_aggregate_tops": aggregate,
         "trace_reference_tops": 32.86,

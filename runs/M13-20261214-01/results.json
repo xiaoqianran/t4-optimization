@@ -1,0 +1,30 @@
+[
+  {
+    "track": "lane0",
+    "lane": 0,
+    "fatal": "RuntimeError: cublasGemmEx status=15",
+    "traceback": "Traceback (most recent call last):\n  File \"/root/m13_cublas_modal.py\", line 75, in probe\n    return run_lane(payload)\n           ^^^^^^^^^^^^^^^^^\n  File \"/root/m13_cublas_lab.py\", line 174, in run_lane\n    fn()\n  File \"/root/m13_cublas_lab.py\", line 168, in fn\n    gemm(h, transa, 0, m, n, k, C.byref(alpha), P(a_ptr),\n  File \"/root/native_lab.py\", line 67, in call\n    if rc: raise RuntimeError(f\"{name} status={rc}\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cublasGemmEx status=15\n",
+    "rows": []
+  },
+  {
+    "track": "lane1",
+    "lane": 1,
+    "fatal": "RuntimeError: cublasGemmEx status=15",
+    "traceback": "Traceback (most recent call last):\n  File \"/root/m13_cublas_modal.py\", line 75, in probe\n    return run_lane(payload)\n           ^^^^^^^^^^^^^^^^^\n  File \"/root/m13_cublas_lab.py\", line 174, in run_lane\n    fn()\n  File \"/root/m13_cublas_lab.py\", line 168, in fn\n    gemm(h, transa, 0, m, n, k, C.byref(alpha), P(a_ptr),\n  File \"/root/native_lab.py\", line 67, in call\n    if rc: raise RuntimeError(f\"{name} status={rc}\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cublasGemmEx status=15\n",
+    "rows": []
+  },
+  {
+    "track": "lane2",
+    "lane": 2,
+    "fatal": "RuntimeError: cublasGemmEx status=15",
+    "traceback": "Traceback (most recent call last):\n  File \"/root/m13_cublas_modal.py\", line 75, in probe\n    return run_lane(payload)\n           ^^^^^^^^^^^^^^^^^\n  File \"/root/m13_cublas_lab.py\", line 174, in run_lane\n    fn()\n  File \"/root/m13_cublas_lab.py\", line 168, in fn\n    gemm(h, transa, 0, m, n, k, C.byref(alpha), P(a_ptr),\n  File \"/root/native_lab.py\", line 67, in call\n    if rc: raise RuntimeError(f\"{name} status={rc}\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cublasGemmEx status=15\n",
+    "rows": []
+  },
+  {
+    "track": "lane3",
+    "lane": 3,
+    "fatal": "RuntimeError: cublasGemmEx status=15",
+    "traceback": "Traceback (most recent call last):\n  File \"/root/m13_cublas_modal.py\", line 75, in probe\n    return run_lane(payload)\n           ^^^^^^^^^^^^^^^^^\n  File \"/root/m13_cublas_lab.py\", line 174, in run_lane\n    fn()\n  File \"/root/m13_cublas_lab.py\", line 168, in fn\n    gemm(h, transa, 0, m, n, k, C.byref(alpha), P(a_ptr),\n  File \"/root/native_lab.py\", line 67, in call\n    if rc: raise RuntimeError(f\"{name} status={rc}\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: cublasGemmEx status=15\n",
+    "rows": []
+  }
+]
